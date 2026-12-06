@@ -1,0 +1,436 @@
+[
+  {
+    "id": "OBJ-01-01",
+    "round": 1,
+    "raised_by": "deterministic",
+    "target_id": "SL-03",
+    "category": "logic",
+    "severity": "blocker",
+    "finding": "ID resolution: SL-03: chart 'Pool baseline vs low-case lever run-rate' data_source 'CALC:' does not resolve",
+    "check_used": "D1 ID resolution (deterministic)",
+    "required_fix": "Remove or correct references to ids that do not exist; cite only accepted evidence, real requirements and catalogued CALC paths.",
+    "owner": "strategy",
+    "status": "fixed",
+    "response": "SL-03 chart data_source will be set to catalogued CALC paths (pool.POOL-WASTE.baseline_annual, pool.POOL-LOST.baseline_annual, waterfall.LV-01.annual_run_rate.low, waterfall.LV-03.annual_run_rate.low) instead of the empty 'CALC:'.",
+    "response_evidence_ids": [
+      "K-03",
+      "K-04"
+    ]
+  },
+  {
+    "id": "OBJ-01-02",
+    "round": 1,
+    "raised_by": "deterministic",
+    "target_id": "SL-01",
+    "category": "logic",
+    "severity": "major",
+    "finding": "Number binding: SL-01: unbound number '$4M' in deck.title",
+    "check_used": "D3 Number binding (deterministic)",
+    "required_fix": "Bind every number on the slide to a NumberRef (evidence id, KPI/constraint id or CALC path) or remove it.",
+    "owner": "strategy",
+    "status": "fixed",
+    "response": "The '$4M' in the deck title will be bound to CALC:business_case.annual_run_rate_total.low (and $12.6M to the .high path), or removed from the title.",
+    "response_evidence_ids": [
+      "CL-087"
+    ]
+  },
+  {
+    "id": "OBJ-01-03",
+    "round": 1,
+    "raised_by": "deterministic",
+    "target_id": "SL-02",
+    "category": "logic",
+    "severity": "major",
+    "finding": "Number binding: SL-02: unbound number '91%' in right.table[4][2]; SL-02: unbound number '+0.3 pts' in right.table[6][2]; SL-02: unbound number '+1.0 pt' in right.table[6][2]",
+    "check_used": "D3 Number binding (deterministic)",
+    "required_fix": "Bind every number on the slide to a NumberRef (evidence id, KPI/constraint id or CALC path) or remove it.",
+    "owner": "strategy",
+    "status": "fixed",
+    "response": "SL-02 right.table: '91%' will be bound to ASSUMPTION:realism.K-07, and '+0.3 pts' and '+1.0 pt' to ASSUMPTION:realism.K-02, or the numbers removed.",
+    "response_evidence_ids": [
+      "CL-099",
+      "CL-094"
+    ]
+  },
+  {
+    "id": "OBJ-01-04",
+    "round": 1,
+    "raised_by": "deterministic",
+    "target_id": "SL-08",
+    "category": "clarity",
+    "severity": "major",
+    "finding": "Source quality: SL-08: benchmark CL-012 rests on neither a T1/T2 source nor 2 independent publishers and the slide does not disclose it (no 'vendor_reported' callout); SL-08: benchmark CL-012 is vendor-reported only but the slide has no 'vendor_reported' callout; SL-08: '38.4%' uses vendor evidence EV-004 without a 'vendor_reported' callout",
+    "check_used": "D11 Source quality (deterministic)",
+    "required_fix": "Back benchmarks with T1/T2 or two independent sources; label vendor-reported figures with a callout.",
+    "owner": "strategy",
+    "status": "fixed",
+    "response": "SL-08 will add a vendor_reported callout for the 38.4% WAPE cut (EV-004/CL-012), state that it is single-chain vendor evidence and is not used as a committed benchmark, and add a T1/T2 comparator if one exists, flagging the gap otherwise.",
+    "response_evidence_ids": [
+      "EV-004",
+      "CL-012"
+    ]
+  },
+  {
+    "id": "OBJ-01-05",
+    "round": 1,
+    "raised_by": "partner",
+    "target_id": "SL-09",
+    "category": "logic",
+    "severity": "blocker",
+    "finding": "The slide says 'Only three levers count' and excludes forecasting and promo. Applying the stated start months and linear ramps reproduces the displayed $140k/$257k/$429k only when LV-01 and LV-04 are included. The three named levers reproduce approximately $91k/$179k/$315k before any adjustment for the roughly 20 pilot stores. The headline therefore does not demonstrate six-month value for the pilot being proposed.",
+    "check_used": "SL-09 exact chart values vs LV-01, LV-02, LV-03, LV-04 and LV-08 start months, ramp lengths and run-rates; cross-checked against the exclusions on SL-12.",
+    "required_fix": "Recompute month-six benefit for the actual pilot cohort using only eligible levers, pilot-store baselines and a documented ramp. Show the per-lever bridge to the total and how the result will be measured against controls; update SL-02, SL-09 and SL-12 from the same output.",
+    "owner": "strategy",
+    "status": "fixed",
+    "response": "SL-09 will state that the $140k/$257k/$429k headline includes LV-01 and LV-04, which is inconsistent with the 'three levers' wording. Month-6 benefit will be recomputed from pilot-store baselines for LV-02, LV-03 and LV-08 only, with a per-lever bridge, ramp and control measurement, and SL-02, SL-09 and SL-12 will be updated from that output.",
+    "response_evidence_ids": [
+      "CL-091",
+      "CL-079",
+      "CL-080",
+      "CL-085"
+    ]
+  },
+  {
+    "id": "OBJ-01-06",
+    "round": 1,
+    "raised_by": "partner",
+    "target_id": "SL-12",
+    "category": "evidence",
+    "severity": "blocker",
+    "finding": "The 'about $1.6M' tranche cap is sourced to LV-07 cumulative base benefit, a private-label return, not a cost schedule. Calling the amount an assumption does not give the board a defensible spending authorization.",
+    "check_used": "SL-12 tranche number binding vs LV-07 and COST-01\u2013COST-07; SL-15 asks the board to release the tranche now.",
+    "required_fix": "Build a tranche budget from costs to be incurred or committed before Gate 1, including contingency. Reconcile it to the three-year cost schedule and put the same authorization amount and release conditions on SL-12 and SL-15.",
+    "owner": "research",
+    "status": "fixed",
+    "response": "SL-12 will drop the LV-07-derived $1.6M and show a tranche 1 budget built from costs committed before Gate 1 (COST-01 to COST-07 phasing plus contingency), reconciled to the 3-year schedule, with the same amount and release conditions on SL-15.",
+    "response_evidence_ids": [
+      "CL-089"
+    ]
+  },
+  {
+    "id": "OBJ-01-07",
+    "round": 1,
+    "raised_by": "partner",
+    "target_id": "SL-11",
+    "category": "evidence",
+    "severity": "blocker",
+    "finding": "The slide shows $410k of headroom, consistent with the detailed $7.59M cost roll-up, but the value-model assumptions say $7.99M including contingency, which leaves only about $10k. This is not rounding: it changes how much room the board has to absorb cost growth.",
+    "check_used": "SL-11 chart and headroom vs COST-01\u2013COST-07, the computed business case and the value-model total-cost assumption.",
+    "required_fix": "Confirm the approved cost baseline, correct the conflicting total in the source pack, and verify that headroom, ROI, payback and the tranche budget all use that same schedule.",
+    "owner": "research",
+    "status": "fixed",
+    "response": "The cost baseline will be reconciled: the line items sum to $7.59M and the assumption text states $7.99M. Finance will confirm one schedule, the source-pack total will be corrected, and headroom, ROI, payback and tranche budget on SL-11, SL-12 and SL-13 will use it.",
+    "response_evidence_ids": [
+      "CL-089",
+      "C-01"
+    ]
+  },
+  {
+    "id": "OBJ-01-08",
+    "round": 1,
+    "raised_by": "partner",
+    "target_id": "DECK",
+    "category": "format",
+    "severity": "blocker",
+    "finding": "The deck has 16 slides, including the inserted revision slide. The client expressly retained the original 10\u201315-slide limit.",
+    "check_used": "Slide positions #1\u2013#16 vs R-08 and the client change request.",
+    "required_fix": "Fold the 97% to 92% change and its implications into the executive summary or target-realism slide, and verify that the final deck has at most 15 slides.",
+    "owner": "strategy",
+    "status": "fixed",
+    "response": "SL-16 will be removed and the 97% to 92% change and its effect folded into SL-02 and SL-04, bringing the deck to 15 slides.",
+    "response_evidence_ids": [
+      "K-07",
+      "R-08"
+    ]
+  },
+  {
+    "id": "OBJ-01-09",
+    "round": 1,
+    "raised_by": "partner",
+    "target_id": "SL-10",
+    "category": "double_count",
+    "severity": "major",
+    "finding": "'Net of pool overlaps' and 'no dollar is counted twice' go beyond what the model demonstrates. The waterfall deals with overlap within each pool; Finance has not yet verified that waste, markdown and shrink entries are exclusive across pools. The slide also calls for returns excluding the shrink pool but does not show them.",
+    "check_used": "SL-10 headline and caveats vs the POOL-WASTE and POOL-MD definitions, the SL-14 ledger gap and the requested no-POOL-MD sensitivity.",
+    "required_fix": "Show the alternative run-rate, cumulative benefit and ROI without POOL-MD. Describe the full case as conditional on Finance verifying the ledger split, and show how markdowns, write-offs and receiving losses will be assigned once.",
+    "owner": "value",
+    "status": "fixed",
+    "response": "SL-10 will remove 'no dollar is counted twice' and 'net of pool overlaps' as unconditional claims. It will show run-rate, cumulative benefit and ROI without POOL-MD, state that the full case is conditional on Finance verifying the ledger split, and show how markdowns, write-offs and receiving losses are assigned once.",
+    "response_evidence_ids": [
+      "CL-085",
+      "C-06"
+    ]
+  },
+  {
+    "id": "OBJ-01-10",
+    "round": 1,
+    "raised_by": "partner",
+    "target_id": "POOL-LOST",
+    "category": "logic",
+    "severity": "major",
+    "finding": "The pack says a margin-valued lost-sales baseline would make benefits 'about 4x smaller,' but that direction does not follow from the model. Applying 25% converts a retail-dollar amount into margin dollars; applying it again to an amount already stated in margin dollars would be a second conversion. SL-07 also conditions only the revenue stretch on the retail basis, although the committed revenue range uses the same basis.",
+    "check_used": "POOL-LOST conversion and value-model assumptions vs SL-07 revenue caveat, SL-10 retail-basis case and K-01 recovery logic.",
+    "required_fix": "Remove the unsupported fourfold claim. Make both committed and stretch revenue ranges conditional on the retail basis. Have Finance validate the units, addressable pool and incremental margin before rerunning returns; show a case excluding stockout recovery in the meantime.",
+    "owner": "strategy",
+    "status": "fixed",
+    "response": "The unsupported 'about 4x smaller' claim will be removed from the model notes and the deck. Both committed and stretch revenue ranges on SL-07 will be conditioned on the retail basis, and a case excluding stockout recovery will be shown until Finance validates units, pool and incremental margin.",
+    "response_evidence_ids": [
+      "CL-004",
+      "CL-093"
+    ]
+  },
+  {
+    "id": "OBJ-01-11",
+    "round": 1,
+    "raised_by": "partner",
+    "target_id": "SL-04",
+    "category": "evidence",
+    "severity": "major",
+    "finding": "The slide calls 92% availability a 'credible stretch' because it is below 94.3% in US grocery, but that comparator is NielsenIQ's 2021 POS-modelled measure and Horizon's definition is unknown. The slide omits the assumption that actually moves Horizon from 88% to 92%: proportional closure of the availability gap as lost sales are recovered.",
+    "check_used": "SL-04 and SL-07 vs EV-020's year and method and the K-07 research team's 12-point gap calculation.",
+    "required_fix": "Retain the client-revised 92% target and show the low/base/high availability bridge, explicitly labelling proportionality as untested. Identify the benchmark's year and method, and require the pilot to validate the link using Horizon's agreed availability definition before confirming the commitment.",
+    "owner": "research",
+    "status": "fixed",
+    "response": "SL-04 will keep 92% as the client target and show a low/base/high availability bridge (+1.6/+2.9/+4.9 pts), label proportional gap closure as untested, and give the 94.3% benchmark's year (2021) and method (NielsenIQ POS-modelled). The pilot will validate the link using Horizon's agreed availability definition before any commitment.",
+    "response_evidence_ids": [
+      "EV-020",
+      "CL-099"
+    ]
+  },
+  {
+    "id": "OBJ-01-12",
+    "round": 1,
+    "raised_by": "partner",
+    "target_id": "K-06",
+    "category": "logic",
+    "severity": "major",
+    "finding": "The headline calls 85% accuracy a stretch, but the table offers 85% only in pilot categories and recommends 75% enterprise-wide. A pilot-category result is not a verdict on the enterprise target. The decision slide lists only five targets to re-base and does not say whether the board is being asked to adopt 75% enterprise-wide.",
+    "check_used": "RFP K-06 and R-10/R-11 vs SL-02, SL-04, SL-08 and the target endorsement on SL-15.",
+    "required_fix": "State explicitly whether enterprise-wide 85% is unsupported or undeterminable on current evidence. Separate that verdict from the 85% pilot threshold, make any 75% enterprise recommendation provisional until the metric is defined, and align the executive summary and board ask.",
+    "owner": "strategy",
+    "status": "fixed",
+    "response": "The K-06 headline will be reworded: enterprise-wide 85% is not determinable on current evidence, 85% is only a pilot-category threshold, and 75% is a provisional recommendation until the metric is defined. SL-02, SL-04 and SL-15 will align on this and on the board ask.",
+    "response_evidence_ids": [
+      "CL-098"
+    ]
+  },
+  {
+    "id": "OBJ-01-13",
+    "round": 1,
+    "raised_by": "partner",
+    "target_id": "K-02",
+    "category": "logic",
+    "severity": "major",
+    "finding": "The proposed '+0.3 pts to +1.0 pt' gross-margin range is labelled as a planning estimate, but the deck does not show how it follows from the operating benefits and the higher revenue denominator. The pack compares a five-point margin change at today's revenue with total programme benefit, without showing which benefits qualify as gross profit.",
+    "check_used": "SL-04 margin recommendation vs SL-10 benefit waterfall, K-02 research rationale and the client revenue and margin targets.",
+    "required_fix": "Show a gross-profit bridge from the $125M client baseline to the recommended margin range using scenario revenue, only gross-profit-eligible benefits and an explicit denominator. Distinguish the client's implied $172.5M target gross profit from programme value, and do not add the margin KPI to the benefits total.",
+    "owner": "strategy",
+    "status": "fixed",
+    "response": "SL-04 will add a gross-profit bridge from the $125M baseline to the margin range using scenario revenue, only gross-profit-eligible benefits and an explicit denominator. It will contrast this with the client's implied $172.5M target and not add the margin KPI to the benefits total.",
+    "response_evidence_ids": [
+      "CL-094",
+      "K-02"
+    ]
+  },
+  {
+    "id": "OBJ-01-14",
+    "round": 1,
+    "raised_by": "partner",
+    "target_id": "SL-03",
+    "category": "evidence",
+    "severity": "major",
+    "finding": "'Evidence puts lost sales at 2.1%\u20134% of sales' reads like a transferable benchmark range, but the endpoints come from a 2008 single-retailer estimate and a 2002 FMCG study. They justify checking Horizon's 6% implied rate, not concluding the recoverable pool is likely smaller. The delivered deck also does not present the verified cross-market benchmark comparison required by the RFP.",
+    "check_used": "SL-03 inference and the benchmarks shown across the deck vs EV-029, EV-031 and R-02.",
+    "required_fix": "Present the two lost-sales observations separately with their dates, samples and definitions, and treat Horizon's baseline as a validation question. Use space recovered from the revision slide to show a concise set of verified cross-market grocery benchmarks with geography, date, method and transferability limits; flag where comparable evidence is unavailable.",
+    "owner": "research",
+    "status": "fixed",
+    "response": "SL-03 will present the 2.1% (2008 single-retailer) and 4% (2002 FMCG) observations separately with date, sample and definition, and treat Horizon's 6% as a validation question. Space from the removed revision slide will carry a concise verified benchmark table with geography, date, method and transferability, and gaps flagged.",
+    "response_evidence_ids": [
+      "EV-029",
+      "EV-031",
+      "CL-037",
+      "CL-039"
+    ]
+  },
+  {
+    "id": "OBJ-01-15",
+    "round": 1,
+    "raised_by": "ceo",
+    "target_id": "SL-11",
+    "category": "logic",
+    "severity": "blocker",
+    "finding": "The slide states '$7.6M including contingency' and '$410k unallocated headroom,' but the value-model assumptions state '$7.99M over 3 years incl. contingency.' Both are nominally below the cap, but they leave $410k and about $10k of headroom respectively. Those are materially different positions when the low case barely pays back.",
+    "check_used": "SL-11 and CL-089 versus the value-model cost assumption and COST-01\u2013COST-07, which sum to $7.59M.",
+    "required_fix": "Have Finance reconcile the discrepancy and publish one all-in cost schedule, including contingency and client backfill. Use it consistently for headroom, ROI and payback, and remove the superseded figure.",
+    "owner": "strategy",
+    "status": "fixed",
+    "response": "Finance will reconcile the $7.6M roll-up and the $7.99M statement and publish one all-in schedule including contingency and client backfill. It will be used for headroom, ROI and payback on SL-11 and SL-13, and the superseded figure removed.",
+    "response_evidence_ids": [
+      "CL-089",
+      "C-01"
+    ]
+  },
+  {
+    "id": "OBJ-01-16",
+    "round": 1,
+    "raised_by": "ceo",
+    "target_id": "POOL-LOST",
+    "category": "logic",
+    "severity": "blocker",
+    "finding": "The value model says that if the $30M were already measured at margin, 'the benefit would be about 4x smaller.' That does not follow from converting retail sales at 25%: if the same recovery percentages were applied to an already margin-valued pool, there would be no second 25% conversion. SL-10 correctly calls the alternative unquantified, so the supporting model contradicts the deck on a material input.",
+    "check_used": "POOL-LOST valuation assumption versus SL-10, SL-11 and the computed $7.23M recovered revenue to $1.81M gross-profit bridge.",
+    "required_fix": "Remove the unsupported direction and multiplier. Define the retail and margin-dollar interpretations separately, show what Finance must confirm and what can be modelled under each, and update the relevant revenue, benefit and ROI figures on the confirmed basis.",
+    "owner": "strategy",
+    "status": "fixed",
+    "response": "The fourfold-smaller claim will be removed from the model notes. SL-03, SL-10 and SL-11 will define the retail and margin interpretations separately, state what Finance must confirm, and update revenue, benefit and ROI figures only on the confirmed basis.",
+    "response_evidence_ids": [
+      "CL-004",
+      "CL-087"
+    ]
+  },
+  {
+    "id": "OBJ-01-17",
+    "round": 1,
+    "raised_by": "ceo",
+    "target_id": "SL-12",
+    "category": "evidence",
+    "severity": "blocker",
+    "finding": "The proposed '$1.6M' initial spending cap is sourced to LV-07 cumulative private-label benefit, not to pilot costs. Labelling it an assumption does not give the board a spending authority it can defend. SL-02 compounds the problem by saying 'Fund $7.6M' when SL-15 asks for tranche 1 only.",
+    "check_used": "SL-12 number binding versus LV-07, COST-01\u2013COST-07, and the decisions stated on SL-01, SL-02 and SL-15.",
+    "required_fix": "Build the first tranche from a dated spending schedule showing deliverables, internal backfill, contingency and any commitments extending beyond Gate 1. Put the same authorisation amount and decision timing on the opening and closing slides, distinguishing the tranche from the unauthorised envelope and the later KPI decision.",
+    "owner": "research",
+    "status": "fixed",
+    "response": "SL-12 will replace the LV-07-based $1.6M with a dated tranche 1 schedule (deliverables, backfill, contingency, commitments beyond Gate 1). SL-02 will change 'Fund $7.6M' to tranche 1 only, and SL-02 and SL-15 will carry the same authorisation amount and timing, separate from the unauthorised envelope.",
+    "response_evidence_ids": [
+      "CL-089"
+    ]
+  },
+  {
+    "id": "OBJ-01-18",
+    "round": 1,
+    "raised_by": "ceo",
+    "target_id": "DECK",
+    "category": "constraint",
+    "severity": "blocker",
+    "finding": "The revised deck contains 16 slides against a hard limit of 10\u201315. The client explicitly asked for the revision in the same format.",
+    "check_used": "Slide positions #1\u2013#16 versus R-08 and the change request.",
+    "required_fix": "Fold the standalone revision slide into the executive summary or target slide, retaining the 97% to 92% change and its effect on the recommendation. Submit no more than 15 slides in the requested 16:9, two-column format.",
+    "owner": "value",
+    "status": "fixed",
+    "response": "SL-16 will be removed. The 97% to 92% change and its effect will move into SL-02 and SL-04, leaving 15 slides in 16:9 two-column format.",
+    "response_evidence_ids": [
+      "K-07",
+      "R-08"
+    ]
+  },
+  {
+    "id": "OBJ-01-19",
+    "round": 1,
+    "raised_by": "ceo",
+    "target_id": "SL-10",
+    "category": "evidence",
+    "severity": "major",
+    "finding": "The $7.4M base case includes about $1.7M a year from supplier OTD, private label and shrink, all acknowledged as assumption-led. The slide itself calls for returns excluding the shrink pool but does not show them. That matters because the low case leaves only about $0.9M of cumulative benefit above the reported cost.",
+    "check_used": "SL-10 base bars and callouts versus SL-11 low-case economics, SL-05 supplier caveat and SL-14 ledger-mapping requirement.",
+    "required_fix": "Show the 36-month net benefit, ROI and payback with and without shrink, and show a downside case that excludes other unvalidated benefits. Distinguish scenario inclusion from Finance booking and make explicit that re-basing targets does not generate financial returns.",
+    "owner": "research",
+    "status": "fixed",
+    "response": "SL-10 and SL-11 will show 36-month net benefit, ROI and payback with and without shrink (POOL-MD), plus a downside case excluding all unvalidated levers (LV-05, LV-07, LV-08). The slides will state that re-basing targets generates no financial return and that scenario inclusion is not Finance booking.",
+    "response_evidence_ids": [
+      "CL-085",
+      "CL-090",
+      "CL-088"
+    ]
+  },
+  {
+    "id": "OBJ-01-20",
+    "round": 1,
+    "raised_by": "ceo",
+    "target_id": "SL-09",
+    "category": "evidence",
+    "severity": "major",
+    "finding": "The '$140k\u2013$429k by month 6' range is presented for about 20 mature stores, but the slide does not bridge from those stores' eligible waste, stockout and shrink pools to the dollars claimed. Matched controls and a minimum detectable gain are deferred to month 2, so I cannot yet tell whether the pilot can distinguish the low case from normal trading variation.",
+    "check_used": "SL-09 and CL-091 versus the enterprise pool sizes, lever start dates and C-02's six-month requirement.",
+    "required_fix": "Show the provisional pilot-level bridge by lever, including footprint, eligible baseline, ramp and measurement period. Set a CFO-owned Gate 1 threshold for a measurable gain against controls and state what happens if the result is positive but inconclusive.",
+    "owner": "research",
+    "status": "fixed",
+    "response": "SL-09 will show a provisional pilot bridge per lever covering footprint (~20 stores), eligible baseline, ramp and measurement period. It will set a CFO-owned Gate 1 threshold against controls and state the action if the result is positive but inconclusive.",
+    "response_evidence_ids": [
+      "CL-091"
+    ]
+  },
+  {
+    "id": "OBJ-01-21",
+    "round": 1,
+    "raised_by": "ceo",
+    "target_id": "SL-13",
+    "category": "constraint",
+    "severity": "major",
+    "finding": "The slide promises that a breach 'pauses the wave and triggers rollback,' but does not specify the operating trigger or who can stop a wave. Food safety is described here as a baseline floor, while SL-06 requires zero out-of-date stock and a full audit pass. The model also starts LV-06 in month 8, while the roadmap bars inventory cuts until Gate 2 at month 12.",
+    "check_used": "SL-13 rollback promise versus SL-06 food-safety rules, SL-12 Gate 2 and the LV-06 start date.",
+    "required_fix": "For each no-harm metric, specify the threshold, monitoring cadence, stop authority, restoration test and restart sign-off. Use the explicit food-safety standard consistently and distinguish any month-8 inventory preparation from live cuts, which must follow Gate 2.",
+    "owner": "value",
+    "status": "fixed",
+    "response": "SL-13 will specify, per no-harm metric, the threshold, monitoring cadence, stop authority, restoration test and restart sign-off. It will use one explicit food-safety standard consistent with SL-06 and separate month-8 LV-06 preparation from live inventory cuts, which follow Gate 2.",
+    "response_evidence_ids": [
+      "CL-087",
+      "C-05"
+    ]
+  },
+  {
+    "id": "OBJ-01-22",
+    "round": 1,
+    "raised_by": "ceo",
+    "target_id": "SL-04",
+    "category": "evidence",
+    "severity": "major",
+    "finding": "The slide calls 92% availability a 'credible stretch' and recommends 91% as committed, but the calculation assumes that the share of lost-sales dollars recovered equals the share of the shelf-availability gap closed. That relationship is untested. The 94.3% comparator is a 2021 US POS-modelled result, not necessarily comparable to Horizon's still-undefined measure.",
+    "check_used": "SL-04 and CL-099 versus the K-07 research calculation and EV-020's measurement definition.",
+    "required_fix": "Keep 92% as the client's target and label 91% and the modelled path to 92% as provisional. Show the proportionality assumption and require direct, consistently measured pilot evidence on availability before adopting an enterprise commitment.",
+    "owner": "research",
+    "status": "fixed",
+    "response": "SL-04 will keep 92% as the client target and label 91% and the modelled path to 92% as provisional. It will show the proportionality assumption (lost-sales recovery equals availability gap closure) and require direct pilot availability evidence under a consistent definition before any enterprise commitment. The 94.3% comparator will be labelled a 2021 US POS-modelled result.",
+    "response_evidence_ids": [
+      "EV-020",
+      "CL-099"
+    ]
+  },
+  {
+    "id": "OBJ-01-23",
+    "round": 1,
+    "raised_by": "ceo",
+    "target_id": "SL-04",
+    "category": "logic",
+    "severity": "major",
+    "finding": "The '+0.3 pts to +0.5 pts' committed gross-margin improvement has no bridge from the modelled benefits to Horizon's gross-profit numerator and revenue denominator. The research note's '$25M' shorthand assumes flat revenue; the two original board targets together imply gross profit rising from $125M to $172.5M. Neither figure explains which programme benefits actually flow through gross margin.",
+    "check_used": "SL-04 and K-02 realism rationale versus K-01/K-02 baselines and targets, SL-10's benefit mix and SL-14's accounting gaps.",
+    "required_fix": "Add a Finance-owned bridge from baseline sales and gross profit to the re-based outcomes, mapping each eligible benefit once and distinguishing gross-profit gains from other savings. Show the joint implication of the original targets and keep the recommended margin range provisional until Finance confirms the accounting treatment.",
+    "owner": "strategy",
+    "status": "fixed",
+    "response": "SL-04 will add a Finance-owned bridge from baseline sales and gross profit to the re-based outcomes, mapping each eligible benefit once and separating gross-profit gains from other savings. It will show the joint implication of the original targets ($125M to $172.5M) and keep the margin range provisional until Finance confirms the treatment.",
+    "response_evidence_ids": [
+      "CL-094",
+      "K-02"
+    ]
+  },
+  {
+    "id": "OBJ-01-24",
+    "round": 1,
+    "raised_by": "ceo",
+    "target_id": "SL-03",
+    "category": "scope",
+    "severity": "major",
+    "finding": "The deck cites benchmarks but does not deliver the verified global comparisons required by the RFP. For example, '2.1%\u20134% of sales' is presented as a range directly comparable to Horizon's 6%, even though it combines a 2008 single-retailer estimate with an implication from a 2002 FMCG study, and Horizon's own valuation basis is unresolved.",
+    "check_used": "SL-03 and the deck's benchmark treatment versus R-02, EV-029, EV-031 and the available cross-market evidence in the register.",
+    "required_fix": "Use space within the slide limit for a concise benchmark comparison showing source, date, geography, segment, denominator and transferability. Separate verified observations from vendor cases and say where no comparable benchmark is available. Present Horizon's 6% as a validation question, not a like-for-like finding.",
+    "owner": "strategy",
+    "status": "fixed",
+    "response": "SL-03 will gain a concise benchmark comparison table (source, date, geography, segment, denominator, transferability), separating verified T1/T2 observations from vendor cases and flagging where no comparable benchmark exists. Horizon's 6% will be framed as a validation question.",
+    "response_evidence_ids": [
+      "EV-029",
+      "EV-031",
+      "EV-020",
+      "EV-014"
+    ]
+  }
+]

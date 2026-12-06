@@ -1,0 +1,154 @@
+{
+  "items": [
+    {
+      "kpi_id": "K-01",
+      "required_change": "+$75M, +15.0% relative in 36 months",
+      "achievable_range": "+$5M to +$12.3M in 36 months (about +1% to +2.5%; base +$7.2M from recovered lost sales)",
+      "verdict": "unrealistic",
+      "rationale": "The model sizes recovered revenue at $7.2M base and about $12.3M high, against a required +$75M, so even the high case is about one-sixth of the target. Lost sales of 2-4% of sales (EV-029, EV-031) cannot support +15%, and no sales-growth lever is modelled.",
+      "evidence_ids": [
+        "EV-029",
+        "EV-031",
+        "EV-012",
+        "EV-001"
+      ],
+      "data_gaps": [
+        "Revenue growth drivers outside the stockout pool (price, space, new stores)",
+        "Whether lost sales are measured at retail or margin value"
+      ],
+      "recommended_target": "Committed +$5M to +$7M; stretch up to +$12M within 36 months (about +1.4% to +2.4%)"
+    },
+    {
+      "kpi_id": "K-02",
+      "required_change": "+5.0 pts, +20.0% relative in 36 months",
+      "achievable_range": "+0.3 pts to +1.0 pts in 36 months (base about +0.5 pts)",
+      "verdict": "unrealistic",
+      "rationale": "The planning range is +0.3 to +1.0 pt, and 30% exceeds the 29% of top-quartile independents (EV-047, EV-061). Peers moved about +0.5 pt in one year (EV-046). +5 pts needs about $25M of extra profit against a modelled $7.4M base and $12.6M high run-rate.",
+      "evidence_ids": [
+        "EV-046",
+        "EV-047",
+        "EV-061",
+        "EV-056",
+        "EV-065"
+      ],
+      "data_gaps": [
+        "Margin definition and base (total store vs category)",
+        "Mix and pricing levers not modelled"
+      ],
+      "recommended_target": "Committed +0.3 pts to +0.5 pts; stretch +1.0 pt (25.3% to 26.0%) in 36 months"
+    },
+    {
+      "kpi_id": "K-03",
+      "required_change": "-$7.5M, -50.0% relative in 36 months",
+      "achievable_range": "-$2.3M to -$6.6M in 36 months (about -16% to -44%; base -$4.2M, -28%)",
+      "verdict": "unrealistic",
+      "rationale": "LV-01 and LV-02 deliver $4.2M base and $6.6M high, against a required $7.5M, so the target exceeds the high case. Peer reductions are modest: -24.8% in tons over 3 years (EV-014) and about -12% in a year in fresh departments (EV-010).",
+      "evidence_ids": [
+        "EV-014",
+        "EV-010",
+        "EV-009",
+        "EV-018",
+        "EV-051"
+      ],
+      "data_gaps": [
+        "Ledger split of write-offs and markdowns",
+        "Waste definition: cost or retail value"
+      ],
+      "recommended_target": "Committed -$4.2M (-28%); stretch -$6.6M (-44%) in 36 months"
+    },
+    {
+      "kpi_id": "K-04",
+      "required_change": "-$18M, -60.0% relative in 36 months",
+      "achievable_range": "-$3.9M to -$12.3M in 36 months (about -13% to -41%; base -$7.2M, -24%)",
+      "verdict": "unrealistic",
+      "rationale": "Modelled recovery is about 24% of the pool at base and 41% at high, against a required 60%. 30% of out-of-stock demand shifts to competitors (EV-032) and lost sales are only 2.1-4% of sales (EV-031, EV-029), limiting recovery. The $30M baseline looks high at 6% of sales.",
+      "evidence_ids": [
+        "EV-029",
+        "EV-031",
+        "EV-032",
+        "EV-027"
+      ],
+      "data_gaps": [
+        "Definition of lost sales and its measurement basis",
+        "Retail vs margin valuation"
+      ],
+      "recommended_target": "Committed -$7M (-24%); stretch -$12M (-41%) in 36 months"
+    },
+    {
+      "kpi_id": "K-05",
+      "required_change": "-$16.2M, -25.0% relative in 36 months",
+      "achievable_range": "-$3.3M to -$10.4M in 36 months (about -5% to -16%; base -$6.5M, -10%)",
+      "verdict": "unrealistic",
+      "rationale": "The one-off release is modelled at $6.5M base and $10.4M high, against a required $16.2M. A 25% cut implies about 24 days of COGS, in the range of best-in-class peers (22-30 days, EV-036, EV-041), while availability must also rise.",
+      "evidence_ids": [
+        "EV-033",
+        "EV-036",
+        "EV-041",
+        "EV-038"
+      ],
+      "data_gaps": [
+        "Client COGS and current inventory days",
+        "Inventory split by DC vs store and by category"
+      ],
+      "recommended_target": "Committed -$6.5M (-10%); stretch -$10.4M (-16%) in 36 months"
+    },
+    {
+      "kpi_id": "K-06",
+      "required_change": "+20.0 pts, +30.8% relative in 36 months",
+      "achievable_range": "+8 pts to +20 pts in 36 months (base about +10 pts enterprise-wide; pilot categories reach the upper end)",
+      "verdict": "stretch",
+      "rationale": "Vendor evidence is optimistic (EV-002 to EV-004): WAPE falls 38.4% relative, from 29.8% to 18.3%, implying about +11 pts. The required +20 pts sits between base and high, and 85% is a pilot-category threshold given uneven data maturity.",
+      "evidence_ids": [
+        "EV-001",
+        "EV-002",
+        "EV-003",
+        "EV-004",
+        "EV-005"
+      ],
+      "data_gaps": [
+        "Accuracy formula, level (SKU-store, week) and horizon",
+        "Whether the 85%+ target is open-ended"
+      ],
+      "recommended_target": "Committed +10 pts (about 75%) enterprise-wide; stretch 85% in pilot categories, within 36 months"
+    },
+    {
+      "kpi_id": "K-07",
+      "required_change": "+4.0 pts, +4.5% relative in 36 months",
+      "achievable_range": "+1.6 pts to +4.9 pts in 36 months (base +2.9 pts)",
+      "verdict": "stretch",
+      "rationale": "The modelled path is +1.6/+2.9/+4.9 pts at low/base/high, so +4 pts lies between base and high and needs near-high lost-sales recovery. The path assumes recovery closes the gap proportionally, which is untested. The 94.3% US comparator (EV-020) and 89.7% UK audit (EV-025) show 92% is credible in level but definitions differ.",
+      "evidence_ids": [
+        "EV-020",
+        "EV-025",
+        "EV-031",
+        "EV-032"
+      ],
+      "data_gaps": [
+        "Availability definition and measurement basis (POS-modelled vs shelf audit)",
+        "Validated link between lost-sales recovery and availability"
+      ],
+      "recommended_target": "Committed +2.9 pts (about 91%); stretch +4 pts (92%) within 36 months, validated in pilot"
+    },
+    {
+      "kpi_id": "K-08",
+      "required_change": "+17.0 pts, +21.8% relative in 36 months",
+      "achievable_range": "undeterminable; provisional assumption +3 pts to +8 pts in 36 months",
+      "verdict": "undeterminable",
+      "rationale": "There is no external supplier OTD benchmark in the register and no definition (OTD vs OTIF, tolerance window). The only lever (LV-05) is an unevidenced assumption, and supplier maturity is uneven (C-04).",
+      "evidence_ids": [],
+      "data_gaps": [
+        "OTD definition and measurement window",
+        "Supplier-level baseline distribution",
+        "External supplier OTD benchmark"
+      ],
+      "recommended_target": "Define OTD and baseline by supplier in the first 90 days; provisional (assumption) +3 pts to +8 pts, to be fixed at Gate 1"
+    }
+  ],
+  "consistency_findings": [
+    "Lost sales of $30M on $500M revenue is a 6% rate versus 2.1% (EV-031) and 4% (EV-029), so the baseline or its valuation basis is doubtful.",
+    "K-04 asks for -$18M of lost sales, yet K-01 needs +$75M revenue; even full recovery of $18M at retail is only 24% of the +$75M, so the revenue target needs other drivers.",
+    "K-05 cuts inventory 25% ($65M to $48.8M) while K-07 raises availability 4 pts and K-04 cuts lost sales 60%, which pull against each other and against the no-harm constraint C-05.",
+    "K-02 +5 pts on $575M revenue is about $28.8M extra gross profit (30% x $575M = $172.5M vs $125M), against a modelled run-rate benefit of $7.4M base and $12.6M high.",
+    "K-03 -$7.5M and K-02 margin gain both draw on waste savings, so the same dollars risk double counting under C-06; wastage savings of $7.5M alone would be only +1.5 pts of margin on $500M."
+  ]
+}

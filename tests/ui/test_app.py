@@ -48,6 +48,16 @@ def test_every_tab_renders(run_id: str) -> None:
     assert at.title[0].value == "Kestrel Components (fictional)"
 
 
+@pytest.mark.parametrize("run_id", ["mock-demo", "mock-demo-revision"])
+def test_every_tab_has_one_legend(run_id: str) -> None:
+    """Each run tab explains its codes in exactly one closed "How to read this tab" box."""
+    at = _app(run=run_id)
+    _assert_clean(at)
+    for tab in at.tabs[:9]:
+        legends = [e for e in tab.expander if "How to read this tab" in e.label]
+        assert len(legends) == 1, f"tab {tab.label} has {len(legends)} legends"
+
+
 def test_sidebar_navigation_keeps_the_selected_run() -> None:
     """Runs -> Architecture -> Runs comes back to the same run, even when the URL lost ``?run=``."""
     at = _app(run="mock-demo-revision")
@@ -207,3 +217,129 @@ def test_chart_scale_follows_magnitude() -> None:
     from rfp_engine.ui.tabs.tab_4_value import scale
 
     assert scale(2.5e9) == (1e9, "B") and scale(3e6, 1e3) == (1e6, "M") and scale(45_000) == (1e3, "k") and scale(0.0) == (1.0, "")
+
+
+# --------------------------------------------------------------------------- run options: rounds, budget, models
+
+
+def _new_run(monkeypatch: pytest.MonkeyPatch) -> tuple[AppTest, list[dict[str, Any]]]:
+    """The New run page with ``launcher.start_new_run`` replaced by a recorder that opens ``mock-demo``."""
+    from rfp_engine.ui import launcher
+
+    started: list[dict[str, Any]] = []
+    monkeypatch.setattr(launcher, "start_new_run", lambda path, label, options: started.append(options) or "mock-demo")
+    at = _app(page=shell.NEW_RUN_PAGE)
+    _assert_clean(at)
+    return at, started
+
+
+def test_new_run_page_has_rounds_budget_and_models(monkeypatch: pytest.MonkeyPatch) -> None:
+    from rfp_engine.registry import AGENTS
+    from rfp_engine.ui import launcher
+
+    at, _ = _new_run(monkeypatch)
+    rounds = next(s for s in at.slider if s.label == "Max QA rounds")
+    assert (rounds.min, rounds.max, rounds.value) == (1, 6, 3)
+    budget = next(n for n in at.number_input if n.label == "Budget cap (USD)")
+    assert (budget.min, budget.value) == (1.0, 15.0)
+    models = next(e for e in at.expander if e.label == "Models")
+    assert models.proto.expanded is False
+    sections = [m.value for m in models.markdown]
+    assert all(f"**{name}**" in sections for name in AGENTS.values())
+    defaults = launcher.resolved_models("default")
+    for role, model in defaults.items():
+        assert at.selectbox(key=f"model_default_{role}").value == model
+    assert not at.warning
+
+
+def test_new_run_models_note_rfp_profile_env(monkeypatch: pytest.MonkeyPatch) -> None:
+    from rfp_engine.ui import launcher
+
+    monkeypatch.setenv("RFP_PROFILE", "dev")
+    at, _ = _new_run(monkeypatch)
+    assert any("RFP_PROFILE=dev" in c.value for c in at.caption)
+    for role, model in launcher.resolved_models("dev").items():
+        assert at.selectbox(key=f"model_default_{role}").value == model
+
+
+def test_profile_switch_resets_model_pickers(monkeypatch: pytest.MonkeyPatch) -> None:
+    from rfp_engine.ui import launcher
+
+    at, _ = _new_run(monkeypatch)
+    at.selectbox(key="model_default_slides").select("anthropic/claude-haiku-5.5").run()
+    next(r for r in at.radio if r.label == "Model profile").set_value("dev").run()
+    _assert_clean(at)
+    for role, model in launcher.resolved_models("dev").items():
+        assert at.selectbox(key=f"model_dev_{role}").value == model
+
+
+def test_new_run_sends_only_changed_models(monkeypatch: pytest.MonkeyPatch) -> None:
+    at, started = _new_run(monkeypatch)
+    next(s for s in at.slider if s.label == "Max QA rounds").set_value(5)
+    next(n for n in at.number_input if n.label == "Budget cap (USD)").set_value(25.0)
+    at.selectbox(key="model_default_slides").select("anthropic/claude-haiku-5.5").run()
+    next(b for b in at.button if b.label == "Start run").click().run()
+    assert not at.exception
+    assert started == [{"profile": "default", "max_qa_rounds": 5, "max_cost_usd": 25.0, "evidence_mode": "live",
+                        "models": {"slides": "anthropic/claude-haiku-5.5"}}]
+
+
+def test_same_family_critic_warns(monkeypatch: pytest.MonkeyPatch) -> None:
+    at, _ = _new_run(monkeypatch)
+    at.selectbox(key="model_default_critic_ceo").select("anthropic/claude-opus-5.5").run()
+    _assert_clean(at)
+    assert any("less independent" in w.value for w in at.warning)
+
+
+def test_bad_custom_model_blocks_start(monkeypatch: pytest.MonkeyPatch) -> None:
+    at, _ = _new_run(monkeypatch)
+    at.selectbox(key="model_default_judge").select("Custom…").run()
+    at.text_input(key="custom_default_judge").input("not a model").run()
+    assert not at.exception
+    assert any("Custom model for judge" in e.value for e in at.error)
+    assert next(b for b in at.button if b.label == "Start run").disabled
+    at.text_input(key="custom_default_judge").input("google/gemini-3-pro").run()
+    _assert_clean(at)
+    assert not next(b for b in at.button if b.label == "Start run").disabled
+
+
+def test_revise_options_reach_the_launcher(monkeypatch: pytest.MonkeyPatch) -> None:
+    from rfp_engine.ui import launcher
+
+    calls: list[tuple] = []
+    monkeypatch.setattr(launcher, "start_revision", lambda parent, cr, options=None: calls.append((parent, cr, options)) or "mock-demo")
+    at = _app(run="mock-demo")
+    _assert_clean(at)
+    rounds = at.slider(key="rev_rounds_mock-demo")
+    budget = at.number_input(key="rev_budget_mock-demo")
+    cfg = data.load_run("mock-demo").config
+    assert (rounds.max, rounds.value, budget.value) == (6, cfg.max_qa_rounds, cfg.max_cost_usd)
+    rounds.set_value(6)
+    budget.set_value(30.0)
+    at.text_area(key="cr_mock-demo").input("Budget is now lower.")
+    next(b for b in at.button if b.label == "Start revision").click().run()
+    assert not at.exception
+    assert calls == [("mock-demo", "Budget is now lower.", {"max_qa_rounds": 6, "max_cost_usd": 30.0})]
+
+
+def test_untouched_revise_form_inherits_the_parent(monkeypatch: pytest.MonkeyPatch) -> None:
+    from rfp_engine.ui import launcher
+
+    calls: list[tuple] = []
+    monkeypatch.setattr(launcher, "start_revision", lambda parent, cr, options=None: calls.append((parent, cr, options)) or "mock-demo")
+    at = _app(run="mock-demo")
+    at.text_area(key="cr_mock-demo").input("Budget is now lower.")
+    next(b for b in at.button if b.label == "Start revision").click().run()
+    assert not at.exception
+    assert calls == [("mock-demo", "Budget is now lower.", {})]
+
+
+def test_revise_limits_outside_ui_bounds_are_kept() -> None:
+    """A CLI parent with 8 rounds / $0.5 shows clamped values; leaving them untouched sends nothing (inherits 8 / $0.5)."""
+    from rfp_engine.ui.tabs import tab_8_revise as rev
+
+    parent = {"max_qa_rounds": 8, "max_cost_usd": 0.5}
+    shown = rev.shown_limits(parent)
+    assert shown == {"max_qa_rounds": 6, "max_cost_usd": 1.0}
+    assert rev.changed_limits(dict(shown), shown) == {}
+    assert rev.changed_limits({"max_qa_rounds": 4, "max_cost_usd": 1.0}, shown) == {"max_qa_rounds": 4}

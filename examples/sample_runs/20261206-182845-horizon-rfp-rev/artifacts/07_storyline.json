@@ -1,0 +1,70 @@
+{
+  "situation": "Horizon Retail Group runs 150 stores, 4 DCs, 25,000 SKUs and 450 suppliers on $500M revenue at a 25% gross margin. It loses an estimated $15M a year to wastage and $30M to stockouts, with 65% forecast accuracy, 88% on-shelf availability and 78% supplier on-time delivery.",
+  "complication": "The executive committee has lowered the availability target from 97% to 92%, but the other 36-month targets (+$75M revenue, +5 pts margin, -50% waste, -60% lost sales, -25% inventory) still exceed what the evidence supports. Delivery must also fit an $8M cap, show measurable benefit within six months, avoid any ERP or POS replacement, protect availability, food safety and service, and work with uneven data and supplier maturity.",
+  "question": "Which of Horizon's targets can realistically be reached within $8M and 36 months, and what should the board fund first to show measurable benefit by month 6 without harming availability or food safety?",
+  "answer": "Fund a gated programme of add-on forecasting, replenishment, markdown and shrink tools on existing ERP/POS data. Start with pilots in about 20 data-mature stores from months 3-5 that are measured against matched controls, and widen the rollout only after a CFO-owned Gate 1. In parallel, re-base revenue, margin, waste, lost-sales and inventory targets to evidence-backed ranges, keep 92% availability as a pilot-validated stretch, and define supplier OTD within 90 days.",
+  "governing_thought": "Within $8M, Horizon can pursue a modelled $4M-$12.6M annual run-rate benefit from fresh waste and stockout fixes, but only if the board re-bases five of its eight targets.",
+  "key_lines": [
+    {
+      "message": "The value sits in fresh waste and stockout hotspots, not in headline growth. Ordering, static replenishment parameters and late markdowns drive both pools, so fresh forecasting and parameter resets are the core levers. However, the $30M lost-sales baseline is about 6% of sales versus 2.1-4% in benchmarks, and about 30% of out-of-stock demand is lost to competitors, so the recoverable pool is smaller than it looks and must be validated.",
+      "claim_ids": [
+        "CL-003",
+        "CL-004",
+        "CL-037",
+        "CL-039",
+        "CL-040",
+        "CL-078",
+        "CL-080"
+      ]
+    },
+    {
+      "message": "Revenue, margin, wastage, lost-sales and inventory targets are unrealistic and should be re-based, and forecast accuracy and availability are stretch targets. The re-based commitments are revenue +$5M to +$7M, margin +0.3 to +0.5 pts, wastage -28%, lost sales -24%, inventory -10%, and forecast accuracy +10 pts enterprise-wide, with 85% held as a pilot-category stretch. Against the revised 92% availability target, the base path reaches about 91%, so 92% remains a stretch to be validated in pilot. Supplier OTD of 95% cannot be assessed until it is defined, so it is held at a provisional +3 to +8 pts.",
+      "claim_ids": [
+        "CL-093",
+        "CL-094",
+        "CL-095",
+        "CL-096",
+        "CL-097",
+        "CL-098",
+        "CL-099",
+        "CL-100",
+        "CL-007",
+        "CL-008"
+      ]
+    },
+    {
+      "message": "Measurable benefit by month 6 is feasible, but only as pilot-level proof, not as a large financial result. Markdown/expiry, replenishment-reset and shrink pilots start in months 3-5, are measured against matched-control stores, and are protected by baseline floors for availability, food safety and fill rate. Realised benefit by month 6 is modest at $140k-$429k.",
+      "claim_ids": [
+        "CL-079",
+        "CL-080",
+        "CL-085",
+        "CL-091",
+        "CL-086"
+      ]
+    },
+    {
+      "message": "The business case is a positive but thin modelled scenario that should be funded in tranches. Programme cost is $7.5M, leaving $470k of headroom under the cap. Cumulative benefit over 36 months is $8.5M-$27.1M, giving an ROI of 0.1x-2.6x and base-case payback in month 17. The $3.2M-$10.4M inventory release is one-off cash and is kept out of the ROI. About $1.7M of the $7.4M base run-rate rests on assumption-only supplier, private-label and shrink levers.",
+      "claim_ids": [
+        "CL-087",
+        "CL-088",
+        "CL-089",
+        "CL-090",
+        "CL-092",
+        "CL-082",
+        "CL-084",
+        "CL-085"
+      ]
+    },
+    {
+      "message": "To start, Horizon needs to provide five things: written agreement to the re-based targets, agreed definitions for forecast accuracy, availability, lost sales and supplier OTD, Finance mapping of waste, markdown and shrink ledgers to single pools to prevent double counting, data on the 20 wave-1 stores and the late-supplier Pareto, and a CFO-owned Gate 1 threshold set by month 2.",
+      "claim_ids": [
+        "CL-004",
+        "CL-006",
+        "CL-007",
+        "CL-008",
+        "CL-100",
+        "CL-083"
+      ]
+    }
+  ]
+}

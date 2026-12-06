@@ -8,6 +8,13 @@ Usage:
 The client ("Kestrel Components", fictional) and all its numbers are invented. Every artifact is built
 from the Pydantic schemas and re-loaded through ``rfp_engine.ui.data`` to prove it validates.
 No model calls are made.
+
+Everything the UI explains with engine terms comes from the engine's own code, so the demo never contradicts the
+legends: the intake report (stage 01 quote check), D1-D12 names and severities (``stage_12_checks.checks.CHECKS``),
+one D5 result per constraint (``constraint_rules.check_constraints``), objection ids, owners and routing
+(``stage_14_gate.objections``), gate decisions and reasons (``stage_14_gate.gate.decide``) and, for the revision,
+the requirement diff, the 'What changed' slide and slide changes (``rfp_engine.revision.diff``).
+Only the LLM outputs (critiques, responses, slide text) are hand-written.
 """
 
 from __future__ import annotations
@@ -32,8 +39,9 @@ import yaml
 from PIL import Image, ImageDraw, ImageFont
 from pptx import Presentation
 from pptx.util import Inches
-from pydantic import BaseModel
 
+from rfp_engine.agent_1_research.stage_01_intake.extract import build_intake_report as engine_intake_report
+from rfp_engine.agent_1_research.stage_01_intake.extract import check_quotes
 from rfp_engine.agent_1_research.stage_01_intake.schema import (
     ClientProfile,
     Constraint,
@@ -69,15 +77,22 @@ from rfp_engine.agent_2_strategy.stage_10_slides.schema import (
     SlideSpec,
     TableSpec,
 )
+from rfp_engine.agent_3_qa.stage_12_checks.checks import CHECKS
+from rfp_engine.agent_3_qa.stage_12_checks.constraint_rules import check_constraints
+from rfp_engine.agent_3_qa.stage_12_checks.index import LEDGER_SECTION, WHAT_CHANGED_SECTION
 from rfp_engine.agent_3_qa.stage_12_checks.schema import CheckResult
 from rfp_engine.agent_3_qa.stage_13_critique.schema import Critique, ObjectionDraft, RubricScore
-from rfp_engine.agent_3_qa.stage_14_gate.schema import OWNER_AGENT, ROUTING, GateResult, Objection
+from rfp_engine.agent_3_qa.stage_14_gate.gate import BLOCKING, decide
+from rfp_engine.agent_3_qa.stage_14_gate.objections import objections_from_checks, objections_from_critique
+from rfp_engine.agent_3_qa.stage_14_gate.schema import OWNER_AGENT, GateResult, Objection
 from rfp_engine.agent_3_qa.stage_16_finalize.schema import TraceabilityMatrix, TraceRow
 from rfp_engine.core import runstore
+from rfp_engine.core.context import ArtifactBundle
 from rfp_engine.core.format import money
 from rfp_engine.core.schemas.common import NumberRef, Range3
 from rfp_engine.core.schemas.run import LLMCallRecord, RunConfig, RunEvent, RunManifest, StageRecord
 from rfp_engine.registry import STAGE_BY_ID
+from rfp_engine.revision.diff import extraction_diff, place_what_changed, slide_changes, what_changed_slide
 from rfp_engine.ui import data
 
 BASE_RUN_ID = "mock-demo"
@@ -85,6 +100,7 @@ REVISION_RUN_ID = "mock-demo-revision"
 CURRENCY = "EUR"
 HORIZON = 36
 TTV = 6
+MAX_QA_ROUNDS = 3
 START = datetime(2026, 12, 1, 9, 0, 0, tzinfo=UTC)
 
 RFP_TEXT = """# Request for Proposal: Plant Performance Programme
@@ -260,22 +276,8 @@ def _constraint(i: int, kind: str, text: str, quote: str, *, amount: float | Non
 
 
 def build_intake_report(ex: RFPExtraction, text: str) -> dict[str, Any]:
-    """Quote verification + KPI arithmetic summary, as the intake stage reports it."""
-    quotes = ([r.source_quote for r in ex.requirements] + [k.source_quote for k in ex.kpis] +
-              [c.source_quote for c in ex.constraints] + [s.source_quote for s in ex.scope_areas])
-    unverified = [q for q in quotes if q not in text]
-    arithmetic = []
-    for k in ex.kpis:
-        if k.baseline is not None and k.target is not None:
-            arithmetic.append({"kpi_id": k.id, "baseline": k.baseline, "target": k.target,
-                               "delta": round(k.target - k.baseline, 2), "delta_pct": round((k.target - k.baseline) / k.baseline * 100, 1)})
-    return {
-        "quotes_checked": len(quotes),
-        "quotes_verified": len(quotes) - len(unverified),
-        "unverified_quotes": unverified,
-        "kpi_arithmetic": arithmetic,
-        "data_gaps": [f"{k.id} {k.name}: no baseline" for k in ex.kpis if k.baseline is None],
-    }
+    """The '01_intake_report' exactly as stage 01 writes it (engine quote check and KPI arithmetic)."""
+    return engine_intake_report(ex, check_quotes(ex, text), requote_attempted=False, magnitude_fixes=[])
 
 
 def build_constraint_review() -> ConstraintReview:
@@ -641,18 +643,30 @@ _SLIDES: list[tuple[str, str, str, list[str], list[str], list[str], int]] = [
 ]
 
 
-def build_ghost_deck() -> GhostDeck:
+# Revision titles: slide 9 is reworded (matched as 'changed'), slide 11 is rewritten (shows as 'removed' + 'added').
+_REVISED_TITLES = {9: "Investment stays inside the lowered cap, with thin headroom",
+                   11: "An energy quick win joins the first phase; foundation and scale phases follow"}
+
+
+def slide_plan(v: Variant) -> list[tuple[str, str, str, list[str], list[str], list[str], int]]:
+    """The ghost-deck plan for a variant (the revision rewords two action titles)."""
+    if not v.energy_workstream:
+        return list(_SLIDES)
+    return [(a, s, _REVISED_TITLES.get(i, t), *rest) for i, (a, s, t, *rest) in enumerate(_SLIDES, start=1)]
+
+
+def build_ghost_deck(v: Variant) -> GhostDeck:
     return GhostDeck(slides=[GhostSlide(order=i, archetype=a, section=s, action_title=t, purpose=f"{s}: {t[:40]}", requirement_ids=r,
-                                        key_line_index=k) for i, (a, s, t, r, _, _, k) in enumerate(_SLIDES, start=1)])
+                                        key_line_index=k) for i, (a, s, t, r, _, _, k) in enumerate(slide_plan(v), start=1)])
 
 
-def build_deck_spec(bc: BusinessCase, ex: RFPExtraction) -> DeckSpec:
+def build_deck_spec(bc: BusinessCase, ex: RFPExtraction, v: Variant) -> DeckSpec:
     """Twelve two-column slide specs; numbers are bound to CALC refs or evidence ids."""
     run_rate = NumberRef(value=bc.annual_run_rate_total.base, unit="currency", display=money(bc.annual_run_rate_total.base, CURRENCY),
                          source="CALC:business_case.annual_run_rate_total.base")
     cost = NumberRef(value=bc.costs_total, unit="currency", display=money(bc.costs_total, CURRENCY), source="CALC:business_case.costs_total")
     slides = []
-    for i, (arch, section, title, reqs, evs, cls, _) in enumerate(_SLIDES, start=1):
+    for i, (arch, section, title, reqs, evs, cls, _) in enumerate(slide_plan(v), start=1):
         left = _text_col("Situation", [f"{section}: key facts", "Evidence summarised from accepted sources"], cls)
         right = _text_col("So what", ["Implication for the programme"], cls)
         if arch == "chart_insight" and section == "Business case":
@@ -682,23 +696,59 @@ def _text_col(heading: str, lines: list[str], claim_ids: list[str]) -> Column:
                   table=None, cards=[])
 
 
-# --------------------------------------------------------------------------- stage 12: QA
+# --------------------------------------------------------------------------- stage 12-15: QA
 
-_CHECK_NAMES = {
-    "D1": "Ids resolve", "D2": "Quotes verified", "D3": "Number binding", "D4": "Recompute", "D5": "Compiled constraints",
-    "D6": "Double counting", "D7": "Grounding", "D8": "Coverage", "D9": "Scope", "D10": "Format", "D11": "Source quality",
-    "D12": "Overpromise lexicon",
+# Pass text of each check as the engine words it (d01_ids.py ... d12_overpromise.py); D5 is run for real below.
+_CHECK_OK = {
+    "D1": "All referenced ids, NumberRef sources and CALC paths resolve",
+    "D2": "All RFP quotes and evidence quotes verified (fuzzy pass: EV-004)",
+    "D3": "Every number on every slide is bound to a source",
+    "D4": "Business case recomputed and matches; all CALC numbers match",
+    "D6": "Each lever in one pool, pools within baselines, no duplicates, working capital excluded from ROI",
+    "D7": "All claims grounded in accepted evidence; assumptions visibly flagged",
+    "D8": "All must-have requirements and KPIs covered (deliverable/evaluation requirements ['R-06', 'R-07', 'R-10'] checked via D10)",
+    "D9": "Every initiative and lever maps to a requirement and an RFP scope area (excluded solutions checked in D5)",
+    "D10": "{n} main slides within bounds; layout and text budgets respected",
+    "D11": "Benchmark tier rules satisfied",
+    "D12": "No certainty / guarantee language",
+}
+# Round 1 fails two checks, in the engine's finding format "<target>: <message>"; round 2 passes everything.
+_ROUND1_FAILS = {
+    "D3": ("SL-07", "SL-07: unbound number 'EUR 2.1M' in right.bullet[0]"),
+    "D7": ("SL-08", "SL-08: uses assumptions ['ASSUMPTION:downtime-hour-cost'] but has no 'assumption' callout"),
+}
+# Authors' answers to round 1's blocker/major objections, by target id (deterministic ones are always 'fixed').
+_RESPONSES = {
+    "SL-07": ("fixed", "Bound EUR 2.1M to CALC:business_case.one_off_working_capital.base", []),
+    "SL-08": ("fixed", "Added an 'assumption' callout for the downtime cost per hour", []),
+    "LV-04": ("fixed", "LV-04 now acts on the scrap pool remaining after LV-03", []),
+    "K-01": ("rebutted", "SL-10 already labels the OEE target a stretch and recommends 72%, citing the evidence range", ["EV-002", "EV-005"]),
 }
 
 
-def build_checks(round_no: int, constraint_ids: list[str]) -> list[CheckResult]:
-    failing = {"D3": (["SL-07"], "'EUR 2.1M released' on SL-07 has no NumberRef"), "D7": (["CL-008"], "CL-008 used as fact without evidence")}
-    out = []
-    for cid, name in _CHECK_NAMES.items():
-        fail = round_no == 1 and cid in failing
-        targets = failing[cid][0] if fail else (constraint_ids[:5] if cid == "D5" else [])
-        out.append(CheckResult(check_id=cid, name=name, passed=not fail, severity="blocker" if cid in ("D3", "D5") else "major",
-                               target_ids=targets, detail=failing[cid][1] if fail else "ok"))
+def build_bundle(v: Variant, arts: dict[str, Any]) -> ArtifactBundle:
+    """The typed bundle the engine's QA code reads."""
+    return ArtifactBundle(rfp_text=rfp_text(v), extraction=arts["01_extraction"], constraint_review=arts["02_constraint_review"],
+                          issue_tree=arts["03_issue_tree"], sources=arts["04_sources"], evidence=arts["04_evidence"], claims=arts["06_claims"],
+                          value_model=arts["05_value_model"], business_case=arts["05_business_case"], realism=arts["06_realism"].items,
+                          storyline=arts["07_storyline"], solution=arts["08_solution"], ghost_deck=arts["09_ghost_deck"],
+                          deck=arts["10_deck_spec"])
+
+
+def build_checks(round_no: int, bundle: ArtifactBundle) -> list[CheckResult]:
+    """One result per engine check, in engine order; D5 is the engine's own per-constraint check (D5:C-xx)."""
+    main = sum(1 for s in bundle.deck.slides if s.section not in (WHAT_CHANGED_SECTION, LEDGER_SECTION))
+    out: list[CheckResult] = []
+    for cid, name, severity, _fn in CHECKS:
+        if cid == "D5":
+            out += check_constraints(bundle)
+            continue
+        if round_no == 1 and cid in _ROUND1_FAILS:
+            target, detail = _ROUND1_FAILS[cid]
+            out.append(CheckResult(check_id=cid, name=name, passed=False, severity=severity, target_ids=[target], detail=detail))
+        else:
+            out.append(CheckResult(check_id=cid, name=name, passed=True, severity=severity, target_ids=[],
+                                   detail=_CHECK_OK[cid].format(n=main)))
     return out
 
 
@@ -729,39 +779,39 @@ def build_critique(persona: str, round_no: int) -> Critique:
                     objections=objections, would_sign=round_no == 2)
 
 
-def build_objections() -> list[Objection]:
-    """Full ledger after round 2: round-1 objections resolved, one minor carried to open issues."""
-    def obj(oid: str, rnd: int, by: str, target: str, cat: str, sev: str, finding: str, fix: str, status: str, resp: str,
-            ev: list[str]) -> Objection:
-        return Objection(id=oid, round=rnd, raised_by=by, target_id=target, category=cat, severity=sev, finding=finding, check_used="",
-                         required_fix=fix, owner=ROUTING[cat], status=status, response=resp, response_evidence_ids=ev)
+@dataclass
+class QA:
+    """The QA loop as the engine runs it: checks, critiques, objection ledger and one gate result per round."""
 
-    return [
-        obj("OBJ-01-01", 1, "deterministic", "SL-07", "hallucination", "blocker", "Unbound number on SL-07", "Bind to CALC ref or remove",
-            "fixed", "Bound to CALC:waterfall.LV-06.annual_run_rate.base", []),
-        obj("OBJ-01-02", 1, "deterministic", "CL-008", "evidence", "major", "Assumption presented as fact", "Flag as assumption",
-            "fixed", "Marked as assumption with callout on SL-08", []),
-        obj("OBJ-01-03", 1, "partner", "LV-04", "double_count", "major", "Inspection and SPC both sized on full scrap pool",
-            "Size LV-04 on remaining pool", "fixed", "LV-04 now acts on pool remaining after LV-03", []),
-        obj("OBJ-01-04", 1, "partner", "K-01", "overpromise", "major", "OEE target implied achievable", "State stretch, recommend 72%",
-            "rebutted", "Deck already labels K-01 stretch on SL-10; evidence range cited", ["EV-002", "EV-005"]),
-        obj("OBJ-01-05", 1, "ceo", "SL-11", "clarity", "minor", "No decision gates on roadmap", "Add gates at months 6 and 18",
-            "fixed", "Gates added", []),
-        obj("OBJ-02-01", 2, "partner", "SL-09", "clarity", "minor", "Cost table rounding inconsistent", "Round to EUR 0.1M",
-            "carried_to_open_issues", "Listed on the open issues slide", []),
-    ]
+    checks: dict[int, list[CheckResult]]
+    critiques: dict[tuple[str, int], Critique]
+    ledger: list[Objection]
+    gates: list[GateResult]
+    answered: list[Objection]  # round-1 objections the authors answered in 15 Respond
 
 
-def build_gate_history(checks: dict[int, list[CheckResult]], crit: dict[tuple[str, int], Critique]) -> list[GateResult]:
-    out = []
-    for rnd, decision, majors, blockers, route, reason in [
-        (1, "revise", 3, 1, ["research", "value", "strategy"], "D3 and D7 failed; 1 blocker and 3 majors open"),
-        (2, "pass", 0, 0, [], "All checks pass; no open blockers or majors; rubric minimum above 3.5"),
-    ]:
-        p, c = crit[("partner", rnd)].rubric, crit[("ceo", rnd)].rubric
-        out.append(GateResult(round=rnd, checks=checks[rnd], partner_scores=p, ceo_scores=c, rubric_min=min(min(s.score for s in p), min(s.score for s in c)),
-                              open_blockers=blockers, open_majors=majors, decision=decision, route_to=route, reason=reason))
-    return out
+def build_qa(bundle: ArtifactBundle) -> QA:
+    """Round 1 fails (revise), the authors fix or rebut, round 2 passes. Minor objections are never answered."""
+    qa = QA(checks={}, critiques={}, ledger=[], gates=[], answered=[])
+    for rnd in (1, 2):
+        checks = qa.checks[rnd] = build_checks(rnd, bundle)
+        partner = qa.critiques[("partner", rnd)] = build_critique("partner", rnd)
+        ceo = qa.critiques[("ceo", rnd)] = build_critique("ceo", rnd)
+        new = objections_from_checks(checks, rnd)
+        new += objections_from_critique(partner, "partner", rnd, len(new))
+        new += objections_from_critique(ceo, "ceo", rnd, len(new))
+        qa.ledger.extend(new)
+        gate = decide(rnd, checks, partner, ceo, new, MAX_QA_ROUNDS)
+        qa.gates.append(gate)
+        if gate.decision != "revise":
+            continue
+        for o in new:  # 15 Respond: only open blocker/major objections; a failed check cannot be argued away
+            if o.status == "open" and o.severity in BLOCKING:
+                action, text, ev = _RESPONSES.get(o.target_id, ("fixed", "Fix applied", []))
+                o.status = "fixed" if o.raised_by == "deterministic" else action
+                o.response, o.response_evidence_ids = text, ev
+                qa.answered.append(o)
+    return qa
 
 
 def build_traceability(ex: RFPExtraction, deck: DeckSpec, vm: ValueModelDraft, sol: SolutionPlan, claims: list[Claim]) -> TraceabilityMatrix:
@@ -852,7 +902,7 @@ _STAGE_PLAN: list[tuple[str, list[str], list[tuple[str, int, int, float]], list[
 _STEPS = {"search": "search", "extract": "extract", "judge": "verify"}  # evidence sub-steps by LLM role
 
 
-def build_events(v: Variant, reused: set[str]) -> Recorder:
+def build_events(v: Variant, reused: set[str], qa: QA) -> Recorder:
     """A realistic event stream: stages, narration, LLM calls, QA round 1 (revise) and round 2 (pass)."""
     rec = Recorder()
     rec.emit("run_started", "system", "run", "Run started" + (" (revision)" if v.energy_workstream else ""), dt=0)
@@ -867,21 +917,28 @@ def build_events(v: Variant, reused: set[str]) -> Recorder:
             rec.llm(agent, stage, role, tin, tout, lat, step=step)
         for m in msgs:
             rec.emit("agent_message", agent, stage, m, dt=1.5)
+        if stage == "10_slides" and v.energy_workstream:
+            rec.emit("agent_message", agent, stage, "Added the code-built 'What changed' slide after the executive summary", dt=0.5)
         for a in arts:
             rec.emit("artifact_written", agent, stage, f"wrote {a.lstrip('@')}", dt=0.5, **({"path": "deck"} if a == "@deck" else {"name": a}))
         rec.emit("stage_finished", agent, stage, f"{stage} finished", dt=0.5)
-    _qa_events(rec)
-    rec.emit("run_finished", "system", "run", "Run completed: gate passed in round 2", dt=1.0, status="completed")
+    _qa_events(rec, qa)
+    rec.emit("run_finished", "system", "run", f"Run completed · ${rec.cost:.2f} · {len(rec.calls)} LLM calls", dt=1.0, status="completed",
+             cost_usd=round(rec.cost, 4))
     return rec
 
 
-def _qa_events(rec: Recorder) -> None:
-    for rnd in (1, 2):
+def _qa_events(rec: Recorder, qa: QA) -> None:
+    """QA events worded as stages 12-16 word them."""
+    for gate in qa.gates:
+        rnd = gate.round
+        checks = qa.checks[rnd]
         rec.emit("stage_started", "qa", "12_checks", f"12_checks started (round {rnd})")
-        for c in build_checks(rnd, []):
-            if not c.passed:
-                rec.emit("check_result", "qa", "12_checks", f"{c.check_id} {c.name} failed: {c.detail}", check_id=c.check_id, passed=False)
-        rec.emit("agent_message", "qa", "12_checks", f"Deterministic checks: {'10/12' if rnd == 1 else '12/12'} passed")
+        failed = [c for c in checks if not c.passed]
+        for c in failed:
+            rec.emit("check_result", "qa", "12_checks", f"{c.check_id} {c.name}: {c.detail[:200]}", passed=False, severity=c.severity,
+                     check_id=c.check_id)
+        rec.emit("agent_message", "qa", "12_checks", f"Deterministic checks: {len(checks) - len(failed)}/{len(checks)} passed")
         rec.emit("artifact_written", "qa", "12_checks", f"wrote 12_checks_round_{rnd}", dt=0.3, name=f"12_checks_round_{rnd}", round=rnd)
         rec.emit("stage_finished", "qa", "12_checks", f"12_checks finished (round {rnd})", dt=0.5)
 
@@ -893,31 +950,36 @@ def _qa_events(rec: Recorder) -> None:
         rec.emit("stage_finished", "qa", "13_critique", f"13_critique finished (round {rnd})", dt=0.5)
 
         rec.emit("stage_started", "qa", "14_gate", f"14_gate started (round {rnd})")
-        for o in build_objections():
+        for o in qa.ledger:
             if o.round == rnd:
-                rec.emit("objection_raised", "qa", "14_gate", f"[{o.severity}] {o.target_id}: {o.finding}", objection_id=o.id, severity=o.severity,
-                         owner=o.owner, target_id=o.target_id)
+                rec.emit("objection_raised", "qa", "14_gate", f"[{o.severity}] {o.raised_by} → {o.target_id}: {o.finding[:220]}",
+                         objection_id=o.id, severity=o.severity, owner=o.owner, category=o.category)
         for a in ["14_objections", "14_gate_history"]:
             rec.emit("artifact_written", "qa", "14_gate", f"wrote {a}", dt=0.3, name=a, round=rnd)
-        decision = "revise" if rnd == 1 else "pass"
-        rec.emit("gate_decision", "qa", "14_gate", f"Gate round {rnd}: {decision.upper()}", decision=decision, round=rnd)
+        rec.emit("gate_decision", "qa", "14_gate", f"Gate round {rnd}: {gate.decision.upper()} — {gate.reason}", decision=gate.decision,
+                 round=rnd, route_to=gate.route_to, open_blockers=gate.open_blockers, open_majors=gate.open_majors, rubric_min=gate.rubric_min)
         rec.emit("stage_finished", "qa", "14_gate", f"14_gate finished (round {rnd})", dt=0.5)
-        if rnd == 1:
-            _respond_events(rec)
+        if gate.decision == "revise":
+            _respond_events(rec, qa, rnd)
     rec.emit("stage_started", "qa", "16_finalize", "16_finalize started")
     rec.emit("artifact_written", "qa", "16_finalize", "wrote 16_traceability", dt=0.3, name="16_traceability")
     rec.emit("stage_finished", "qa", "16_finalize", "16_finalize finished", dt=0.5)
 
 
-def _respond_events(rec: Recorder) -> None:
-    rec.emit("stage_started", "qa", "15_respond", "Owners responding to round-1 objections")
+def _respond_events(rec: Recorder, qa: QA, rnd: int) -> None:
+    answered = [o for o in qa.answered if o.round == rnd]
+    rec.emit("stage_started", "qa", "15_respond", f"15_respond started (round {rnd})")
+    rec.emit("agent_message", "strategy", "15_respond", f"Responding to {len(answered)} open objection(s)")
     rec.llm("qa", "15_respond", "responder", 15000, 2200, 22.0)
-    for o in build_objections():
-        if o.round == 1:
-            agent = OWNER_AGENT[o.owner]
-            rec.emit("agent_message", agent, "15_respond", f"{o.id} {o.status}: {o.response}")
-            rec.emit("objection_resolved", agent, "15_respond", f"{o.id} -> {o.status}", objection_id=o.id, status=o.status)
-    rec.emit("stage_finished", "qa", "15_respond", "Responses complete; slides and render re-run")
+    for o in answered:
+        label = "fix planned (re-verified next round)" if o.status == "fixed" else o.status
+        rec.emit("objection_resolved", OWNER_AGENT[o.owner], "15_respond", f"{o.id} {label}: {o.response[:220]}", objection_id=o.id,
+                 action=o.status)
+    fixed = [o for o in answered if o.status == "fixed"]
+    owners = {o.owner for o in fixed}
+    route = "rework_numbers" if owners & {"research", "value"} else ("rework_slides" if "strategy" in owners else "rebuttals_only")
+    rec.emit("agent_message", "qa", "15_respond", f"Round {rnd}: {len(fixed)} objections to fix, {len(answered) - len(fixed)} rebutted → rework via {route}")
+    rec.emit("stage_finished", "qa", "15_respond", f"15_respond finished (round {rnd})", dt=0.5)
 
 
 # --------------------------------------------------------------------------- deck files
@@ -978,48 +1040,36 @@ def write_exports(store: runstore.RunStore, sources: list[SourceCandidate], tm: 
 # --------------------------------------------------------------------------- assembling runs
 
 
-def build_artifacts(v: Variant) -> dict[str, BaseModel | list[Any] | dict[str, Any]]:
-    """Every artifact of a completed run, keyed by artifact name."""
+def build_artifacts(v: Variant, diff: dict[str, Any] | None = None) -> tuple[dict[str, Any], QA]:
+    """Every artifact of a completed run, keyed by artifact name, plus the QA loop that produced the QA artifacts.
+
+    ``diff`` (revision runs): the requirement diff; the engine's 'What changed' slide is added after the executive summary.
+    """
     ex = build_extraction(v)
     sources = build_sources()
-    evidence = build_evidence(sources)
     claims = build_claims()
     vm = build_value_model(v)
     bc = build_business_case(vm, v)
     sol = build_solution(v)
-    deck = build_deck_spec(bc, ex)
-    cids = [c.id for c in ex.constraints]
-    checks = {r: build_checks(r, cids) for r in (1, 2)}
-    crit = {(p, r): build_critique(p, r) for p in ("partner", "ceo") for r in (1, 2)}
     arts: dict[str, Any] = {
         "01_extraction": ex, "01_intake_report": build_intake_report(ex, rfp_text(v)), "02_constraint_review": build_constraint_review(),
-        "03_issue_tree": build_issue_tree(), "04_sources": sources, "04_evidence": evidence, "05_value_model": vm, "05_business_case": bc,
-        "06_realism": build_realism(), "06_claims": claims, "07_storyline": build_storyline(), "08_solution": sol,
-        "09_ghost_deck": build_ghost_deck(), "10_deck_spec": deck, "14_objections": build_objections(),
-        "14_gate_history": build_gate_history(checks, crit), "16_traceability": build_traceability(ex, deck, vm, sol, claims),
+        "03_issue_tree": build_issue_tree(), "04_sources": sources, "04_evidence": build_evidence(sources), "05_value_model": vm,
+        "05_business_case": bc, "06_realism": build_realism(), "06_claims": claims, "07_storyline": build_storyline(), "08_solution": sol,
+        "09_ghost_deck": build_ghost_deck(v), "10_deck_spec": build_deck_spec(bc, ex, v),
     }
+    bundle = build_bundle(v, arts)
+    if diff is not None:
+        slide = what_changed_slide(diff, bundle, order=len(bundle.deck.slides) + 1)
+        if slide is not None:
+            bundle.deck = arts["10_deck_spec"] = place_what_changed(bundle.deck, slide)
+    qa = build_qa(bundle)
+    arts |= {"14_objections": qa.ledger, "14_gate_history": qa.gates,
+             "16_traceability": build_traceability(ex, bundle.deck, vm, sol, claims)}
     for r in (1, 2):
-        arts[f"12_checks_round_{r}"] = checks[r]
+        arts[f"12_checks_round_{r}"] = qa.checks[r]
         for p in ("partner", "ceo"):
-            arts[f"13_critique_{p}_round_{r}"] = crit[(p, r)]
-    return arts
-
-
-def build_revision_diff(base: dict[str, Any], rev: dict[str, Any], reused: list[str], impacted: list[str]) -> dict[str, Any]:
-    """Requirement / constraint diff plus per-slide changes between the base and revised mock runs."""
-    b_ex, r_ex = base["01_extraction"], rev["01_extraction"]
-    b_req = {r.id: r for r in b_ex.requirements}
-    added = [{"id": r.id, "text": r.text} for r in r_ex.requirements if r.id not in b_req]
-    b_c = {c.id: c for c in b_ex.constraints}
-    modified = [{"id": c.id, "field": "amount", "before": b_c[c.id].amount, "after": c.amount, "text": c.text}
-                for c in r_ex.constraints if c.id in b_c and c.amount != b_c[c.id].amount]
-    slide_changes = [
-        {"slide_id": "SL-05", "change": "modified", "note": "Energy quick win added to the six-month plan"},
-        {"slide_id": "SL-08", "change": "modified", "note": "Benefits waterfall includes the energy lever"},
-        {"slide_id": "SL-09", "change": "modified", "note": f"Cost re-phased to fit {money(rev['05_business_case'].budget_cap, CURRENCY)} cap"},
-        {"slide_id": "SL-11", "change": "modified", "note": "Roadmap adds energy workstream"},
-    ]
-    return {"added": added, "removed": [], "modified": modified, "impacted_stages": impacted, "reused_stages": reused, "slide_changes": slide_changes}
+            arts[f"13_critique_{p}_round_{r}"] = qa.critiques[(p, r)]
+    return arts, qa
 
 
 def write_run(run_id: str, v: Variant, arts: dict[str, Any], rec: Recorder, parent: str | None, change_request: str,
@@ -1031,7 +1081,8 @@ def write_run(run_id: str, v: Variant, arts: dict[str, Any], rec: Recorder, pare
     store = runstore.RunStore(run_id)
     store.write_text("rfp.txt", rfp_text(v))
     cfg = RunConfig(rfp_path="mock://kestrel-components/rfp.md", run_label="Kestrel Components (mock)" + (" - revision" if parent else ""),
-                    parent_run_id=parent, change_request=change_request, models=dict(_MODELS), max_qa_rounds=3)
+                    parent_run_id=parent, change_request=change_request, models=dict(_MODELS), max_qa_rounds=MAX_QA_ROUNDS,
+                    evidence_mode="frozen" if parent else "live")
     store.write_config(cfg)
     for name, obj in arts.items():
         store.write_artifact(name, obj)
@@ -1041,13 +1092,14 @@ def write_run(run_id: str, v: Variant, arts: dict[str, Any], rec: Recorder, pare
         store.append_jsonl("llm_calls.jsonl", c)
     render_deck_files(arts["10_deck_spec"], store.deck_dir)
     write_exports(store, arts["04_sources"], arts["16_traceability"])
-    store.write_manifest(_manifest(run_id, cfg, rec, parent, reused, recomputed, status="completed"))
+    store.write_manifest(_manifest(run_id, cfg, rec, parent, reused, recomputed, status="completed",
+                                   gates=[g.decision for g in arts["14_gate_history"]]))
     validate_run(run_id, expect_revision=parent is not None)
     return d
 
 
 def _manifest(run_id: str, cfg: RunConfig, rec: Recorder, parent: str | None, reused: list[str], recomputed: list[str],
-              status: str) -> RunManifest:
+              status: str, gates: list[str]) -> RunManifest:
     stages: list[StageRecord] = []
     started: dict[str, str] = {}
     spent: dict[str, float] = {}  # LLM cost of the stage run that is in progress (QA stages run once per round)
@@ -1064,7 +1116,7 @@ def _manifest(run_id: str, cfg: RunConfig, rec: Recorder, parent: str | None, re
     return RunManifest(
         run_id=run_id, parent_run_id=parent, label=cfg.run_label, rfp_path=cfg.rfp_path, rfp_hash="mock", created_at=rec.events[0].ts,
         finished_at=rec.events[-1].ts if done else None, status=status, models=cfg.models, stages=stages if done else [],
-        reused_stages=reused, recomputed_stages=recomputed, gate_decisions=["revise", "pass"] if done else [],
+        reused_stages=reused, recomputed_stages=recomputed, gate_decisions=gates if done else [],
         total_cost_usd=round(sum(c.cost_usd for c in rec.calls), 4), total_input_tokens=sum(c.input_tokens for c in rec.calls),
         total_output_tokens=sum(c.output_tokens for c in rec.calls), llm_calls=len(rec.calls), langfuse_trace_id=None, evidence_pack_id=None,
         git_sha=runstore.git_sha())
@@ -1085,13 +1137,17 @@ def validate_run(run_id: str, expect_revision: bool = False) -> None:
 
 def make_mock_runs() -> tuple[Path, Path]:
     """Write ``mock-demo`` (complete run) and ``mock-demo-revision`` (revision of it). Returns both dirs."""
-    base_arts = build_artifacts(BASE)
-    base_dir = write_run(BASE_RUN_ID, BASE, base_arts, build_events(BASE, set()), None, "", [], [])
+    base_arts, base_qa = build_artifacts(BASE)
+    base_dir = write_run(BASE_RUN_ID, BASE, base_arts, build_events(BASE, set(), base_qa), None, "", [], [])
     reused = ["03_issue_tree", "04_evidence", "06_realism", "07_storyline"]
     impacted = [s for s, *_ in _STAGE_PLAN if s not in reused]
-    rev_arts = build_artifacts(REVISED)
-    rev_arts["01_revision_diff"] = build_revision_diff(base_arts, rev_arts, reused, impacted)
-    rev_dir = write_run(REVISION_RUN_ID, REVISED, rev_arts, build_events(REVISED, set(reused)), BASE_RUN_ID, REVISION_REQUEST, reused, impacted)
+    diff = extraction_diff(base_arts["01_extraction"], build_extraction(REVISED))  # as stage 01 writes it
+    rev_arts, rev_qa = build_artifacts(REVISED, diff)
+    diff |= {"reused_stages": reused, "impacted_stages": impacted,  # as stage 16 completes it
+             "slide_changes": slide_changes(base_arts["10_deck_spec"], rev_arts["10_deck_spec"])}
+    rev_arts["01_revision_diff"] = diff
+    rev_dir = write_run(REVISION_RUN_ID, REVISED, rev_arts, build_events(REVISED, set(reused), rev_qa), BASE_RUN_ID, REVISION_REQUEST,
+                        reused, impacted)
     return base_dir, rev_dir
 
 

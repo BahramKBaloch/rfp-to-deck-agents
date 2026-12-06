@@ -4,7 +4,7 @@
 
 Reads only ``runs/<run_id>/`` (see ``rfp_engine/core/runstore.py``), so any recorded run can be browsed and
 replayed without an API key. ``APP_PASSWORD`` (env or .env) enables a password gate.
-Pages (sidebar): Runs · New run · Architecture; their scripts are in ``rfp_engine/ui/pages/``.
+Pages (sidebar): Runs · New run · Architecture · Glossary; their scripts are in ``rfp_engine/ui/pages/``.
 """
 
 from __future__ import annotations

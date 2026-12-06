@@ -1,0 +1,21 @@
+{
+  "added": [],
+  "removed": [],
+  "modified": [
+    {
+      "kind": "kpi",
+      "old_id": "K-07",
+      "new_id": "K-07",
+      "name": "On-shelf availability",
+      "changes": {
+        "target": [
+          97.0,
+          92.0
+        ]
+      }
+    }
+  ],
+  "impacted_stages": [],
+  "reused_stages": [],
+  "slide_changes": []
+}

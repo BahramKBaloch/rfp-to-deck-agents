@@ -1,0 +1,191 @@
+{
+  "currency": "USD",
+  "horizon_months": 36,
+  "waterfall": [
+    {
+      "lever_id": "LV-02",
+      "pool_id": "POOL-WASTE",
+      "pool_remaining_before": 15000000.0,
+      "annual_run_rate": {
+        "low": 750000.0,
+        "base": 1500000.0,
+        "high": 2700000.0
+      },
+      "cumulative_by_horizon": {
+        "low": 1781250.0,
+        "base": 3562500.0,
+        "high": 6412500.0
+      }
+    },
+    {
+      "lever_id": "LV-01",
+      "pool_id": "POOL-WASTE",
+      "pool_remaining_before": 13500000.0,
+      "annual_run_rate": {
+        "low": 1710000.0,
+        "base": 2700000.0,
+        "high": 3936000.0
+      },
+      "cumulative_by_horizon": {
+        "low": 3491250.0,
+        "base": 5512500.0,
+        "high": 8036000.0
+      }
+    },
+    {
+      "lever_id": "LV-03",
+      "pool_id": "POOL-LOST",
+      "pool_remaining_before": 30000000.0,
+      "annual_run_rate": {
+        "low": 600000.0,
+        "base": 1125000.0,
+        "high": 1875000.0
+      },
+      "cumulative_by_horizon": {
+        "low": 1350000.0,
+        "base": 2531250.0,
+        "high": 4218750.0
+      }
+    },
+    {
+      "lever_id": "LV-04",
+      "pool_id": "POOL-LOST",
+      "pool_remaining_before": 25500000.0,
+      "annual_run_rate": {
+        "low": 207000.0,
+        "base": 382500.0,
+        "high": 675000.0
+      },
+      "cumulative_by_horizon": {
+        "low": 439875.0,
+        "base": 812812.5,
+        "high": 1434375.0
+      }
+    },
+    {
+      "lever_id": "LV-05",
+      "pool_id": "POOL-LOST",
+      "pool_remaining_before": 23970000.0,
+      "annual_run_rate": {
+        "low": 133860.0,
+        "base": 299625.0,
+        "high": 495000.0
+      },
+      "cumulative_by_horizon": {
+        "low": 234255.0,
+        "base": 524343.75,
+        "high": 866250.0
+      }
+    },
+    {
+      "lever_id": "LV-08",
+      "pool_id": "POOL-MD",
+      "pool_remaining_before": 5000000.0,
+      "annual_run_rate": {
+        "low": 250000.0,
+        "base": 600000.0,
+        "high": 1100000.0
+      },
+      "cumulative_by_horizon": {
+        "low": 552083.3333333333,
+        "base": 1325000.0,
+        "high": 2429166.666666667
+      }
+    },
+    {
+      "lever_id": "LV-07",
+      "pool_id": "POOL-PROMO",
+      "pool_remaining_before": 10000000.0,
+      "annual_run_rate": {
+        "low": 300000.0,
+        "base": 800000.0,
+        "high": 1800000.0
+      },
+      "cumulative_by_horizon": {
+        "low": 612500.0,
+        "base": 1633333.3333333335,
+        "high": 3675000.0
+      }
+    }
+  ],
+  "annual_run_rate_total": {
+    "low": 3950860.0,
+    "base": 7407125.0,
+    "high": 12581000.0
+  },
+  "benefits_by_month_base": [
+    0.0,
+    0.0,
+    16666.666666666664,
+    45833.33333333333,
+    79166.66666666667,
+    115156.24999999999,
+    156701.3888888889,
+    198246.52777777778,
+    241456.25000000003,
+    284665.97222222225,
+    327875.6944444445,
+    371085.4166666666,
+    414295.1388888889,
+    457504.8611111111,
+    490297.9166666666,
+    523090.97222222225,
+    551717.3611111111,
+    571437.5,
+    585602.0833333334,
+    599766.6666666666,
+    613931.2499999999,
+    615595.8333333334,
+    617260.4166666666,
+    617260.4166666666,
+    617260.4166666666,
+    617260.4166666666,
+    617260.4166666666,
+    617260.4166666666,
+    617260.4166666666,
+    617260.4166666666,
+    617260.4166666666,
+    617260.4166666666,
+    617260.4166666666,
+    617260.4166666666,
+    617260.4166666666,
+    617260.4166666666
+  ],
+  "cumulative_benefit_horizon": {
+    "low": 8461213.333333334,
+    "base": 15901739.583333334,
+    "high": 27072041.666666668
+  },
+  "benefit_by_ttv_month": {
+    "low": 139562.5,
+    "base": 256822.91666666666,
+    "high": 428604.1666666666
+  },
+  "ttv_months": 6,
+  "one_off_working_capital": {
+    "low": 3250000.0,
+    "base": 6500000.0,
+    "high": 10400000.0
+  },
+  "costs_total": 7530000.0,
+  "costs_by_year": [
+    3100000.0,
+    2580000.0,
+    1850000.0
+  ],
+  "budget_cap": 8000000.0,
+  "budget_headroom": 470000.0,
+  "roi_horizon": {
+    "low": 0.12366710934041619,
+    "base": 1.1117848052235504,
+    "high": 2.5952246569278445
+  },
+  "payback_month_base": 17,
+  "pool_utilisation": [
+    "POOL-WASTE: 28% of baseline captured (base; low 16%, high 44%)",
+    "POOL-LOST: 24% of baseline captured (base; low 13%, high 41%) - revenue pool: only 25% margin on recovered revenue counts as profit (7,228,500 revenue -> 1,807,125 profit per year, base)",
+    "POOL-INV: 10% of baseline captured (base; low 5%, high 16%) - one-off working capital, excluded from P&L benefits and ROI",
+    "POOL-MD: 12% of baseline captured (base; low 5%, high 22%)",
+    "POOL-PROMO: 8% of baseline captured (base; low 3%, high 18%)"
+  ]
+}

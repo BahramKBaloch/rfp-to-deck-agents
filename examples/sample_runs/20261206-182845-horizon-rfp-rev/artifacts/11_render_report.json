@@ -1,0 +1,25 @@
+{
+  "pptx": "runs/20261206-182845-horizon-rfp-rev/deck/deck.pptx",
+  "pdf": "runs/20261206-182845-horizon-rfp-rev/deck/deck.pdf",
+  "thumbs": [
+    "runs/20261206-182845-horizon-rfp-rev/deck/thumbs/deck-01.png",
+    "runs/20261206-182845-horizon-rfp-rev/deck/thumbs/deck-02.png",
+    "runs/20261206-182845-horizon-rfp-rev/deck/thumbs/deck-03.png",
+    "runs/20261206-182845-horizon-rfp-rev/deck/thumbs/deck-04.png",
+    "runs/20261206-182845-horizon-rfp-rev/deck/thumbs/deck-05.png",
+    "runs/20261206-182845-horizon-rfp-rev/deck/thumbs/deck-06.png",
+    "runs/20261206-182845-horizon-rfp-rev/deck/thumbs/deck-07.png",
+    "runs/20261206-182845-horizon-rfp-rev/deck/thumbs/deck-08.png",
+    "runs/20261206-182845-horizon-rfp-rev/deck/thumbs/deck-09.png",
+    "runs/20261206-182845-horizon-rfp-rev/deck/thumbs/deck-10.png",
+    "runs/20261206-182845-horizon-rfp-rev/deck/thumbs/deck-11.png",
+    "runs/20261206-182845-horizon-rfp-rev/deck/thumbs/deck-12.png",
+    "runs/20261206-182845-horizon-rfp-rev/deck/thumbs/deck-13.png",
+    "runs/20261206-182845-horizon-rfp-rev/deck/thumbs/deck-14.png",
+    "runs/20261206-182845-horizon-rfp-rev/deck/thumbs/deck-15.png",
+    "runs/20261206-182845-horizon-rfp-rev/deck/thumbs/deck-16.png"
+  ],
+  "issues": [
+    "slide 1 (SL-01): cover title block truncated to fit"
+  ]
+}

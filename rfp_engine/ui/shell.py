@@ -1,4 +1,4 @@
-"""The app shell: password gate, the sidebar page list (Runs · New run · Architecture) and moving between pages.
+"""The app shell: password gate, the sidebar page list (Runs · New run · Architecture · Glossary) and moving between pages.
 
 Each page is a Streamlit page script in ``ui/pages/``. The selected run lives in the URL (``?run=<run_id>``)
 and in session state, so it survives a visit to another page and a browser reload.
@@ -19,6 +19,7 @@ from rfp_engine.ui import launcher
 RUNS_PAGE = "rfp_engine/ui/pages/run_page.py"
 NEW_RUN_PAGE = "rfp_engine/ui/pages/new_run_page.py"
 ARCHITECTURE_PAGE = "rfp_engine/ui/pages/architecture_page.py"
+GLOSSARY_PAGE = "rfp_engine/ui/pages/glossary_page.py"
 SELECTED_RUN = "selected_run"  # session-state key of the run shown on the Runs page
 
 
@@ -28,6 +29,7 @@ def navigation() -> StreamlitPage:
         st.Page(RUNS_PAGE, title="Runs", icon=":material/folder_open:", url_path="runs", default=True),
         st.Page(NEW_RUN_PAGE, title="New run", icon=":material/add:", url_path="new-run"),
         st.Page(ARCHITECTURE_PAGE, title="Architecture", icon=":material/account_tree:", url_path="architecture"),
+        st.Page(GLOSSARY_PAGE, title="Glossary", icon=":material/menu_book:", url_path="glossary"),
     ])
 
 

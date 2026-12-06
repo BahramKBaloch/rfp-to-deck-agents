@@ -1,0 +1,1013 @@
+{
+  "pack_id": "pack-0a279c50d748",
+  "summary": {
+    "total": 53,
+    "by_status": {
+      "accepted": 21,
+      "rejected": 32
+    },
+    "accepted_by_tier": {
+      "T0": 1,
+      "T1": 7,
+      "T2": 3,
+      "T3": 8,
+      "T4": 2
+    },
+    "by_tier": {
+      "T0": 1,
+      "T1": 12,
+      "T2": 5,
+      "T3": 18,
+      "T4": 17
+    },
+    "by_reason": {
+      "paywalled_or_unfetchable": 12,
+      "vendor_only_no_baseline": 10,
+      "wrong_metric_definition": 8,
+      "wrong_geography_or_segment": 7,
+      "off_topic": 6,
+      "stale": 4,
+      "low_tier_only": 2,
+      "number_not_in_quote": 1
+    }
+  },
+  "run_id": "20261206-182845-horizon-rfp-rev",
+  "created_at": "2026-12-06T18:31:28+00:00",
+  "reused_from": "pack-6fd310f08f45",
+  "questions": [
+    {
+      "id": "Q-01",
+      "key": "10d1fac6b814267b",
+      "question": "What are typical forecast accuracy levels for grocery retailers at store-SKU level, and what improvements have been achieved with advanced forecasting over 2-3 years?",
+      "metric": "Forecast accuracy (1 - WMAPE) at store-SKU-week level, and percentage-point improvement"
+    },
+    {
+      "id": "Q-02",
+      "key": "97cd603ab7784c82",
+      "question": "What is typical food waste as a percentage of sales or COGS in grocery retail, and what reductions have peers achieved and over what time?",
+      "metric": "Food waste at retail as % of sales or COGS, and % reduction achieved"
+    },
+    {
+      "id": "Q-03",
+      "key": "8d80863ddc589725",
+      "question": "What are typical on-shelf availability and out-of-stock rates in grocery retail, and what gains come from replenishment improvements?",
+      "metric": "On-shelf availability % (items in stock on shelf at audit), out-of-stock rate and improvement in points"
+    },
+    {
+      "id": "Q-04",
+      "key": "56192c7dd2d27343",
+      "question": "What share of sales is lost to stockouts in grocery retail, and how much is recoverable?",
+      "metric": "Lost sales from stockouts as % of sales and % recovered by interventions"
+    },
+    {
+      "id": "Q-05",
+      "key": "e6fcb8c85d48ba18",
+      "question": "What are typical inventory levels (days of inventory) for grocery retailers, and what reductions have been achieved without hurting availability?",
+      "metric": "Days of inventory on hand (inventory/COGS x 365) and % reduction"
+    },
+    {
+      "id": "Q-06",
+      "key": "6bcb66f293bb7802",
+      "question": "What is typical supplier on-time in-full performance in grocery retail, and what improvements are achievable with supplier collaboration programmes?",
+      "metric": "Supplier OTIF % (on time, in full, defined tolerance) and point improvement over 1-3 years"
+    },
+    {
+      "id": "Q-07",
+      "key": "a2725cf2a2bff97a",
+      "question": "What gross margin levels and gross margin improvements are typical for grocery retailers, and what levers (shrink, markdown, mix) contributed?",
+      "metric": "Gross margin % of sales and basis-point change over 3 years, by driver"
+    },
+    {
+      "id": "Q-08",
+      "key": "13648f7cb4fbc4c4",
+      "question": "What revenue growth is realistic from assortment, pricing and promotion optimisation in grocery, and what is the margin effect?",
+      "metric": "Like-for-like sales uplift % and gross margin change in points from assortment and promo optimisation"
+    },
+    {
+      "id": "Q-09",
+      "key": "ac06a3812873a4da",
+      "question": "What typical costs and payback periods apply to AI-driven forecasting and replenishment programmes in grocery that run on existing ERP/POS systems?",
+      "metric": "Total programme cost as % of revenue and payback period in months"
+    }
+  ],
+  "candidates": [
+    {
+      "id": "SRC-001",
+      "url": "https://zarreh.ai/work/enterprise/retail-demand-forecasting",
+      "title": "Retail Demand Forecasting Platform \u2014 enterprise AI at H-E-B \u00b7 Ali Zarreh",
+      "snapshot_hash": "b9fa45320a825399cd26159a0780a8eab69b9d01192e9dc27da1249fa89f07b9",
+      "status": "rejected",
+      "reject_reasons": [
+        "vendor_only_no_baseline"
+      ],
+      "rationale": "Personal portfolio page self-reporting a ~50% relative WMAPE reduction vs. a legacy model at H-E-B. It gives no baseline accuracy level, no sample or method, and no percentage-point improvement, and the relative WMAPE change is not the 1-WMAPE accuracy metric the question asks about.",
+      "fetch_error": "",
+      "question_ids": [
+        "Q-01"
+      ],
+      "question_keys": [
+        "10d1fac6b814267b"
+      ]
+    },
+    {
+      "id": "SRC-002",
+      "url": "https://github.com/Tinevagio/retail-forecasting-benchmark",
+      "title": "Tinevagio/retail-forecasting-benchmark",
+      "snapshot_hash": "bb4a32f3fa03699d4aaa9e21a939b6f80b0982b846b51c54313059f1ee814b80",
+      "status": "rejected",
+      "reject_reasons": [
+        "wrong_geography_or_segment",
+        "wrong_metric_definition",
+        "low_tier_only"
+      ],
+      "rationale": "Personal GitHub project benchmarking models on the M5 Walmart FOODS_3 dataset (single US chain, Jan-May 2016 test window, 4-week horizon). It is not a retailer or industry benchmark, and it shows no multi-year improvement from advanced forecasting; the Holt-Winters baseline actually beats LightGBM. It reports WMAPE only at an aggregated weekly level, with no store-SKU accuracy benchmark for grocery retailers. It is T4 context at best, not usable as benchmark evidence.",
+      "fetch_error": "",
+      "question_ids": [
+        "Q-01"
+      ],
+      "question_keys": [
+        "10d1fac6b814267b"
+      ]
+    },
+    {
+      "id": "SRC-003",
+      "url": "https://falconiclab.com/case-studies/hierarchical-probabilistic-demand-forecasting-engine-improving",
+      "title": "Hierarchical Probabilistic Demand Forecasting Engine Improv\u2026",
+      "snapshot_hash": "8ffc4dbd25205a79a9ea62989b40f30d2a24a82c1c5875c9eeabeaa2f02bae87",
+      "status": "accepted",
+      "reject_reasons": [],
+      "rationale": "Vendor-reported case study of a regional grocery and general merchandise chain with a stated SKU-store weekly accuracy (91.8%) and a 38.4% WAPE reduction. It is comparable to Q-01, but the figures are the vendor's own and it is anonymized with no clear baseline or sample, so use it only as vendor-reported evidence. (4 of 4 extracted figures verified)",
+      "fetch_error": "",
+      "question_ids": [
+        "Q-01"
+      ],
+      "question_keys": [
+        "10d1fac6b814267b"
+      ]
+    },
+    {
+      "id": "SRC-004",
+      "url": "https://asej.eu/index.php/asej/article/download/998/994/1879",
+      "title": "Algorithmic Forecasting of Fresh Demand: A",
+      "snapshot_hash": "2982b2e7ae8d0adeab85b4a1b400381d09a27505102d951ec5cacf27e007b8a7",
+      "status": "rejected",
+      "reject_reasons": [
+        "wrong_geography_or_segment"
+      ],
+      "rationale": "Peer-reviewed-style journal paper on fresh produce (leafy greens, berries, tomatoes) across 120 stores, reporting WMAPE reductions. The excerpt's figures are garbled (e.g. 'write-offs go down to 1920 percent to 1012 percent', 'WMAPE by 39-47 percentages', 'by a factor of 47'), so no reliable figure can be quoted. It also gives no absolute store-SKU-week accuracy level, covers only three fresh SKUs with no stated geography, and the data appear simulated or experimental rather than a real grocery baseline. The year is unknown.",
+      "fetch_error": "",
+      "question_ids": [
+        "Q-01"
+      ],
+      "question_keys": [
+        "10d1fac6b814267b"
+      ]
+    },
+    {
+      "id": "SRC-005",
+      "url": "https://navigationme.com/2024/03/26/extending-mmm-to-cut-out-of-stocks-a-retail-success-story",
+      "title": "MMM and out of stocks",
+      "snapshot_hash": "8e9734fbc2a744008ba7cddea803b1606c0e3f1ffb36304b57ffe91414428677",
+      "status": "rejected",
+      "reject_reasons": [
+        "wrong_geography_or_segment",
+        "wrong_metric_definition",
+        "vendor_only_no_baseline"
+      ],
+      "rationale": "Vendor/consultancy case study on a single frozen-food franchise retailer. WMAPE of 7.5% vs 32% is at PLU level for a promotion period, not store-SKU-week accuracy across grocery fresh and ambient, and it gives no multi-year improvement or sample/method detail. It is not a comparable benchmark.",
+      "fetch_error": "",
+      "question_ids": [
+        "Q-01"
+      ],
+      "question_keys": [
+        "10d1fac6b814267b"
+      ]
+    },
+    {
+      "id": "SRC-006",
+      "url": "https://aws.amazon.com/blogs/machine-learning/from-forecasting-demand-to-ordering-an-automated-machine-learning-approach-with-amazon-forecast-to-decrease-stock-outs-excess-inventory-and-costs",
+      "title": "From forecasting demand to ordering \u2013 An automated machine learning approach with Amazon Forecast to decrease stockouts, excess inventory, and costs | Artificial Intelligence",
+      "snapshot_hash": "2ed4d56c0bf732dbf7aa7153e2e235e2439ac51dcf51a20c2feb2fe880891b28",
+      "status": "accepted",
+      "reject_reasons": [],
+      "rationale": "Vendor-reported case study (AWS/Ganit/More Retail) with store-SKU fresh produce forecast accuracy rising from 24% to 76% (as low as 40% with the prior statistical methods). The accuracy metric is not explicitly defined as 1-WMAPE, the weekly aggregation is unclear, and the geography is India. Still, it is a closely related metric at store-SKU level in grocery fresh, within the 8-year window; use as vendor-reported context, not a baseline. (3 of 3 extracted figures verified)",
+      "fetch_error": "",
+      "question_ids": [
+        "Q-01"
+      ],
+      "question_keys": [
+        "10d1fac6b814267b"
+      ]
+    },
+    {
+      "id": "SRC-007",
+      "url": "https://refed.org/articles/how-retail-surplus-data-from-the-pcfwc-is-improving-refed-s-food-waste-models",
+      "title": "How Retail Surplus Data from the Pacific Coast Food Waste Commitment Is Improving ReFED's Food Waste Models",
+      "snapshot_hash": "64739b631c5534a8b6eafda43008134b9cd503b3266fbdcf5a269e6dc5e0105f",
+      "status": "rejected",
+      "reject_reasons": [
+        "off_topic"
+      ],
+      "rationale": "ReFED is a US non-profit research body. The article describes the PCFWC retail surplus dataset (2019-2021) and how it changed ReFED's models, but the excerpt contains no actual surplus rate as % of sales/COGS and no quantified peer reduction. It only says there was a 'slight decrease' and that PCFWC rates are 'significantly lower' than USDA and FMI rates. It has no usable figure for Q-02.",
+      "fetch_error": "",
+      "question_ids": [
+        "Q-02"
+      ],
+      "question_keys": [
+        "97cd603ab7784c82"
+      ]
+    },
+    {
+      "id": "SRC-008",
+      "url": "https://foodwastepact.refed.org/uploads/pact-data-report-2025-final-1.pdf",
+      "title": "2025 DATA REPORT",
+      "snapshot_hash": "86331b3d78772417a57783f028805f04bb3bbfdd8cf934c429d1a44a11081b14",
+      "status": "accepted",
+      "reject_reasons": [],
+      "rationale": "Industry-initiative data report (ReFED-run U.S. Food Waste Pact) giving a 2024 U.S. retail unsold food rate of 2.90% (0.04 pp change from 2023), with department-level fresh category figures covering 54.4% of US retail; the rate is tonnage-based rather than % of sales or COGS, but it is a closely related and clearly defined metric, and it also reports year-over-year change. (3 of 4 extracted figures verified)",
+      "fetch_error": "",
+      "question_ids": [
+        "Q-02"
+      ],
+      "question_keys": [
+        "97cd603ab7784c82"
+      ]
+    },
+    {
+      "id": "SRC-009",
+      "url": "https://refed.org/uploads/pcfwc-big-progress-in-reducing-retail-food-waste-report-final.pdf",
+      "title": "RETAIL",
+      "snapshot_hash": "e614bfb32ad503bd3813a3873399083e3b1ab080a76802d228e39bd92285e156",
+      "status": "accepted",
+      "reject_reasons": [],
+      "rationale": "Industry-collaborative report with measured data from over 50% of regional grocery market share: average unsold food rate of 3.2% in 2022, down from 3.8% in 2021, and 3.6% of regional food sales lost. Department-level rates are given (Prepared Foods 8.38%, Bakery 8.06%). Lost sales fell 8% from 2019. Regional (US West Coast) grocery data is comparable; unsold rate is a close, clearly defined proxy for waste as a share of food handled. Year inferred from 2022 data, so approximate. (4 of 5 extracted figures verified)",
+      "fetch_error": "",
+      "question_ids": [
+        "Q-02"
+      ],
+      "question_keys": [
+        "97cd603ab7784c82"
+      ]
+    },
+    {
+      "id": "SRC-010",
+      "url": "https://refed.org/downloads/2026-refed-measurement-report.pdf",
+      "title": "Food Waste Measurement and Reporting: Best Practices for Businesses",
+      "snapshot_hash": "07eb4055b4e71ac2e41e99afa37df429be0f365cc36c697759fe4af252699413",
+      "status": "rejected",
+      "reject_reasons": [
+        "off_topic"
+      ],
+      "rationale": "ReFED is a US nonprofit research organisation, but the excerpt is a measurement and reporting framework guide. It gives definitions (e.g. Food Inefficiency Rate for foodservice) but no figures for grocery retail food waste as % of sales/COGS or for peer reduction achieved over time.",
+      "fetch_error": "",
+      "question_ids": [
+        "Q-02"
+      ],
+      "question_keys": [
+        "97cd603ab7784c82"
+      ]
+    },
+    {
+      "id": "SRC-011",
+      "url": "https://refed.org/downloads/2025-ReFED-AnnualReport.pdf",
+      "title": "",
+      "snapshot_hash": "",
+      "status": "rejected",
+      "reject_reasons": [
+        "paywalled_or_unfetchable"
+      ],
+      "rationale": "could not fetch usable text: response too large (25,032,390 bytes) (when the evidence pack was frozen; not retried) (tier guessed from domain; not screened)",
+      "fetch_error": "response too large (25,032,390 bytes)",
+      "question_ids": [
+        "Q-02"
+      ],
+      "question_keys": [
+        "97cd603ab7784c82"
+      ]
+    },
+    {
+      "id": "SRC-012",
+      "url": "https://refed.org/downloads/final-v3-usfwp-data-report-2026.pdf",
+      "title": "2026 DATA REPORT",
+      "snapshot_hash": "79fc643011873c3cd5620c747eeb7117a744533e3fbf7dc219dbae3f5d936a67",
+      "status": "accepted",
+      "reject_reasons": [],
+      "rationale": "Nonprofit industry-initiative data report (US Food Waste Pact, signatories ~53% of US retail) giving grocery unsold food rate of 2.96% in 2025 vs 3.07% in 2023, with fresh department breakdowns (Produce, Meat & Seafood, Prepared Foods); unsold rate is by volume, a closely related, clearly defined metric to % of sales, and shows reduction over 2023-2025. Current and US-relevant. (5 of 5 extracted figures verified)",
+      "fetch_error": "",
+      "question_ids": [
+        "Q-02"
+      ],
+      "question_keys": [
+        "97cd603ab7784c82"
+      ]
+    },
+    {
+      "id": "SRC-013",
+      "url": "https://www.fmi.org/newsroom/latest-news/view/2015/02/20/food-industry-taskforce-identifies-specific-action-to-improve-on-shelf-availability",
+      "title": "FMI | Food Industry Taskforce Identifies Specific Action to Improve On-Shelf Availability",
+      "snapshot_hash": "8acaa6516b66bd5ce5754ce43ab769ad5600c4d657bf8650caf27d963e32ee68",
+      "status": "rejected",
+      "reject_reasons": [
+        "stale"
+      ],
+      "rationale": "Industry association press release gives an 8% average out-of-stock rate (1 in 12 items) for US grocery, which fits Q-03. It is from 2015, so 11 years old and beyond the 8-year limit. It is a press release about a single survey, not a foundational study widely cited for this metric, and it gives no improvement figures.",
+      "fetch_error": "",
+      "question_ids": [
+        "Q-03"
+      ],
+      "question_keys": [
+        "8d80863ddc589725"
+      ]
+    },
+    {
+      "id": "SRC-014",
+      "url": "https://ecr-community.org/wp-content/uploads/2016/10/ecr-europe-osa-optimal-shelf-availability.pdf",
+      "title": "ECR \u2013 OPTIMAL SHELF AVAILABILITY",
+      "snapshot_hash": "",
+      "status": "rejected",
+      "reject_reasons": [
+        "paywalled_or_unfetchable"
+      ],
+      "rationale": "could not fetch usable text: RemoteProtocolError: Server disconnected without sending a response. (when the evidence pack was frozen; not retried) (tier guessed from domain; not screened)",
+      "fetch_error": "RemoteProtocolError: Server disconnected without sending a response.",
+      "question_ids": [
+        "Q-03",
+        "Q-04"
+      ],
+      "question_keys": [
+        "8d80863ddc589725",
+        "56192c7dd2d27343"
+      ]
+    },
+    {
+      "id": "SRC-015",
+      "url": "https://nielseniq.com/global/en/insights/analysis/2022/fresh-insights-about-grocery-on-shelf-availability-in-the-post-covid-era",
+      "title": "Fresh Insights About Grocery On-Shelf Availability in the Post-COVID Era - NIQ",
+      "snapshot_hash": "0232b76742c0a0b09bfe1a6e9d8fa8d76ddf6c7b232b6dc6e43df57eecb5f407",
+      "status": "accepted",
+      "reject_reasons": [],
+      "rationale": "NielsenIQ (analyst/research firm) reports its own measured US grocery OSA rates (94.3% full-year 2021, 93.2% Nov 2021, RTE cereal 97.4% to 93.8%) with out-of-shelf complement defined (4.2%); within 8 years, US grocery segment, real content. No replenishment-improvement gain in points, but OSA/OOS baselines are quantified.}}</br>```json is not used. 1 line only.<br>{ (5 of 5 extracted figures verified)",
+      "fetch_error": "",
+      "question_ids": [
+        "Q-03"
+      ],
+      "question_keys": [
+        "8d80863ddc589725"
+      ]
+    },
+    {
+      "id": "SRC-016",
+      "url": "https://doi.org/10.1108/ijrdm-09-2025-0758",
+      "title": "Beyond technology: what differentiates on-shelf availability performance in retail",
+      "snapshot_hash": "",
+      "status": "rejected",
+      "reject_reasons": [
+        "paywalled_or_unfetchable"
+      ],
+      "rationale": "could not fetch usable text: HTTP 403 (when the evidence pack was frozen; not retried) (tier guessed from domain; not screened)",
+      "fetch_error": "HTTP 403",
+      "question_ids": [
+        "Q-03"
+      ],
+      "question_keys": [
+        "8d80863ddc589725"
+      ]
+    },
+    {
+      "id": "SRC-017",
+      "url": "https://www.retaileconomics.co.uk/retail-insights/thought-leadership-reports/the-availability-effect-trust-margin-loyalty-grocery-2026",
+      "title": "The availability effect report 2026 | Retail Economics & DHL | Retail Economics",
+      "snapshot_hash": "74d9260a0f1d54310f700aab455f32cf0d8824c801c7efec14b3ded2ff1666b9",
+      "status": "accepted",
+      "reject_reasons": [],
+      "rationale": "Recognised UK retail research firm reporting its own audit of 100+ stores: 89.7% on-shelf availability (97.1% with substitutes), about 1 in 5 trips with an out-of-stock item, and \u00a32.1bn of UK grocery sales at risk from stock gaps. Directly relevant to Q-03; for Q-04 the figure is sales at risk in \u00a3 rather than % of sales, and there is no recovery rate. UK-only, but comparable to Europe. Co-published with DHL, a vendor, but the research is independent in method. (2 of 2 extracted figures verified)",
+      "fetch_error": "",
+      "question_ids": [
+        "Q-03",
+        "Q-04"
+      ],
+      "question_keys": [
+        "8d80863ddc589725",
+        "56192c7dd2d27343"
+      ]
+    },
+    {
+      "id": "SRC-018",
+      "url": "https://www.fmi.org/forms/uploadFiles/26029E00000016.toc.TOC_store.pdf",
+      "title": "Executive Overview",
+      "snapshot_hash": "786c125c80e90634ab5a303c1af4f723b685342553568f1356935bbffb066c6a",
+      "status": "accepted",
+      "reject_reasons": [],
+      "rationale": "FOUNDATIONAL: Industry-association report (FMI/GMA) giving an average grocery out-of-stock rate of ~8% (over 10% for promoted items), with OSA measurement practices, and it cites the widely used 2003 worldwide OOS study. It is older than 8 years (about 2014-15) but still a commonly cited benchmark. It gives no improvement-in-points figures, only the baseline rate. (2 of 3 extracted figures verified)",
+      "fetch_error": "",
+      "question_ids": [
+        "Q-03"
+      ],
+      "question_keys": [
+        "8d80863ddc589725"
+      ]
+    },
+    {
+      "id": "SRC-019",
+      "url": "https://www.retailinsight.io/shelf-health-in-us-grocery-retail",
+      "title": "Shelf Health in US Grocery Retail | Whitepaper | Retail Insight",
+      "snapshot_hash": "727bed1ff909521d0ea70d915b52e018b0cdd3bf824bb17c46e8b18be475e483",
+      "status": "rejected",
+      "reject_reasons": [
+        "vendor_only_no_baseline",
+        "wrong_geography_or_segment"
+      ],
+      "rationale": "Vendor whitepaper (Retail Insight sells replenishment/markdown tech). The only relevant figure, lost sales of 'up to 8% of revenue', is an unattributed upper bound with no method or sample, and no recovery rate is given. Scope is US grocery only, not global. The research is from 2023, although the page metadata says 2026.",
+      "fetch_error": "",
+      "question_ids": [
+        "Q-04"
+      ],
+      "question_keys": [
+        "56192c7dd2d27343"
+      ]
+    },
+    {
+      "id": "SRC-020",
+      "url": "https://www.nacds.org/pdfs/membership/out%5Fof%5Fstock.pdf",
+      "title": "To Retail Out-of-Stock Reduction",
+      "snapshot_hash": "1375fa129de67a4376623bd4d1ba5d5add02695e440a394b33d66b9db5b366f7",
+      "status": "accepted",
+      "reject_reasons": [],
+      "rationale": "FOUNDATIONAL: Gruen & Corsten (2008) guide to FMCG out-of-stock reduction, hosted by an industry association (NACDS), states retailers lose ~4% of annual sales to OOS (8% OOS rate; 30% of OOS purchased at another store) and a refined 2.1-2.2% lost-sales estimate. This is the widely cited foundational OOS study; it gives no figure for % recovered by interventions, but the lost-sales figures are directly relevant to Q-04. (4 of 4 extracted figures verified)",
+      "fetch_error": "",
+      "question_ids": [
+        "Q-04"
+      ],
+      "question_keys": [
+        "56192c7dd2d27343"
+      ]
+    },
+    {
+      "id": "SRC-021",
+      "url": "https://progressivegrocer.com/gma-study-reducing-out-stocks-can-boost-retail-sales-3-percent",
+      "title": "GMA Study: Reducing Out-Of-Stocks Can Boost Retail Sales by 3 Percent | Progressive Grocer",
+      "snapshot_hash": "",
+      "status": "rejected",
+      "reject_reasons": [
+        "paywalled_or_unfetchable"
+      ],
+      "rationale": "could not fetch usable text: HTTP 403 (when the evidence pack was frozen; not retried) (tier guessed from domain; not screened)",
+      "fetch_error": "HTTP 403",
+      "question_ids": [
+        "Q-04"
+      ],
+      "question_keys": [
+        "56192c7dd2d27343"
+      ]
+    },
+    {
+      "id": "SRC-022",
+      "url": "https://abrichards.com/wp-content/uploads/2023/10/GMA_2002_-Worldwide_OOS_Study.pdf",
+      "title": "9/9 front matter",
+      "snapshot_hash": "",
+      "status": "rejected",
+      "reject_reasons": [
+        "paywalled_or_unfetchable"
+      ],
+      "rationale": "could not fetch usable text: RemoteProtocolError: Server disconnected without sending a response. (when the evidence pack was frozen; not retried) (tier guessed from domain; not screened)",
+      "fetch_error": "RemoteProtocolError: Server disconnected without sending a response.",
+      "question_ids": [
+        "Q-04"
+      ],
+      "question_keys": [
+        "56192c7dd2d27343"
+      ]
+    },
+    {
+      "id": "SRC-023",
+      "url": "https://kairoanalytics.com/tools/inventory-benchmarks/retail-grocery-general",
+      "title": "Retail Grocery & General Inventory Days Benchmark | Kairo Analytics",
+      "snapshot_hash": "02b7bd56045b15df80b79a48def5a0cfedb133553831979db5c1c1866a02b48d",
+      "status": "accepted",
+      "reject_reasons": [],
+      "rationale": "Vendor (consultancy tool page) but not a vendor-claimed improvement: it reports DIO (365 x avg inventory / COGS) per company from SEC 10-Ks, matching the Q-05 formula, with US grocers (Walmart 39.3, Albertsons 30.6, Kroger 22.4, Costco 28.0 days) and a stated method. Useful as a baseline for US grocery days of inventory; ASX rows and non-grocery names (Myer, Wesfarmers) should be ignored, and it gives no reduction-without-availability-loss evidence or European data. Treat as T3 and verify against the 10-Ks. (5 of 5 extracted figures verified)",
+      "fetch_error": "",
+      "question_ids": [
+        "Q-05"
+      ],
+      "question_keys": [
+        "e6fcb8c85d48ba18"
+      ]
+    },
+    {
+      "id": "SRC-024",
+      "url": "https://inventoryturnovercalculator.com/industry/grocery",
+      "title": "Grocery inventory turnover. 13.0x, 28 days. | Inventory Turnover Calculator",
+      "snapshot_hash": "66c5ace75a72e43147c222deb88b742ede10ee03870767ca489f833c7addd7bd",
+      "status": "accepted",
+      "reject_reasons": [],
+      "rationale": "Secondary calculator site, but it attributes its figure to the U.S. Census Bureau Annual Retail Trade Survey (2022) and shows the method: about 28 days of COGS-based inventory for US grocery stores (NAICS 4451), which matches the metric definition. The figure is an all-firms aggregate, not limited to $500M+ chains, and it gives no data on reductions. Use it as a US context benchmark and cite the Census source directly where possible. (3 of 3 extracted figures verified)",
+      "fetch_error": "",
+      "question_ids": [
+        "Q-05"
+      ],
+      "question_keys": [
+        "e6fcb8c85d48ba18"
+      ]
+    },
+    {
+      "id": "SRC-025",
+      "url": "https://aislestock.com/inventory-turnover-grocery",
+      "title": "Grocery Inventory Turnover: 2026 Benchmarks (Kroger, Albertsons, Sprouts 10-Ks) | AisleStock.com",
+      "snapshot_hash": "68af72482549e212681f5fb94f5a06cb63db11240cc87d809ad14bef435aef66",
+      "status": "accepted",
+      "reject_reasons": [],
+      "rationale": "Aggregator/benchmark site (T4, context only) but figures are attributed to named retailers' FY2025 10-Ks with COGS and average inventory shown, so turnover (11.9x-16.3x) and ~23-30 days on hand for US grocers are traceable and match the Q-05 metric definition. No data on % reduction without hurting availability; Kroger's inventory is net of LIFO reserve, a caveat. Verify against the original 10-Ks before relying on it.} (3 of 3 extracted figures verified)",
+      "fetch_error": "",
+      "question_ids": [
+        "Q-05"
+      ],
+      "question_keys": [
+        "e6fcb8c85d48ba18"
+      ]
+    },
+    {
+      "id": "SRC-026",
+      "url": "https://ti-insight.com/ereports/inventory-benchmarking-vertical-sector-trends/inventory-benchmarking-vertical-sector-trends-retail-supermarkets",
+      "title": "Inventory Benchmarking Vertical Sector Trends - Retail: Supermarkets - Transport Intelligence",
+      "snapshot_hash": "0bb6ea5c67be0707df8d4e188e719bc88125dd685a613f5a58a36f4259dc9f3d",
+      "status": "rejected",
+      "reject_reasons": [
+        "paywalled_or_unfetchable",
+        "off_topic"
+      ],
+      "rationale": "Excerpt contains only figure/table captions and embedded infogram placeholders, with no actual DSI numbers; the real content is not visible, so no quantitative figure can be cited. Source is a recognised analyst firm (T2) and topically relevant, but not usable as-is.",
+      "fetch_error": "",
+      "question_ids": [
+        "Q-05"
+      ],
+      "question_keys": [
+        "e6fcb8c85d48ba18"
+      ]
+    },
+    {
+      "id": "SRC-027",
+      "url": "https://eightx.co/blog/average-inventory-days-dio-by-vertical",
+      "title": "Average Inventory Days (DIO) by Vertical, 2026 | Eightx",
+      "snapshot_hash": "f297f405e991aa64458a43717c7098f3414bf0d525157a774bb1f6502e073dbf",
+      "status": "accepted",
+      "reject_reasons": [],
+      "rationale": "Vendor/consultancy blog (T3) but cites Sprouts Farmers Market (US grocery) DIO of 26 days from 10-K data (inventory $343M / COGS $4,778M) using the same inventory/COGS x 365 formula; current and usable as a single grocery data point, though no reduction figures and other figures are non-grocery or Eightx estimates. (2 of 2 extracted figures verified)",
+      "fetch_error": "",
+      "question_ids": [
+        "Q-05"
+      ],
+      "question_keys": [
+        "e6fcb8c85d48ba18"
+      ]
+    },
+    {
+      "id": "SRC-028",
+      "url": "https://aislestock.com/inventory-turnover",
+      "title": "Inventory Turnover by Industry: 2026 Benchmarks & Formula | AisleStock.com",
+      "snapshot_hash": "083098649a0930487d4da9a75e3320705346dbc20038d319e53fa314db39ddd4",
+      "status": "rejected",
+      "reject_reasons": [
+        "low_tier_only"
+      ],
+      "rationale": "Aggregator/blog page with grocery turnover (11.9-16.3x, 22-31 days) derived from 10-K filings, which would be the right metric and geography, but it is a T4 secondary source that points to SEC filings without linking to specific filings, so context only. It also gives no evidence of reductions in inventory without hurting availability.",
+      "fetch_error": "",
+      "question_ids": [
+        "Q-05"
+      ],
+      "question_keys": [
+        "e6fcb8c85d48ba18"
+      ]
+    },
+    {
+      "id": "SRC-029",
+      "url": "https://www.mckinsey.com/capabilities/operations/our-insights/deliver-on-time-or-pay-the-fine-speed-and-precision-as-the-new-supply-chain-drivers",
+      "title": "Why consumer-goods supply chains must deliver on time or pay the fine | McKinsey",
+      "snapshot_hash": "",
+      "status": "rejected",
+      "reject_reasons": [
+        "paywalled_or_unfetchable"
+      ],
+      "rationale": "could not fetch usable text: ReadTimeout: The read operation timed out (when the evidence pack was frozen; not retried) (tier guessed from domain; not screened)",
+      "fetch_error": "ReadTimeout: The read operation timed out",
+      "question_ids": [
+        "Q-06"
+      ],
+      "question_keys": [
+        "6bcb66f293bb7802"
+      ]
+    },
+    {
+      "id": "SRC-030",
+      "url": "https://www.fmi.org/docs/default-source/webinars/210629-fmi-sc-benchmarking_vf.pdf?sfvrsn=909436d8_0",
+      "title": "Supply Chain Metrics That Matter",
+      "snapshot_hash": "8ab30bc26c079ef7b6855826b5628e9c2f4a729c12fe5e53634490093f96c309",
+      "status": "rejected",
+      "reject_reasons": [
+        "number_not_in_quote"
+      ],
+      "rationale": "all 1 extracted figures failed verification (1 number_not_in_quote)",
+      "fetch_error": "",
+      "question_ids": [
+        "Q-06"
+      ],
+      "question_keys": [
+        "6bcb66f293bb7802"
+      ]
+    },
+    {
+      "id": "SRC-031",
+      "url": "https://www.mckinsey.com/~/media/McKinsey/Business%20Functions/Operations/Our%20Insights/Defining%20ontime%20infull%20in%20the%20consumer%20sector/Defining-on-time-in-full-in-the-consumer-sector.pdf",
+      "title": "Defining \u2018on-time, in-full\u2019 in the consumer sector",
+      "snapshot_hash": "",
+      "status": "rejected",
+      "reject_reasons": [
+        "paywalled_or_unfetchable"
+      ],
+      "rationale": "could not fetch usable text: ReadTimeout: The read operation timed out (when the evidence pack was frozen; not retried) (tier guessed from domain; not screened)",
+      "fetch_error": "ReadTimeout: The read operation timed out",
+      "question_ids": [
+        "Q-06"
+      ],
+      "question_keys": [
+        "6bcb66f293bb7802"
+      ]
+    },
+    {
+      "id": "SRC-032",
+      "url": "https://www.grocerydive.com/news/grocery--walmart-and-kroger-fine-suppliers-for-late-or-incomplete-deliveries/534461",
+      "title": "Walmart and Kroger fine suppliers for late or incomplete deliveries | Grocery Dive",
+      "snapshot_hash": "",
+      "status": "rejected",
+      "reject_reasons": [
+        "paywalled_or_unfetchable"
+      ],
+      "rationale": "could not fetch usable text: HTTP 403 (when the evidence pack was frozen; not retried) (tier guessed from domain; not screened)",
+      "fetch_error": "HTTP 403",
+      "question_ids": [
+        "Q-06"
+      ],
+      "question_keys": [
+        "6bcb66f293bb7802"
+      ]
+    },
+    {
+      "id": "SRC-033",
+      "url": "https://ziplinelogistics.com/wp-content/uploads/2021/04/976_OTIF_whitepaper_v8_2.pdf",
+      "title": "Using Data to Drive OTIF and Retail Compliance Success",
+      "snapshot_hash": "0e4e52688566cd42be0fc76b86e03e4e035c926b89d34f9699008087a476b0a6",
+      "status": "rejected",
+      "reject_reasons": [
+        "vendor_only_no_baseline",
+        "off_topic"
+      ],
+      "rationale": "Vendor (3PL) whitepaper; the only figures are Walmart's OTIF penalty thresholds (e.g. 70% LTL on-time, 97.5% in-full) and an illustrative worked example, not typical supplier OTIF performance or achievable improvement from collaboration programmes. Customer case study claims have no baseline or sample.",
+      "fetch_error": "",
+      "question_ids": [
+        "Q-06"
+      ],
+      "question_keys": [
+        "6bcb66f293bb7802"
+      ]
+    },
+    {
+      "id": "SRC-034",
+      "url": "https://www.freightwaves.com/news/walmart-tightens-on-time-in-full-requirements",
+      "title": "Walmart tightens on-time, in-full requirements - FreightWaves",
+      "snapshot_hash": "a0748598311b0d70db5a5ff32d1a58670df800fb9d2f5b8dbb3ef3bcffcbe7bf",
+      "status": "rejected",
+      "reject_reasons": [
+        "stale",
+        "off_topic",
+        "wrong_metric_definition"
+      ],
+      "rationale": "Trade press (2020, over 5 years old but within 8) reports Walmart's OTIF target thresholds (98%, 97.5% food) and fines, not actual supplier OTIF performance or improvements from collaboration programmes; targets are not typical performance, and the only performance remark is qualitative ('well below requirements') relayed from another publication.",
+      "fetch_error": "",
+      "question_ids": [
+        "Q-06"
+      ],
+      "question_keys": [
+        "6bcb66f293bb7802"
+      ]
+    },
+    {
+      "id": "SRC-035",
+      "url": "https://metrobi.com/blog/4-strategies-to-maxime-grocery-store-profit-margins",
+      "title": "Grocery Store Profit Margins: Benchmarks and 4 Ways to Improve",
+      "snapshot_hash": "43fa3f704315173e882b45cf07e149380d2de99218bccd0b03f1c9a4d6c7bf44",
+      "status": "accepted",
+      "reject_reasons": [],
+      "rationale": "Vendor blog (Metrobi, T3), but it cites US independent grocer gross margin of 27.9% in FY2025 vs 27.4% a year earlier, plus top-quartile 29.0%, from the FMS Solutions/NGA study with a stated sample (503 operators, ~2,000 stores). Only a 1-year change is given rather than 3-year, and drivers are qualitative (shrink 3.9%, mix). Usable as vendor-reported secondary evidence; the primary study should be sought. (4 of 4 extracted figures verified)",
+      "fetch_error": "",
+      "question_ids": [
+        "Q-07"
+      ],
+      "question_keys": [
+        "a2725cf2a2bff97a"
+      ]
+    },
+    {
+      "id": "SRC-036",
+      "url": "https://www.freshproduce.com/resources/retail/supermarket-produce-department-benchmarks",
+      "title": "Why Supermarket Produce Growth is Getting Harder | 2025 IFPA Data",
+      "snapshot_hash": "cfeda847d97ac6570afa97bae7ba443b703fe8a105a47b132e0908f21eab7721",
+      "status": "accepted",
+      "reject_reasons": [],
+      "rationale": "Industry association benchmark (Circana POS data plus a survey of 22 US supermarket chains) gives US produce-department gross margin of 39% and shrink of 6%, a closely related, clearly defined metric. It is department-level rather than whole-store and has no 3-year bps change, so it is partial evidence for Q-07. Content is real and current (2025 data; metadata year 2023 looks outdated). (3 of 3 extracted figures verified)",
+      "fetch_error": "",
+      "question_ids": [
+        "Q-07"
+      ],
+      "question_keys": [
+        "a2725cf2a2bff97a"
+      ]
+    },
+    {
+      "id": "SRC-037",
+      "url": "https://fmssolutions.com/resource-grocery/2025-independent-grocers-financial-report",
+      "title": "2025 FMS/NGA Independent Grocers Financial Report - FMS Solutions",
+      "snapshot_hash": "1fe16aaf68261531bfde24bca9114d39a888509d9c677f593ea8d1071dc7fa25",
+      "status": "accepted",
+      "reject_reasons": [],
+      "rationale": "Industry association (NGA) co-published US independent grocer benchmark study with survey sample (93 respondents, 626 stores) and FMS database of 507 grocers; reports gross margin of 27.4% (held steady) and shrink of 3.5%, comparable to mid-sized US chains. No 3-year bps change by driver, but the margin level and shrink figures are clearly defined and relevant. (2 of 2 extracted figures verified)",
+      "fetch_error": "",
+      "question_ids": [
+        "Q-07"
+      ],
+      "question_keys": [
+        "a2725cf2a2bff97a"
+      ]
+    },
+    {
+      "id": "SRC-038",
+      "url": "https://parityai.pro/blog/grocery-store-profit-margin",
+      "title": "Grocery Store Profit Margin: 2026 Figures Explained",
+      "snapshot_hash": "b4f06930ed59e5b41dba8e16e153d992997260421b9752099b1f4e598443e593",
+      "status": "accepted",
+      "reject_reasons": [],
+      "rationale": "Vendor blog (T3) but not an unsupported claim: it cites attributed US figures with definitions, namely the FMS/NGA 2026 independent grocers study (gross margin 27.9% vs 27.4% prior year) and Census ARTS (28.0% in 2022 vs 27.3% in 2021). It also names levers (fresh mix, shrink, markdowns). Independents rather than mid-sized chains and only 1-year changes, so use with caution; the primary sources should be preferred. (5 of 5 extracted figures verified)",
+      "fetch_error": "",
+      "question_ids": [
+        "Q-07"
+      ],
+      "question_keys": [
+        "a2725cf2a2bff97a"
+      ]
+    },
+    {
+      "id": "SRC-039",
+      "url": "https://theshelbyreport.com/2026/09/01/twelve-times-the-profit-what-separates-independent-grocerys-leaders-from-the-field",
+      "title": "12X Profit Gap: 2026 Independent Grocers Financial Study",
+      "snapshot_hash": "e102e16568e7d1f0e6d0a0febff126b122eadc206cceec429aa93fc78f3d4a19",
+      "status": "accepted",
+      "reject_reasons": [],
+      "rationale": "Vendor-authored (FMS Solutions) commentary on the 2026 FMS/NGA study of 503 US independent operators: gross margin 27.4% to 27.9% (+50 bp over one year), leaders at 29.0%, shrink 3.5% to 3.9%, and perimeter mix differences. These are comparable US grocery figures with a stated sample, but the source is vendor-reported, covers independents rather than mid-sized chains, and shows only a 1-year change, so use with caveats. (5 of 5 extracted figures verified)",
+      "fetch_error": "",
+      "question_ids": [
+        "Q-07"
+      ],
+      "question_keys": [
+        "a2725cf2a2bff97a"
+      ]
+    },
+    {
+      "id": "SRC-040",
+      "url": "https://rapidpos.com/unlock-your-grocery-teams-full-potential-how-inventory-management-software-changes-the-game",
+      "title": "Grocery Store Inventory Management Software: What It Fixes",
+      "snapshot_hash": "",
+      "status": "rejected",
+      "reject_reasons": [
+        "paywalled_or_unfetchable"
+      ],
+      "rationale": "could not fetch usable text: HTTP 403 (when the evidence pack was frozen; not retried) (tier guessed from domain; not screened)",
+      "fetch_error": "HTTP 403",
+      "question_ids": [
+        "Q-07"
+      ],
+      "question_keys": [
+        "a2725cf2a2bff97a"
+      ]
+    },
+    {
+      "id": "SRC-041",
+      "url": "https://www.sas.com/content/dam/SAS/ru_ru/doc/Events/Presentation/sfr2017/retail/6-crisan-price-optimization.pdf",
+      "title": "Price Optimization",
+      "snapshot_hash": "002af6089464b14c0b108cc20f4efbb72bdc6f5748230f3b2d475a5f7920a5ee",
+      "status": "rejected",
+      "reject_reasons": [
+        "stale",
+        "vendor_only_no_baseline",
+        "wrong_geography_or_segment"
+      ],
+      "rationale": "Vendor (SAS) conference slide deck from 2017, over 8 years old and not foundational. The 3-7% sales and 2-3% margin figures come from an unnamed grocery chain, with no baseline, sample or method. The case appears to be in Russia, not the US or Europe.",
+      "fetch_error": "",
+      "question_ids": [
+        "Q-08"
+      ],
+      "question_keys": [
+        "13648f7cb4fbc4c4"
+      ]
+    },
+    {
+      "id": "SRC-042",
+      "url": "https://www.symphonyai.com/resource/case-study/retail-cpg/national-supermarket-chain-drives-200m-profit-vertical-ai",
+      "title": "Supermarket chain drives $200M profit with retail AI",
+      "snapshot_hash": "ae66acfcf055da05e70bd7b4fff5210d32ebf627b3fa14b68c2011a0475ced9c",
+      "status": "rejected",
+      "reject_reasons": [
+        "vendor_only_no_baseline"
+      ],
+      "rationale": "Vendor case study of an unnamed US grocer reporting '3.5% sales growth' and '$200M incremental profit' with no baseline, sample, period or method, and no gross margin change in points; not usable as benchmark evidence.",
+      "fetch_error": "",
+      "question_ids": [
+        "Q-08"
+      ],
+      "question_keys": [
+        "13648f7cb4fbc4c4"
+      ]
+    },
+    {
+      "id": "SRC-043",
+      "url": "https://www.symphonyai.com/resources/the-save-mart-companies-shopper-engagement-connected-retail",
+      "title": "The Save Mart Companies boosts shopper engagement with connected retail",
+      "snapshot_hash": "7a0b8441f952083c7c6ff1f44a7375565318957c63306990fcb6f5bee4440ba1",
+      "status": "rejected",
+      "reject_reasons": [
+        "vendor_only_no_baseline",
+        "wrong_metric_definition"
+      ],
+      "rationale": "Vendor case study. It gives absolute incremental sales in dollars per category project ($500K-$1M), with no baseline, sample or method. It reports no like-for-like sales uplift % and no gross margin change in points, so it does not match the Q-08 metric.",
+      "fetch_error": "",
+      "question_ids": [
+        "Q-08"
+      ],
+      "question_keys": [
+        "13648f7cb4fbc4c4"
+      ]
+    },
+    {
+      "id": "SRC-044",
+      "url": "https://www.daisyintelligence.com/case-studies/promo-price-optimization-study",
+      "title": "Promo and Price Optimization",
+      "snapshot_hash": "",
+      "status": "rejected",
+      "reject_reasons": [
+        "paywalled_or_unfetchable"
+      ],
+      "rationale": "could not fetch usable text: HTTP 404 (when the evidence pack was frozen; not retried) (tier guessed from domain; not screened)",
+      "fetch_error": "HTTP 404",
+      "question_ids": [
+        "Q-08"
+      ],
+      "question_keys": [
+        "13648f7cb4fbc4c4"
+      ]
+    },
+    {
+      "id": "SRC-045",
+      "url": "https://www.assora.ai/blog/case-study-grocery-private-label-mix-optimisation-in-dairy",
+      "title": "Case Study Grocery: Private Label Mix in Dairy",
+      "snapshot_hash": "0ff885429a4c019ad5cfcff69a9b5174f43748375337b29e896fc0aa086cb365",
+      "status": "accepted",
+      "reject_reasons": [],
+      "rationale": "Vendor-reported case study (Assora) from a European grocery retailer with a quantitative margin result (category gross margin +~2.2 pp, 12-week pilot, ~1,400 SKUs). The geography and segment match Q-08, and it is current. The result is vendor-reported, single-category and not a like-for-like sales uplift, so it should be treated as a weak, directional data point and not as an independent benchmark. (4 of 4 extracted figures verified)",
+      "fetch_error": "",
+      "question_ids": [
+        "Q-08"
+      ],
+      "question_keys": [
+        "13648f7cb4fbc4c4"
+      ]
+    },
+    {
+      "id": "SRC-046",
+      "url": "https://www.supermarketnews.com/grocery-wholesale-distributors/wholesale-management",
+      "title": "WHOLESALE MANAGEMENT",
+      "snapshot_hash": "b24c650be20f16ed45c73e80b07a82ab0d47817b86ae363bb5f2cc137037ad07",
+      "status": "rejected",
+      "reject_reasons": [
+        "stale"
+      ],
+      "rationale": "Trade press article from 1997 (29 years old) with category management figures (category sales +3-10%, gross margin +1%) attributed to Fleming; well beyond the 8-year window and not a foundational study, so rejected as stale.",
+      "fetch_error": "",
+      "question_ids": [
+        "Q-08"
+      ],
+      "question_keys": [
+        "13648f7cb4fbc4c4"
+      ]
+    },
+    {
+      "id": "SRC-047",
+      "url": "https://nucleusresearch.com/research/single/roi-case-study-logile-at-vallarta-supermarkets",
+      "title": "ROI case study: Logile at Vallarta Supermarkets",
+      "snapshot_hash": "5c44c23a772f9a38894f1131a92c344653dd2051f8967def2268c3630bcca0fa",
+      "status": "accepted",
+      "reject_reasons": [],
+      "rationale": "Nucleus Research (analyst firm) case study of a US grocery chain (Vallarta, California) reporting 1070% ROI and payback under 1.5 years (~18 months) for Logile's fresh inventory/production planning suite; the payback figure is a usable closely related benchmark, though it is a single vendor-sponsored case and gives no cost as % of revenue. (1 of 2 extracted figures verified)",
+      "fetch_error": "",
+      "question_ids": [
+        "Q-09"
+      ],
+      "question_keys": [
+        "ac06a3812873a4da"
+      ]
+    },
+    {
+      "id": "SRC-048",
+      "url": "https://www.logile.com/resources/news/logile-launches-fresh-operations-management-suite-to-help-grocersturn-fresh-into-a-scalable-growth-engine",
+      "title": "Logile Launches Fresh Operations Management Suite for Grocery Retailers",
+      "snapshot_hash": "4e3c82a8ddda69e8b945589c8f7769f91671e6b0f1c47c0db367b5b3711a5e10",
+      "status": "rejected",
+      "reject_reasons": [
+        "vendor_only_no_baseline",
+        "wrong_metric_definition"
+      ],
+      "rationale": "Vendor press release. The only payback figure (15.2 months, 1070% ROI, Vallarta Supermarkets, via Nucleus Research) comes from a single customer deployment of a fresh inventory tool. It is reported second-hand with no method, sample or cost baseline, and it says nothing about total programme cost as % of revenue or about running on existing ERP/POS. It is not a comparable benchmark for mid-sized US/Europe chains.",
+      "fetch_error": "",
+      "question_ids": [
+        "Q-09"
+      ],
+      "question_keys": [
+        "ac06a3812873a4da"
+      ]
+    },
+    {
+      "id": "SRC-049",
+      "url": "https://www.logile.com/resources/reports/roi-case-study",
+      "title": "Logile ROI Case Study | 1070% ROI in Fresh Operations",
+      "snapshot_hash": "4b7543ed73621ccdfdd2ff5ad8b220a7d2b94a1cf13c4c896d5d463e11982ccb",
+      "status": "rejected",
+      "reject_reasons": [
+        "wrong_metric_definition",
+        "vendor_only_no_baseline",
+        "paywalled_or_unfetchable"
+      ],
+      "rationale": "Vendor marketing teaser for a gated report; the 15-month payback is for a fresh operations/labor platform at one chain (Vallarta, a California chain), not AI forecasting and replenishment on existing ERP/POS, and gives no programme cost as % of revenue or method. The excerpt is a download landing page, not the full content.",
+      "fetch_error": "",
+      "question_ids": [
+        "Q-09"
+      ],
+      "question_keys": [
+        "ac06a3812873a4da"
+      ]
+    },
+    {
+      "id": "SRC-050",
+      "url": "https://nucleusresearch.com/research/single/roi-case-study-relex-supply-chain-planning-at-rastelli-food-group",
+      "title": "ROI Case Study: RELEX Supply Chain Planning at Rastelli Food Group",
+      "snapshot_hash": "c4282e52eaf56704c1c40597abffa1358d649cd7516addb5a972353b92072a59",
+      "status": "rejected",
+      "reject_reasons": [
+        "wrong_geography_or_segment",
+        "wrong_metric_definition"
+      ],
+      "rationale": "Nucleus is an analyst firm, but this is a single vendor-sponsored-style ROI case study of Rastelli Food Group, a food producer/distributor rather than a mid-sized grocery retail chain. It gives ROI (927%) and payback (0.5 months) but no programme cost as % of revenue, and the payback is driven by a one-off $3M inventory recovery, so it is not a comparable benchmark for Q-09.",
+      "fetch_error": "",
+      "question_ids": [
+        "Q-09"
+      ],
+      "question_keys": [
+        "ac06a3812873a4da"
+      ]
+    },
+    {
+      "id": "SRC-051",
+      "url": "https://www.bighub.ai/case-studies/kosik-cz-forecasting",
+      "title": "Case study | Ko\u0161\u00edk.cz - Reducing XXX tons of food waste with AI",
+      "snapshot_hash": "9fd85358df59325e3d4928927eac89440e89ff80408bfe5d9400c013a3260d91",
+      "status": "rejected",
+      "reject_reasons": [
+        "off_topic",
+        "vendor_only_no_baseline"
+      ],
+      "rationale": "Vendor case study (BigHub) on fresh bakery waste at Ko\u0161\u00edk.cz (online grocer, Czech Republic); reports waste and availability gains and CZK 1.8 per order savings, but no programme cost as % of revenue or payback period in months, so it does not cover Q-09's metrics. The rest of the excerpt is generic architecture and agentic commerce marketing.",
+      "fetch_error": "",
+      "question_ids": [
+        "Q-09"
+      ],
+      "question_keys": [
+        "ac06a3812873a4da"
+      ]
+    },
+    {
+      "id": "SRC-052",
+      "url": "https://www.supermarketnews.com/grocery-technology/vallarta-supermarkets-basks-in-success-of-ai-tech-for-fresh-food",
+      "title": "Vallarta Supermarkets basks in success of AI tech for fresh food",
+      "snapshot_hash": "d0195cb6f99c99c3332764c0c60f8d83c59a6f90336ec7b7b59108a8b5141215",
+      "status": "rejected",
+      "reject_reasons": [
+        "wrong_metric_definition",
+        "wrong_geography_or_segment"
+      ],
+      "rationale": "Trade-press report of a single vendor-linked Nucleus Research case study (Vallarta, California). It gives a ~15-month payback, but no programme cost as % of revenue. The system is a consolidated fresh-food platform rather than an AI add-on running on existing ERP/POS, and a single regional chain is not a benchmark for mid-sized US/Europe chains. The payback figure is attributed to the report, but the study is not independent and its method and sample are not shown.",
+      "fetch_error": "",
+      "question_ids": [
+        "Q-09"
+      ],
+      "question_keys": [
+        "ac06a3812873a4da"
+      ]
+    }
+  ]
+}

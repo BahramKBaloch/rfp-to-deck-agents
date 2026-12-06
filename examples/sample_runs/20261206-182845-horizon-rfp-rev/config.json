@@ -1,0 +1,24 @@
+{
+  "rfp_path": "runs/_uploads/20261206-182130-horizon_rfp.pdf",
+  "run_label": "horizon_rfp-rev",
+  "parent_run_id": "20261206-182130-horizon-rfp",
+  "change_request": "Thank you for the proposal. After reviewing your assessment of our targets, the executive committee has agreed one change:\n\n1. **On-shelf availability.** We are lowering the three-year on-shelf availability target from **97%** to **92%** (today 88%, so +4 pts instead of +9 pts).\n\nAll other KPI targets, constraints and the requested deck format are unchanged. Please send the revised deck in the same format.",
+  "models": {
+    "intake": "anthropic/claude-sonnet-5.5",
+    "research": "anthropic/claude-sonnet-5.5",
+    "extract": "anthropic/claude-sonnet-5.5",
+    "judge": "anthropic/claude-haiku-5.5",
+    "search": "anthropic/claude-sonnet-5.5",
+    "strategy": "anthropic/claude-opus-5.5",
+    "slides": "anthropic/claude-sonnet-5.5",
+    "responder": "anthropic/claude-sonnet-5.5",
+    "critic_partner": "openai/gpt-6.2-sol",
+    "critic_ceo": "openai/gpt-6.2-sol"
+  },
+  "max_qa_rounds": 2,
+  "max_cost_usd": 15.0,
+  "evidence_mode": "frozen",
+  "evidence_pack_id": "pack-6fd310f08f45",
+  "max_sources_per_question": 6,
+  "max_research_questions": 10
+}

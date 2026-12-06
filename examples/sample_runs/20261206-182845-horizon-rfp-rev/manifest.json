@@ -1,0 +1,208 @@
+{
+  "run_id": "20261206-182845-horizon-rfp-rev",
+  "parent_run_id": "20261206-182130-horizon-rfp",
+  "label": "horizon_rfp-rev",
+  "rfp_path": "runs/_uploads/20261206-182130-horizon_rfp.pdf",
+  "rfp_hash": "96de47554a492ef8",
+  "created_at": "2026-12-06T18:28:46+00:00",
+  "finished_at": "2026-12-06T18:42:49+00:00",
+  "status": "stopped",
+  "models": {
+    "intake": "anthropic/claude-sonnet-5.5",
+    "research": "anthropic/claude-sonnet-5.5",
+    "extract": "anthropic/claude-sonnet-5.5",
+    "judge": "anthropic/claude-haiku-5.5",
+    "search": "anthropic/claude-sonnet-5.5",
+    "strategy": "anthropic/claude-opus-5.5",
+    "slides": "anthropic/claude-sonnet-5.5",
+    "responder": "anthropic/claude-sonnet-5.5",
+    "critic_partner": "openai/gpt-6.2-sol",
+    "critic_ceo": "openai/gpt-6.2-sol"
+  },
+  "stages": [
+    {
+      "stage": "01_intake",
+      "status": "ok",
+      "input_hash": "3bfce86a3518f174",
+      "started_at": "2026-12-06T18:28:46+00:00",
+      "finished_at": "2026-12-06T18:28:52+00:00",
+      "cost_usd": 0.0179
+    },
+    {
+      "stage": "02_constraints",
+      "status": "ok",
+      "input_hash": "e4ec16e56c737c17",
+      "started_at": "2026-12-06T18:28:53+00:00",
+      "finished_at": "2026-12-06T18:29:11+00:00",
+      "cost_usd": 0.0341
+    },
+    {
+      "stage": "03_issue_tree",
+      "status": "ok",
+      "input_hash": "b8c2e1209ab90292",
+      "started_at": "2026-12-06T18:29:12+00:00",
+      "finished_at": "2026-12-06T18:29:52+00:00",
+      "cost_usd": 0.0823
+    },
+    {
+      "stage": "04_evidence",
+      "status": "ok",
+      "input_hash": "4c4ae7bdd2e45caf",
+      "started_at": "2026-12-06T18:29:52+00:00",
+      "finished_at": "2026-12-06T18:31:29+00:00",
+      "cost_usd": 0.0
+    },
+    {
+      "stage": "05_value_model",
+      "status": "ok",
+      "input_hash": "9e010aecf5645d07",
+      "started_at": "2026-12-06T18:31:30+00:00",
+      "finished_at": "2026-12-06T18:31:59+00:00",
+      "cost_usd": 0.1175
+    },
+    {
+      "stage": "06_realism",
+      "status": "ok",
+      "input_hash": "5ea111fb1b0517f5",
+      "started_at": "2026-12-06T18:31:59+00:00",
+      "finished_at": "2026-12-06T18:32:23+00:00",
+      "cost_usd": 0.0982
+    },
+    {
+      "stage": "07_storyline",
+      "status": "ok",
+      "input_hash": "07e8fe3f095e01c4",
+      "started_at": "2026-12-06T18:32:23+00:00",
+      "finished_at": "2026-12-06T18:32:58+00:00",
+      "cost_usd": 0.159
+    },
+    {
+      "stage": "08_solution",
+      "status": "ok",
+      "input_hash": "62dd81c57c0305b2",
+      "started_at": "2026-12-06T18:32:58+00:00",
+      "finished_at": "2026-12-06T18:34:48+00:00",
+      "cost_usd": 0.3142
+    },
+    {
+      "stage": "09_ghost_deck",
+      "status": "ok",
+      "input_hash": "7ac341ffca1bd452",
+      "started_at": "2026-12-06T18:34:48+00:00",
+      "finished_at": "2026-12-06T18:35:27+00:00",
+      "cost_usd": 0.1343
+    },
+    {
+      "stage": "10_slides",
+      "status": "ok",
+      "input_hash": "c05e5b46579d1c7b",
+      "started_at": "2026-12-06T18:35:27+00:00",
+      "finished_at": "2026-12-06T18:36:27+00:00",
+      "cost_usd": 1.527
+    },
+    {
+      "stage": "11_render",
+      "status": "ok",
+      "input_hash": "8391c1264fc4d31e",
+      "started_at": "2026-12-06T18:36:28+00:00",
+      "finished_at": "2026-12-06T18:36:36+00:00",
+      "cost_usd": 0.0
+    },
+    {
+      "stage": "12_checks",
+      "status": "ok",
+      "input_hash": "",
+      "started_at": "2026-12-06T18:36:36+00:00",
+      "finished_at": "2026-12-06T18:36:38+00:00",
+      "cost_usd": 0.0
+    },
+    {
+      "stage": "13_critique",
+      "status": "ok",
+      "input_hash": "",
+      "started_at": "2026-12-06T18:36:39+00:00",
+      "finished_at": "2026-12-06T18:37:29+00:00",
+      "cost_usd": 0.246
+    },
+    {
+      "stage": "14_gate",
+      "status": "ok",
+      "input_hash": "",
+      "started_at": "2026-12-06T18:37:29+00:00",
+      "finished_at": "2026-12-06T18:37:46+00:00",
+      "cost_usd": 0.0
+    },
+    {
+      "stage": "15_respond",
+      "status": "ok",
+      "input_hash": "",
+      "started_at": "2026-12-06T18:37:47+00:00",
+      "finished_at": "2026-12-06T18:38:18+00:00",
+      "cost_usd": 0.1507
+    },
+    {
+      "stage": "05_value_model",
+      "status": "ok",
+      "input_hash": "",
+      "started_at": "2026-12-06T18:38:26+00:00",
+      "finished_at": "2026-12-06T18:39:00+00:00",
+      "cost_usd": 0.133
+    },
+    {
+      "stage": "06_realism",
+      "status": "ok",
+      "input_hash": "",
+      "started_at": "2026-12-06T18:39:00+00:00",
+      "finished_at": "2026-12-06T18:39:17+00:00",
+      "cost_usd": 0.0893
+    },
+    {
+      "stage": "07_storyline",
+      "status": "ok",
+      "input_hash": "",
+      "started_at": "2026-12-06T18:39:18+00:00",
+      "finished_at": "2026-12-06T18:39:48+00:00",
+      "cost_usd": 0.1546
+    },
+    {
+      "stage": "08_solution",
+      "status": "ok",
+      "input_hash": "",
+      "started_at": "2026-12-06T18:39:49+00:00",
+      "finished_at": "2026-12-06T18:41:50+00:00",
+      "cost_usd": 0.3425
+    },
+    {
+      "stage": "10_slides",
+      "status": "failed",
+      "input_hash": "",
+      "started_at": "2026-12-06T18:41:51+00:00",
+      "finished_at": "2026-12-06T18:42:48+00:00",
+      "cost_usd": 1.1902
+    }
+  ],
+  "reused_stages": [],
+  "recomputed_stages": [
+    "01_intake",
+    "02_constraints",
+    "03_issue_tree",
+    "04_evidence",
+    "05_value_model",
+    "06_realism",
+    "07_storyline",
+    "08_solution",
+    "09_ghost_deck",
+    "10_slides",
+    "11_render"
+  ],
+  "gate_decisions": [
+    "revise"
+  ],
+  "total_cost_usd": 4.7909,
+  "total_input_tokens": 1408914,
+  "total_output_tokens": 138428,
+  "llm_calls": 164,
+  "langfuse_trace_id": "cddad19067b9da4c90ac39fd3fc1b931",
+  "evidence_pack_id": "pack-0a279c50d748",
+  "git_sha": "unknown"
+}

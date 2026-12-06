@@ -91,8 +91,16 @@ Or open its files directly: the deck is
 [`deck/deck.pdf`](examples/sample_runs/20261206-182130-horizon-rfp/deck/deck.pdf) and every stage's output is under
 `artifacts/`. The gate ended in `force_exit` (round cap reached with blocking issues open), so the deck carries an
 "Open issues" slide listing them. Its cost shows as $0.00 because every LLM call was replayed from the cache of an
-earlier attempt that was stopped by a provider credit limit (about $8.35 of model calls). Server paths in the
-recorded files were made relative.
+earlier attempt that was stopped by a provider credit limit (about $8.35 of model calls).
+
+Next to it, [`20261206-182845-horizon-rfp-rev`](examples/sample_runs/20261206-182845-horizon-rfp-rev/) is a
+**revision** of that run for the change request in lines 1–10 of
+[`revision_small.md`](examples/rfps/horizon_retail/revision_small.md) (on-shelf availability target 97% → 92%). It
+shows the patched requirement diff (only K-07 modified), the frozen evidence pack reused with no new search, K-07
+moving from "unrealistic" to "stretch" with every other verdict unchanged, a "What changed" slide, and critics that
+accept it as the client's own change. It was **stopped by the provider credit limit in QA round 2** ($4.79 spent), so
+its deck is the one reviewed in QA round 1 and the round 2 fixes were not applied. Server paths in the recorded files
+were made relative.
 
 Each run writes `runs/<run_id>/`:
 

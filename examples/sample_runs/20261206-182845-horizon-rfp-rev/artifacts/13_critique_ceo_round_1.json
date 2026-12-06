@@ -1,0 +1,118 @@
+{
+  "persona_summary": "I would not put my name to this version. A gated pilot on our existing systems is the right shape, and the deck is right not to promise the original revenue and margin targets. It also correctly treats our revised 92% availability target as a stretch. But I cannot ask the board to release a pilot budget sourced to a benefit line, defend $410k of headroom while the proposal also carries a $7.99M cost assumption, or rely on an ROI range that does not show what happens when the weakest assumptions fail. Bring me one Finance-owned case, a costed first tranche, and a month-six test that tells us whether to scale without putting availability, food safety or service at risk.",
+  "rubric": [
+    {
+      "criterion": "evidence_strength",
+      "rationale": "The client baselines and model outputs are generally traceable, and vendor evidence is often labelled. But the deck does not deliver a usable set of verified international benchmarks or show how several external figures translate into Horizon's financial and operating assumptions.",
+      "score": 2
+    },
+    {
+      "criterion": "logic_and_structure",
+      "rationale": "The pilot-first story is coherent, and working-capital release is kept out of ROI. The financial case and funding decision do not fully reconcile, however, and the summary wrongly suggests that changing the targets is what unlocks the returns.",
+      "score": 3
+    },
+    {
+      "criterion": "realism_and_honesty",
+      "rationale": "The deck pushes back on five ambitious targets, distinguishes pilot from enterprise forecast accuracy, and withholds an OTD verdict. It nevertheless calls several unvalidated point estimates commitments and is more confident about the availability and margin bridges than the evidence warrants.",
+      "score": 3
+    },
+    {
+      "criterion": "constraint_fit",
+      "rationale": "The existing-system design, maturity-gated rollout and separation of working capital fit the brief. But the 16-slide deck exceeds the explicit limit, and the cost and safety-gate inconsistencies prevent a clean compliance sign-off.",
+      "score": 1
+    },
+    {
+      "criterion": "executive_clarity",
+      "rationale": "I can see the proposed interventions, headline return range and six-month milestone quickly. I cannot tell from the opening whether I am being asked for the full $7.6M or just the pilot, or what exposure I am actually authorising.",
+      "score": 3
+    },
+    {
+      "criterion": "actionability",
+      "rationale": "The roadmap sets out pilots, client inputs and decision gates. The first tranche lacks a cost schedule, and the month-six scale decision still lacks quantified evidence thresholds and an unambiguous decision rule.",
+      "score": 3
+    }
+  ],
+  "objections": [
+    {
+      "target_id": "SL-11",
+      "category": "logic",
+      "severity": "blocker",
+      "finding": "The slide states '$7.6M including contingency' and '$410k unallocated headroom,' but the value-model assumptions state '$7.99M over 3 years incl. contingency.' Both are nominally below the cap, but they leave $410k and about $10k of headroom respectively. Those are materially different positions when the low case barely pays back.",
+      "check_used": "SL-11 and CL-089 versus the value-model cost assumption and COST-01–COST-07, which sum to $7.59M.",
+      "required_fix": "Have Finance reconcile the discrepancy and publish one all-in cost schedule, including contingency and client backfill. Use it consistently for headroom, ROI and payback, and remove the superseded figure."
+    },
+    {
+      "target_id": "POOL-LOST",
+      "category": "logic",
+      "severity": "blocker",
+      "finding": "The value model says that if the $30M were already measured at margin, 'the benefit would be about 4x smaller.' That does not follow from converting retail sales at 25%: if the same recovery percentages were applied to an already margin-valued pool, there would be no second 25% conversion. SL-10 correctly calls the alternative unquantified, so the supporting model contradicts the deck on a material input.",
+      "check_used": "POOL-LOST valuation assumption versus SL-10, SL-11 and the computed $7.23M recovered revenue to $1.81M gross-profit bridge.",
+      "required_fix": "Remove the unsupported direction and multiplier. Define the retail and margin-dollar interpretations separately, show what Finance must confirm and what can be modelled under each, and update the relevant revenue, benefit and ROI figures on the confirmed basis."
+    },
+    {
+      "target_id": "SL-12",
+      "category": "evidence",
+      "severity": "blocker",
+      "finding": "The proposed '$1.6M' initial spending cap is sourced to LV-07 cumulative private-label benefit, not to pilot costs. Labelling it an assumption does not give the board a spending authority it can defend. SL-02 compounds the problem by saying 'Fund $7.6M' when SL-15 asks for tranche 1 only.",
+      "check_used": "SL-12 number binding versus LV-07, COST-01–COST-07, and the decisions stated on SL-01, SL-02 and SL-15.",
+      "required_fix": "Build the first tranche from a dated spending schedule showing deliverables, internal backfill, contingency and any commitments extending beyond Gate 1. Put the same authorisation amount and decision timing on the opening and closing slides, distinguishing the tranche from the unauthorised envelope and the later KPI decision."
+    },
+    {
+      "target_id": "DECK",
+      "category": "constraint",
+      "severity": "blocker",
+      "finding": "The revised deck contains 16 slides against a hard limit of 10–15. The client explicitly asked for the revision in the same format.",
+      "check_used": "Slide positions #1–#16 versus R-08 and the change request.",
+      "required_fix": "Fold the standalone revision slide into the executive summary or target slide, retaining the 97% to 92% change and its effect on the recommendation. Submit no more than 15 slides in the requested 16:9, two-column format."
+    },
+    {
+      "target_id": "SL-10",
+      "category": "evidence",
+      "severity": "major",
+      "finding": "The $7.4M base case includes about $1.7M a year from supplier OTD, private label and shrink, all acknowledged as assumption-led. The slide itself calls for returns excluding the shrink pool but does not show them. That matters because the low case leaves only about $0.9M of cumulative benefit above the reported cost.",
+      "check_used": "SL-10 base bars and callouts versus SL-11 low-case economics, SL-05 supplier caveat and SL-14 ledger-mapping requirement.",
+      "required_fix": "Show the 36-month net benefit, ROI and payback with and without shrink, and show a downside case that excludes other unvalidated benefits. Distinguish scenario inclusion from Finance booking and make explicit that re-basing targets does not generate financial returns."
+    },
+    {
+      "target_id": "SL-09",
+      "category": "evidence",
+      "severity": "major",
+      "finding": "The '$140k–$429k by month 6' range is presented for about 20 mature stores, but the slide does not bridge from those stores' eligible waste, stockout and shrink pools to the dollars claimed. Matched controls and a minimum detectable gain are deferred to month 2, so I cannot yet tell whether the pilot can distinguish the low case from normal trading variation.",
+      "check_used": "SL-09 and CL-091 versus the enterprise pool sizes, lever start dates and C-02's six-month requirement.",
+      "required_fix": "Show the provisional pilot-level bridge by lever, including footprint, eligible baseline, ramp and measurement period. Set a CFO-owned Gate 1 threshold for a measurable gain against controls and state what happens if the result is positive but inconclusive."
+    },
+    {
+      "target_id": "SL-13",
+      "category": "constraint",
+      "severity": "major",
+      "finding": "The slide promises that a breach 'pauses the wave and triggers rollback,' but does not specify the operating trigger or who can stop a wave. Food safety is described here as a baseline floor, while SL-06 requires zero out-of-date stock and a full audit pass. The model also starts LV-06 in month 8, while the roadmap bars inventory cuts until Gate 2 at month 12.",
+      "check_used": "SL-13 rollback promise versus SL-06 food-safety rules, SL-12 Gate 2 and the LV-06 start date.",
+      "required_fix": "For each no-harm metric, specify the threshold, monitoring cadence, stop authority, restoration test and restart sign-off. Use the explicit food-safety standard consistently and distinguish any month-8 inventory preparation from live cuts, which must follow Gate 2."
+    },
+    {
+      "target_id": "SL-04",
+      "category": "evidence",
+      "severity": "major",
+      "finding": "The slide calls 92% availability a 'credible stretch' and recommends 91% as committed, but the calculation assumes that the share of lost-sales dollars recovered equals the share of the shelf-availability gap closed. That relationship is untested. The 94.3% comparator is a 2021 US POS-modelled result, not necessarily comparable to Horizon's still-undefined measure.",
+      "check_used": "SL-04 and CL-099 versus the K-07 research calculation and EV-020's measurement definition.",
+      "required_fix": "Keep 92% as the client's target and label 91% and the modelled path to 92% as provisional. Show the proportionality assumption and require direct, consistently measured pilot evidence on availability before adopting an enterprise commitment."
+    },
+    {
+      "target_id": "SL-04",
+      "category": "logic",
+      "severity": "major",
+      "finding": "The '+0.3 pts to +0.5 pts' committed gross-margin improvement has no bridge from the modelled benefits to Horizon's gross-profit numerator and revenue denominator. The research note's '$25M' shorthand assumes flat revenue; the two original board targets together imply gross profit rising from $125M to $172.5M. Neither figure explains which programme benefits actually flow through gross margin.",
+      "check_used": "SL-04 and K-02 realism rationale versus K-01/K-02 baselines and targets, SL-10's benefit mix and SL-14's accounting gaps.",
+      "required_fix": "Add a Finance-owned bridge from baseline sales and gross profit to the re-based outcomes, mapping each eligible benefit once and distinguishing gross-profit gains from other savings. Show the joint implication of the original targets and keep the recommended margin range provisional until Finance confirms the accounting treatment."
+    },
+    {
+      "target_id": "SL-03",
+      "category": "scope",
+      "severity": "major",
+      "finding": "The deck cites benchmarks but does not deliver the verified global comparisons required by the RFP. For example, '2.1%–4% of sales' is presented as a range directly comparable to Horizon's 6%, even though it combines a 2008 single-retailer estimate with an implication from a 2002 FMCG study, and Horizon's own valuation basis is unresolved.",
+      "check_used": "SL-03 and the deck's benchmark treatment versus R-02, EV-029, EV-031 and the available cross-market evidence in the register.",
+      "required_fix": "Use space within the slide limit for a concise benchmark comparison showing source, date, geography, segment, denominator and transferability. Separate verified observations from vendor cases and say where no comparable benchmark is available. Present Horizon's 6% as a validation question, not a like-for-like finding."
+    }
+  ],
+  "would_sign": false
+}

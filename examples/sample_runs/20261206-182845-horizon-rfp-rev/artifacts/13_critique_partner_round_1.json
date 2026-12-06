@@ -1,0 +1,118 @@
+{
+  "persona_summary": "I would not send this deck. The revised 92% availability target is carried through correctly, and a pilot on existing systems is a sensible recommendation. But the month-six headline includes two levers the slide explicitly excludes, the first funding request cites a benefit rather than a cost, and the cost pack gives two materially different answers on cap headroom. Reconcile those figures, make the returns conditional on the unresolved accounting assumptions, and bring the deck back to the client's 15-slide maximum.",
+  "rubric": [
+    {
+      "criterion": "evidence_strength",
+      "rationale": "Client baselines and most model outputs are traceable, and vendor evidence is generally identified. But the benchmark comparisons on the slides do not establish a verified global view, and the evidence does not substantiate several of the recommended target ranges at the precision shown.",
+      "score": 2
+    },
+    {
+      "criterion": "logic_and_structure",
+      "rationale": "The case for piloting before scaling is clear, and inventory cash is correctly kept outside recurring returns. The six-month proof does not match the levers described, however, and a sequential waterfall does not establish that separately defined pools are mutually exclusive.",
+      "score": 2
+    },
+    {
+      "criterion": "realism_and_honesty",
+      "rationale": "The deck challenges the ambitious targets, treats 92% availability as stretch, and declines to endorse supplier OTD without a definition and baseline. It does not give an equally clear verdict on enterprise-wide 85% forecast accuracy, and it presents the availability and gross-margin recommendations without showing the assumptions that produce them.",
+      "score": 3
+    },
+    {
+      "criterion": "constraint_fit",
+      "rationale": "Existing systems, maturity gates, and rollback are visibly built in. The deck nevertheless breaches the slide limit, and the stated six-month benefit has not been demonstrated for the pilots described.",
+      "score": 1
+    },
+    {
+      "criterion": "executive_clarity",
+      "rationale": "An executive can quickly see the proposed programme, the modelled return range, and the intended decision. But the amount to approve is not reliably sourced, and the executive headline makes target approval sound like a condition for generating returns, contrary to the decision slide.",
+      "score": 3
+    },
+    {
+      "criterion": "actionability",
+      "rationale": "The first 90 days, client inputs and funding gates are visible. The board still lacks a costed first tranche and a pilot-sized financial case tied to the month-six measurement plan.",
+      "score": 3
+    }
+  ],
+  "objections": [
+    {
+      "target_id": "SL-09",
+      "category": "logic",
+      "severity": "blocker",
+      "finding": "The slide says 'Only three levers count' and excludes forecasting and promo. Applying the stated start months and linear ramps reproduces the displayed $140k/$257k/$429k only when LV-01 and LV-04 are included. The three named levers reproduce approximately $91k/$179k/$315k before any adjustment for the roughly 20 pilot stores. The headline therefore does not demonstrate six-month value for the pilot being proposed.",
+      "check_used": "SL-09 exact chart values vs LV-01, LV-02, LV-03, LV-04 and LV-08 start months, ramp lengths and run-rates; cross-checked against the exclusions on SL-12.",
+      "required_fix": "Recompute month-six benefit for the actual pilot cohort using only eligible levers, pilot-store baselines and a documented ramp. Show the per-lever bridge to the total and how the result will be measured against controls; update SL-02, SL-09 and SL-12 from the same output."
+    },
+    {
+      "target_id": "SL-12",
+      "category": "evidence",
+      "severity": "blocker",
+      "finding": "The 'about $1.6M' tranche cap is sourced to LV-07 cumulative base benefit, a private-label return, not a cost schedule. Calling the amount an assumption does not give the board a defensible spending authorization.",
+      "check_used": "SL-12 tranche number binding vs LV-07 and COST-01–COST-07; SL-15 asks the board to release the tranche now.",
+      "required_fix": "Build a tranche budget from costs to be incurred or committed before Gate 1, including contingency. Reconcile it to the three-year cost schedule and put the same authorization amount and release conditions on SL-12 and SL-15."
+    },
+    {
+      "target_id": "SL-11",
+      "category": "evidence",
+      "severity": "blocker",
+      "finding": "The slide shows $410k of headroom, consistent with the detailed $7.59M cost roll-up, but the value-model assumptions say $7.99M including contingency, which leaves only about $10k. This is not rounding: it changes how much room the board has to absorb cost growth.",
+      "check_used": "SL-11 chart and headroom vs COST-01–COST-07, the computed business case and the value-model total-cost assumption.",
+      "required_fix": "Confirm the approved cost baseline, correct the conflicting total in the source pack, and verify that headroom, ROI, payback and the tranche budget all use that same schedule."
+    },
+    {
+      "target_id": "DECK",
+      "category": "format",
+      "severity": "blocker",
+      "finding": "The deck has 16 slides, including the inserted revision slide. The client expressly retained the original 10–15-slide limit.",
+      "check_used": "Slide positions #1–#16 vs R-08 and the client change request.",
+      "required_fix": "Fold the 97% to 92% change and its implications into the executive summary or target-realism slide, and verify that the final deck has at most 15 slides."
+    },
+    {
+      "target_id": "SL-10",
+      "category": "double_count",
+      "severity": "major",
+      "finding": "'Net of pool overlaps' and 'no dollar is counted twice' go beyond what the model demonstrates. The waterfall deals with overlap within each pool; Finance has not yet verified that waste, markdown and shrink entries are exclusive across pools. The slide also calls for returns excluding the shrink pool but does not show them.",
+      "check_used": "SL-10 headline and caveats vs the POOL-WASTE and POOL-MD definitions, the SL-14 ledger gap and the requested no-POOL-MD sensitivity.",
+      "required_fix": "Show the alternative run-rate, cumulative benefit and ROI without POOL-MD. Describe the full case as conditional on Finance verifying the ledger split, and show how markdowns, write-offs and receiving losses will be assigned once."
+    },
+    {
+      "target_id": "POOL-LOST",
+      "category": "logic",
+      "severity": "major",
+      "finding": "The pack says a margin-valued lost-sales baseline would make benefits 'about 4x smaller,' but that direction does not follow from the model. Applying 25% converts a retail-dollar amount into margin dollars; applying it again to an amount already stated in margin dollars would be a second conversion. SL-07 also conditions only the revenue stretch on the retail basis, although the committed revenue range uses the same basis.",
+      "check_used": "POOL-LOST conversion and value-model assumptions vs SL-07 revenue caveat, SL-10 retail-basis case and K-01 recovery logic.",
+      "required_fix": "Remove the unsupported fourfold claim. Make both committed and stretch revenue ranges conditional on the retail basis. Have Finance validate the units, addressable pool and incremental margin before rerunning returns; show a case excluding stockout recovery in the meantime."
+    },
+    {
+      "target_id": "SL-04",
+      "category": "evidence",
+      "severity": "major",
+      "finding": "The slide calls 92% availability a 'credible stretch' because it is below 94.3% in US grocery, but that comparator is NielsenIQ's 2021 POS-modelled measure and Horizon's definition is unknown. The slide omits the assumption that actually moves Horizon from 88% to 92%: proportional closure of the availability gap as lost sales are recovered.",
+      "check_used": "SL-04 and SL-07 vs EV-020's year and method and the K-07 research team's 12-point gap calculation.",
+      "required_fix": "Retain the client-revised 92% target and show the low/base/high availability bridge, explicitly labelling proportionality as untested. Identify the benchmark's year and method, and require the pilot to validate the link using Horizon's agreed availability definition before confirming the commitment."
+    },
+    {
+      "target_id": "K-06",
+      "category": "logic",
+      "severity": "major",
+      "finding": "The headline calls 85% accuracy a stretch, but the table offers 85% only in pilot categories and recommends 75% enterprise-wide. A pilot-category result is not a verdict on the enterprise target. The decision slide lists only five targets to re-base and does not say whether the board is being asked to adopt 75% enterprise-wide.",
+      "check_used": "RFP K-06 and R-10/R-11 vs SL-02, SL-04, SL-08 and the target endorsement on SL-15.",
+      "required_fix": "State explicitly whether enterprise-wide 85% is unsupported or undeterminable on current evidence. Separate that verdict from the 85% pilot threshold, make any 75% enterprise recommendation provisional until the metric is defined, and align the executive summary and board ask."
+    },
+    {
+      "target_id": "K-02",
+      "category": "logic",
+      "severity": "major",
+      "finding": "The proposed '+0.3 pts to +1.0 pt' gross-margin range is labelled as a planning estimate, but the deck does not show how it follows from the operating benefits and the higher revenue denominator. The pack compares a five-point margin change at today's revenue with total programme benefit, without showing which benefits qualify as gross profit.",
+      "check_used": "SL-04 margin recommendation vs SL-10 benefit waterfall, K-02 research rationale and the client revenue and margin targets.",
+      "required_fix": "Show a gross-profit bridge from the $125M client baseline to the recommended margin range using scenario revenue, only gross-profit-eligible benefits and an explicit denominator. Distinguish the client's implied $172.5M target gross profit from programme value, and do not add the margin KPI to the benefits total."
+    },
+    {
+      "target_id": "SL-03",
+      "category": "evidence",
+      "severity": "major",
+      "finding": "'Evidence puts lost sales at 2.1%–4% of sales' reads like a transferable benchmark range, but the endpoints come from a 2008 single-retailer estimate and a 2002 FMCG study. They justify checking Horizon's 6% implied rate, not concluding the recoverable pool is likely smaller. The delivered deck also does not present the verified cross-market benchmark comparison required by the RFP.",
+      "check_used": "SL-03 inference and the benchmarks shown across the deck vs EV-029, EV-031 and R-02.",
+      "required_fix": "Present the two lost-sales observations separately with their dates, samples and definitions, and treat Horizon's baseline as a validation question. Use space recovered from the revision slide to show a concise set of verified cross-market grocery benchmarks with geography, date, method and transferability limits; flag where comparable evidence is unavailable."
+    }
+  ],
+  "would_sign": false
+}

@@ -42,7 +42,7 @@ def hbar(series: pd.Series, label: str, fmt: str = "d") -> alt.Chart:
     return (
         alt.Chart(df)
         .mark_bar(cornerRadiusEnd=3, color=SERIES_BLUE)
-        .encode(y=alt.Y("item:N", sort="-x", title=None), x=alt.X(f"{label}:Q", title=label),
+        .encode(y=alt.Y("item:N", sort="-x", title=None, axis=alt.Axis(labelOverlap=False, labelLimit=240)), x=alt.X(f"{label}:Q", title=label),
                 tooltip=[alt.Tooltip("item:N"), alt.Tooltip(f"{label}:Q", format=fmt)])
         .properties(height=max(120, 26 * len(df)))
     )

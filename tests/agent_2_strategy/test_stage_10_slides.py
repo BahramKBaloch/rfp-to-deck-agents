@@ -63,6 +63,20 @@ def test_slide_number_binding_and_batch_validation():
     assert values_match(7.13e6, 7.1e6) and not values_match(7.13e6, 7.0e6)
 
 
+def test_chart_source_rule_matches_qa_check_d1():
+    """A bare 'CALC' / 'CALC:' or a partial evidence id passed the writer's check but failed D1 (a blocker) in QA."""
+    b = hb.horizon_bundle(with_deck=True)
+    ctx = WriterContext.from_bundle(b)
+    ghosts = hb.horizon_ghost().slides[1:2]
+    bound = b.deck.slides[0].model_copy(update={"order": 2})
+    assert not any("data_source" in e for e in validate_batch(SlideBatch(slides=[bound]), ghosts, ctx))
+    for bad in ("CALC", "CALC:", "EV-0", ""):
+        slide = bound.model_copy(deep=True)
+        slide.left.chart.data_source = bad
+        errors = validate_batch(SlideBatch(slides=[slide]), ghosts, ctx)
+        assert any("chart data_source" in e for e in errors), (bad, errors)
+
+
 def test_autobind_binds_forgotten_catalog_numbers_only():
     b = hb.horizon_bundle(with_deck=True)
     catalog = number_catalog(b)

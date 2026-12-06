@@ -314,11 +314,22 @@ def _column_errors(col: Column, where: str, cat: Catalog) -> list[str]:
     return errors
 
 
+def chart_source_ok(source: str, cat: Catalog) -> bool:
+    """Same rule as QA check D1 (``d01_ids._chart_source_resolves``), so a bad chart source is repaired here, in the
+    writer's own re-ask, instead of surfacing later as a blocking QA failure: one catalog source exactly, or a
+    non-empty prefix of CALC paths ("CALC:waterfall" covers "CALC:waterfall.LV-01", ...)."""
+    src = source.strip()
+    if src in cat:
+        return True
+    return src.startswith("CALC:") and len(src) > len("CALC:") and any(s.startswith(src) for s in cat)
+
+
 def _chart_errors(col: Column, where: str, cat: Catalog) -> list[str]:
     c = col.chart
     errors = []
-    if not c.data_source.strip() or not any(src == c.data_source or src.startswith(c.data_source) for src in cat):
-        errors.append(f"{where}: chart data_source '{c.data_source}' is not a catalog source or prefix")
+    if not chart_source_ok(c.data_source, cat):
+        errors.append(f"{where}: chart data_source '{c.data_source}' is not a catalog source or the common prefix of "
+                      "several CALC paths (e.g. 'CALC:business_case.waterfall'); a bare 'CALC' or 'CALC:' is not enough")
     values = [e["value"] for e in _flat(cat)]
     for s in c.series:
         if len(s.values) != len(c.categories):

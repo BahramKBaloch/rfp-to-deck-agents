@@ -1,0 +1,90 @@
+{
+  "conflicts": [
+    {
+      "constraint_ids": [
+        "K-05",
+        "K-07",
+        "K-04",
+        "C-05"
+      ],
+      "description": "Average inventory is to fall 25% ($65M to $48.75M) while on-shelf availability rises 88% to 92% and lost sales fall 60% ($30M to $12M). Higher availability usually needs buffer stock, and C-05 forbids any harm to availability, so the inventory target works against the availability and lost-sales targets unless forecast accuracy improves sharply."
+    },
+    {
+      "constraint_ids": [
+        "C-02",
+        "K-06",
+        "K-08",
+        "C-04"
+      ],
+      "description": "Measurable benefits are required within 6 months, but the targets are set at 36 months and rely on forecast accuracy rising 65% to 85% and supplier on-time delivery rising 78% to 95%. Uneven data and supplier maturity (C-04) makes early, measurable gains on these drivers hard to reach."
+    },
+    {
+      "constraint_ids": [
+        "K-01",
+        "K-02",
+        "K-03",
+        "K-04"
+      ],
+      "description": "Revenue +15% ($500M to $575M) and gross margin +5 pts (25% to 30%) must be reached together, and the sales-growth scope (S-02) includes pricing and promos. Promos and price cuts normally buy volume at the expense of margin. Margin and growth levers also overlap with waste and lost-sales benefits, so the targets pull against each other and risk double-counting under C-06."
+    },
+    {
+      "constraint_ids": [
+        "C-01",
+        "C-03",
+        "S-05",
+        "K-06",
+        "K-08"
+      ],
+      "description": "The $8M cap over 3 years is to cover scope S-01 to S-06 (including Data & AI integration and supplier improvement) across 150 stores, 4 DCs and 450 suppliers. Replacing the ERP or POS is excluded, so integration must work around legacy systems. The cap looks tight relative to the scope and to the targets of +20 pts forecast accuracy and +17 pts supplier OTD."
+    },
+    {
+      "constraint_ids": [
+        "K-07",
+        "K-04",
+        "K-01"
+      ],
+      "description": "K-07 gives two conflicting availability values: the source quote reads 'from 97% to 92%' while the baseline is 88% and the target 92%. The two cannot both hold, and the lost-sales and revenue effects depend on which is right."
+    },
+    {
+      "constraint_ids": [
+        "K-04",
+        "K-01"
+      ],
+      "description": "A $18M reduction in lost sales is only about 3.6% of $500M revenue, so it explains only a small part of the +$75M revenue target. If lost sales are measured at margin, the contribution is smaller still. The rest of the growth is unexplained."
+    }
+  ],
+  "ambiguities": [
+    "C-01: Cost scope is undefined (fees, software licences, hardware, internal staff time, run costs after year 3, capex vs opex), and nothing says how benefits are netted against it.",
+    "C-02: 'Measurable benefits' has no KPI, threshold or measurement method, and no start point for the six months.",
+    "C-04: 'Uneven' data and supplier maturity does not say which stores, DCs or suppliers, or to what degree.",
+    "C-05: 'No harm' has no threshold or tolerance. Availability, food safety and service are not defined or measured, and there is no baseline for food safety or service.",
+    "C-06: No method is given for attributing overlapping benefits across waste, lost sales, margin and inventory.",
+    "C-03: It is unclear whether a module, upgrade or integration layer on the existing ERP or POS counts as 'replacement'.",
+    "K-02: The margin base is undefined (gross margin on what revenue, before or after waste and shrinkage), so profit impact is unclear.",
+    "K-04: Lost sales are not defined, including whether they are at retail value or margin and how they are estimated.",
+    "K-06: Forecast accuracy has no formula, level (SKU, store or category) or horizon, and '85%+' is open-ended while +20 pts implies exactly 85%.",
+    "K-07: Availability has no definition, and the baseline and target are inconsistent in the source (97% vs 88%).",
+    "K-08: Supplier OTD has no definition (in-full, tolerance window, weighting).",
+    "K-01 to K-08: The 36-month horizon is not tied to a start date, and there are no interim milestones or measurement baselines.",
+    "S-01: 'Verified global benchmarks' does not say who verifies them or what source types are acceptable.",
+    "Deliverable: No evaluation criteria are given, and 'honest view of realistic targets' has no standard. The two-column layout and the 10-15 slide limit leave little room for the full scope."
+  ],
+  "assumptions_we_will_make": [
+    "K-05/K-07/K-04/C-05: We assume availability is protected as a floor, with inventory reduced first through better forecasting, safety stock tuning and removing overstock, and we will test feasibility rather than promise all targets together. Please confirm.",
+    "C-02/K-06/K-08/C-04: We assume 'measurable benefits' means early movement in leading indicators (forecast accuracy, waste in pilot stores or categories) rather than the full 36-month targets. Please confirm which KPIs and thresholds.",
+    "K-01/K-02/K-03/K-04/C-06: We assume each benefit is attributed to one KPI only, using a stated attribution rule, and that we will not include price cuts that dilute margin without flagging them. Please confirm.",
+    "C-01/C-03/S-05/K-06/K-08: We assume the $8M cap covers all external costs and incremental internal costs over 36 months, whether capex or opex, and that integration works with existing ERP and POS. Please confirm.",
+    "K-07: We assume the baseline is 88% and the target 92%, treating the '97%' in the source as an error. Please confirm.",
+    "K-04/K-01: We assume lost sales are measured at retail value, and that only part of the revenue growth comes from recovered stockouts, with the rest to be justified separately. Please confirm.",
+    "C-01: We assume the $8M is a total over 3 years that includes internal time and software, with run costs after year 3 excluded. Please confirm.",
+    "C-04: We assume rollout starts with the stores, DCs and suppliers that have the best data, and that data maturity will be assessed in the diagnostic. Please confirm.",
+    "C-05: We assume 'no harm' means no statistically meaningful decline against baseline in availability, service or food safety compliance. Please confirm the metrics and tolerances.",
+    "C-03: We assume add-on tools and integration layers are allowed and only full replacement of the ERP or POS is excluded. Please confirm.",
+    "K-02: We assume gross margin is measured on total net revenue after waste and shrinkage. Please confirm.",
+    "K-06: We assume forecast accuracy is measured at SKU-store-week level, with a target of exactly 85%. Please confirm the definition.",
+    "K-08: We assume supplier OTD is the share of orders delivered on time and in full within the agreed window. Please confirm.",
+    "K-01 to K-08: We assume the 36 months run from contract start, with baselines frozen at the last 12 months of actuals. Please confirm.",
+    "S-01: We assume benchmarks come from published sources and peer-group data that we cite and can verify. Please confirm what the client accepts.",
+    "Deliverable: We assume the deck covers all six scope areas at summary level, with detail in an appendix that does not count toward the 10-15 slides, and that the assessment is judged on clarity and evidence. Please confirm."
+  ]
+}

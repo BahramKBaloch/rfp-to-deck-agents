@@ -1,0 +1,607 @@
+{
+  "areas": [
+    {
+      "scope_area_id": "S-01",
+      "summary": "We will quantify the root causes of waste, stockouts and forecast error, score data and supplier maturity, and build a verified benchmark comparison, so every KPI target and pilot choice rests on Horizon's own evidence rather than assumptions.",
+      "initiatives": [
+        {
+          "id": "IN-01",
+          "name": "Root-cause diagnostic and maturity scoring",
+          "scope_area_id": "S-01",
+          "requirement_ids": [
+            "R-01",
+            "R-09",
+            "R-15"
+          ],
+          "lever_ids": [],
+          "description": "Break down waste, markdowns, out-of-stocks and forecast error by category, store, DC and SKU-week from existing ERP, POS and WMS extracts to test RC-01 to RC-12, including a rebuild of lost sales from POS out-of-stock SKU-days. Score all 150 stores, 4 DCs and the top 100 suppliers on data completeness and process maturity, and select about 20 wave-1 pilot stores and their eligible category baselines by month 2.",
+          "phase": "foundation",
+          "start_month": 1,
+          "end_month": 3,
+          "dependencies": [],
+          "no_harm_guardrail": "Read-only data extracts with no change to live ordering. Store stock-count sampling is capped at 2 hours per store per week.",
+          "risks": [
+            "Extracts from legacy ERP/POS are incomplete or slow, delaying pilot-store selection beyond month 2.",
+            "The lost-sales rebuild contradicts the $30M baseline, changing the size of the stockout pool mid-mobilisation."
+          ]
+        },
+        {
+          "id": "IN-02",
+          "name": "Verified benchmark comparison, KPI definitions and target re-basing",
+          "scope_area_id": "S-01",
+          "requirement_ids": [
+            "R-02",
+            "R-10",
+            "R-11"
+          ],
+          "lever_ids": [],
+          "description": "Build a benchmark comparison table (source, date, geography, segment, denominator, transferability) for OSA, lost sales, waste, shrink, forecast accuracy and inventory days, separating T1/T2 observations from vendor cases (e.g. the 38.4% WAPE cut) and flagging where no comparable benchmark exists, such as supplier OTD; Horizon's 6% lost-sales rate is framed as a validation question. Agree formulas for forecast accuracy, OSA, supplier OTD and lost sales, then propose committed and stretch targets for all eight KPIs at month 3: enterprise-wide 85% forecast accuracy is stated as not determinable on current evidence, 85% is a pilot-category threshold and 75% enterprise-wide is provisional; the client-revised 92% availability (lowered from 97%) is the stretch against a committed ~91%.",
+          "phase": "foundation",
+          "start_month": 1,
+          "end_month": 3,
+          "dependencies": [
+            "IN-01"
+          ],
+          "no_harm_guardrail": "Current availability, food-safety compliance and fill rate are recorded as baseline floors before any target is changed.",
+          "risks": [
+            "Few T1/T2 benchmarks are transferable to a US grocery chain of this size, leaving several comparisons flagged as gaps.",
+            "The board resists re-basing five of eight targets, delaying the month-3 target decision."
+          ]
+        }
+      ],
+      "out_of_scope": [
+        "Primary consumer research and shopper surveys: not requested and not needed for the root-cause test",
+        "Store network, format or new-store strategy review: the RFP mentions growth but does not ask for this",
+        "Organisation-wide cost or headcount benchmarking: outside the forecasting, stockout and waste problem",
+        "Presenting vendor case studies as verified benchmarks: they are labelled vendor-reported and used at the high case only"
+      ]
+    },
+    {
+      "scope_area_id": "S-02",
+      "summary": "We will fix replenishment at stockout hotspots, make promotions availability-aware, improve private-label mix and test pricing with a bounded diagnostic, recovering lost sales (K-04) and moving availability toward the revised 92% target (K-07, K-01) while adding margin (K-02) without margin-diluting price cuts.",
+      "initiatives": [
+        {
+          "id": "IN-03",
+          "name": "Stockout-hotspot replenishment reset (wave 1)",
+          "scope_area_id": "S-02",
+          "requirement_ids": [
+            "R-03",
+            "R-13",
+            "R-16"
+          ],
+          "lever_ids": [
+            "LV-03"
+          ],
+          "description": "Reset safety stock and order cycles in the existing ERP auto-replenishment for the top hotspot categories, stores and weekdays found in IN-01, in about 20 data-mature stores. Measure OOS and recovered sales against matched control stores on the IN-19 measurement plan, on the retail basis only until Finance confirms the lost-sales units.",
+          "phase": "quick_win",
+          "start_month": 3,
+          "end_month": 6,
+          "dependencies": [
+            "IN-01",
+            "IN-19"
+          ],
+          "no_harm_guardrail": "Pilot-store inventory days must not rise above baseline. OSA in non-hotspot categories must not fall more than 0.5 pt below baseline.",
+          "risks": [
+            "Hotspot stockouts are driven by phantom inventory or shelf fill rather than parameters, limiting the gain.",
+            "The 20-store pilot is too small to detect a recovered-sales effect against controls."
+          ]
+        },
+        {
+          "id": "IN-04",
+          "name": "Bounded pricing and promo incrementality diagnostic",
+          "scope_area_id": "S-02",
+          "requirement_ids": [
+            "R-03",
+            "R-01"
+          ],
+          "lever_ids": [],
+          "description": "Using existing POS, price-file and promo-calendar data, analyse key-item price gaps against main competitors, promo incrementality net of cannibalisation, and margin after substitution in the top categories. Findings go to the board by month 3, and any pricing upside stays out of the funded case until validated.",
+          "phase": "foundation",
+          "start_month": 1,
+          "end_month": 3,
+          "dependencies": [],
+          "no_harm_guardrail": "Analysis only, with no live price changes. No pricing benefit is booked unless validated and approved at a gate.",
+          "risks": [
+            "Promo calendar history is incomplete, weakening the incrementality estimates."
+          ]
+        },
+        {
+          "id": "IN-05",
+          "name": "Promo uplift forecasting and promo availability",
+          "scope_area_id": "S-02",
+          "requirement_ids": [
+            "R-03",
+            "R-04"
+          ],
+          "lever_ids": [
+            "LV-04"
+          ],
+          "description": "Add promo-aware uplift forecasts to the forecasting SaaS using the existing promo calendar and POS history, informed by IN-04, and pre-position stock for top promotions in pilot stores. Extend to all stores once promo OOS falls in the pilot; not counted in the month-6 test.",
+          "phase": "scale",
+          "start_month": 6,
+          "end_month": 18,
+          "dependencies": [
+            "IN-04",
+            "IN-15"
+          ],
+          "no_harm_guardrail": "Margin per promo event must not fall below baseline event margin. Post-promo overstock waste must not exceed baseline.",
+          "risks": [
+            "Pre-positioned promo stock becomes post-promo waste in fresh categories."
+          ]
+        },
+        {
+          "id": "IN-06",
+          "name": "Private-label and assortment margin optimisation",
+          "scope_area_id": "S-02",
+          "requirement_ids": [
+            "R-03",
+            "R-11"
+          ],
+          "lever_ids": [
+            "LV-07"
+          ],
+          "description": "Map private-label substitutes and rationalise the tail of slow SKUs, starting with dairy then two further categories, using existing POS basket data in pilot stores first. Benefits are booked as margin only, with no incremental sales or pricing benefit.",
+          "phase": "scale",
+          "start_month": 7,
+          "end_month": 20,
+          "dependencies": [
+            "IN-01",
+            "IN-17"
+          ],
+          "no_harm_guardrail": "Category basket sales and OSA in affected categories must not fall below baseline; delisting is reversed if category sales fall more than 2%.",
+          "risks": [
+            "The $10M promo/private-label pool is an unverified assumption and may be smaller.",
+            "Shoppers switch stores rather than switch to private label."
+          ]
+        }
+      ],
+      "out_of_scope": [
+        "Buying price-optimisation software or booking pricing benefit in the funded case: only the bounded IN-04 diagnostic is included until upside is validated",
+        "Broad price cuts or deeper promotional spend to chase +$75M revenue: margin-dilutive and not supported by evidence",
+        "Sizing or committing to the full +$75M revenue target: the model supports only about +$5M to +$12M, and only on the retail lost-sales basis",
+        "New stores, e-commerce and loyalty programme redesign: adjacent growth work the RFP does not ask for",
+        "Store space and planogram redesign: beyond the budget cap"
+      ]
+    },
+    {
+      "scope_area_id": "S-03",
+      "summary": "We will replace aggregate forecasts with store-SKU fresh forecasts and run targeted supplier and inventory programmes, the shared root-cause fix for waste, stockouts, inventory and forecast accuracy (K-03 to K-08).",
+      "initiatives": [
+        {
+          "id": "IN-07",
+          "name": "Fresh forecast and order optimisation pilot",
+          "scope_area_id": "S-03",
+          "requirement_ids": [
+            "R-04",
+            "R-15"
+          ],
+          "lever_ids": [
+            "LV-01"
+          ],
+          "description": "Run store-SKU forecasts tied to shelf life, promotions and weather for produce, bakery and dairy in the wave-1 stores; recommended orders feed the existing ERP replenishment with human approval. This pilot is not counted toward the month-6 benefit test and tests the 85% pilot-category accuracy threshold.",
+          "phase": "foundation",
+          "start_month": 4,
+          "end_month": 12,
+          "dependencies": [
+            "IN-01",
+            "IN-14",
+            "IN-15"
+          ],
+          "no_harm_guardrail": "Pilot fresh OSA must not fall below baseline; forecast bias by category within ±5%; days-to-expiry on shelf meets food-safety rules.",
+          "risks": [
+            "Shelf-life and master data gaps cap model accuracy in pilot categories.",
+            "Store managers override recommended orders, masking the model effect."
+          ]
+        },
+        {
+          "id": "IN-08",
+          "name": "Fresh forecasting and hotspot-reset scale-up in waves",
+          "scope_area_id": "S-03",
+          "requirement_ids": [
+            "R-04",
+            "R-11"
+          ],
+          "lever_ids": [
+            "LV-01",
+            "LV-03"
+          ],
+          "description": "Roll the proven fresh-forecasting model and the IN-03 hotspot parameter resets out to the remaining stores in maturity-ranked waves of about 40 stores. Each wave starts only after Gate 2 and once its stock-record accuracy passes the agreed threshold.",
+          "phase": "scale",
+          "start_month": 12,
+          "end_month": 30,
+          "dependencies": [
+            "IN-03",
+            "IN-07",
+            "IN-14"
+          ],
+          "no_harm_guardrail": "Each wave's OSA stays at or above its baseline and waste does not rise; a breach lasting 4 consecutive weeks pauses the wave.",
+          "risks": [
+            "Lower-maturity stores fail stock-accuracy thresholds, leaving later waves unfunded or delayed."
+          ]
+        },
+        {
+          "id": "IN-09",
+          "name": "Targeted supplier OTD programme",
+          "scope_area_id": "S-03",
+          "requirement_ids": [
+            "R-04",
+            "R-15"
+          ],
+          "lever_ids": [
+            "LV-05"
+          ],
+          "description": "Run scorecards, weekly reviews and lead-time resets with the 20-30 suppliers that drive most late or short deliveries, using existing ERP receiving data and the OTD definition agreed in IN-02. The OTD target (provisional +3 to +8 pts) is fixed only once measured.",
+          "phase": "foundation",
+          "start_month": 9,
+          "end_month": 24,
+          "dependencies": [
+            "IN-01",
+            "IN-02"
+          ],
+          "no_harm_guardrail": "DC-to-store fill rate must not fall below baseline; no supplier is exited without an alternative source.",
+          "risks": [
+            "Part of the measured lateness is caused by Horizon's own order volatility and wrong lead times, not suppliers.",
+            "Small suppliers lack the data or capacity to act on scorecards."
+          ]
+        },
+        {
+          "id": "IN-10",
+          "name": "Inventory rebalancing and safety-stock reduction",
+          "scope_area_id": "S-03",
+          "requirement_ids": [
+            "R-04",
+            "R-11",
+            "R-16"
+          ],
+          "lever_ids": [
+            "LV-06"
+          ],
+          "description": "After Gate 2, rebalance stock across the 4 DCs and stores and cut safety stock on slow ambient SKUs, only in categories where forecast accuracy and supplier OTD have demonstrably improved. The release is reported as one-off cash outside ROI.",
+          "phase": "scale",
+          "start_month": 12,
+          "end_month": 30,
+          "dependencies": [
+            "IN-07",
+            "IN-09",
+            "IN-16"
+          ],
+          "no_harm_guardrail": "OSA per category must not fall below baseline; any category that loses more than 0.5 pt reverts to its prior parameters.",
+          "risks": [
+            "Inventory cuts pull against the 92% availability stretch, forcing reversals and a smaller cash release."
+          ]
+        }
+      ],
+      "out_of_scope": [
+        "ERP or POS replacement or re-platforming: excluded by C-03",
+        "WMS replacement, DC automation or network redesign: capital-heavy and beyond the $8M cap",
+        "Supplier contract and commercial-terms renegotiation: adjacent work not requested",
+        "The full -25% inventory cut regardless of availability: it conflicts with C-05",
+        "Committing to 95% supplier OTD across all 450 suppliers: undeterminable until OTD is defined and measured"
+      ]
+    },
+    {
+      "scope_area_id": "S-04",
+      "summary": "We will tackle expiry, markdown and shrink losses with rules and controls on existing systems, giving the fastest measurable cut in waste (K-03) and margin leakage (K-02) inside six months.",
+      "initiatives": [
+        {
+          "id": "IN-11",
+          "name": "Markdown timing and expiry rules (wave 1)",
+          "scope_area_id": "S-04",
+          "requirement_ids": [
+            "R-05",
+            "R-13",
+            "R-16"
+          ],
+          "lever_ids": [
+            "LV-02"
+          ],
+          "description": "Introduce date-based markdown steps and daily expiry checks in the fresh categories of the about 20 pilot stores, using existing POS price-change functions and handhelds. Results are measured against matched control stores on the eligible pilot waste baseline.",
+          "phase": "quick_win",
+          "start_month": 3,
+          "end_month": 6,
+          "dependencies": [
+            "IN-01",
+            "IN-19"
+          ],
+          "no_harm_guardrail": "Zero out-of-date product on shelf in audits and 100% cold-chain and date-label compliance; markdown share of fresh sales must not exceed baseline plus 1 pt.",
+          "risks": [
+            "Earlier markdowns shift loss from waste into markdown without net margin gain."
+          ]
+        },
+        {
+          "id": "IN-12",
+          "name": "Shrink measurement and receiving control pilot",
+          "scope_area_id": "S-04",
+          "requirement_ids": [
+            "R-05",
+            "R-13"
+          ],
+          "lever_ids": [
+            "LV-08"
+          ],
+          "description": "Reconcile book stock against physical counts and fix receiving and recording errors in the pilot stores and one DC, using existing ERP stock and receiving records. Markdown discipline is excluded until Finance assigns it to a unique pool.",
+          "phase": "quick_win",
+          "start_month": 5,
+          "end_month": 6,
+          "dependencies": [
+            "IN-01",
+            "IN-17"
+          ],
+          "no_harm_guardrail": "No reduction in food-safety checks at receiving; the receiving process adds no more than 10 minutes per delivery.",
+          "risks": [
+            "The $5M shrink pool is an unverified assumption; the pilot may find a smaller leak.",
+            "Only two months of live data by Gate 1 limits measurable shrink benefit."
+          ]
+        },
+        {
+          "id": "IN-13",
+          "name": "Markdown and shrink roll-out to all stores",
+          "scope_area_id": "S-04",
+          "requirement_ids": [
+            "R-05",
+            "R-11"
+          ],
+          "lever_ids": [
+            "LV-02",
+            "LV-08"
+          ],
+          "description": "After Gate 1, extend the proven markdown, expiry and shrink routines to all 150 stores and 4 DCs in waves, using the pilot standard operating procedures and training.",
+          "phase": "scale",
+          "start_month": 7,
+          "end_month": 18,
+          "dependencies": [
+            "IN-11",
+            "IN-12"
+          ],
+          "no_harm_guardrail": "Food-safety audit pass rate stays at 100%; store service and complaint rates do not rise above baseline.",
+          "risks": [
+            "Store execution discipline varies widely, diluting pilot results at scale."
+          ]
+        }
+      ],
+      "out_of_scope": [
+        "CCTV, security staffing or other loss-prevention hardware: capital-heavy and not requested",
+        "Electronic shelf labels: beyond the budget cap",
+        "Food donation and waste-recycling programmes: adjacent ESG work the RFP does not ask for",
+        "Any extension of shelf life or relaxation of date rules: this would breach the food-safety constraint",
+        "Committing to the -50% wastage target: the modelled high case is -44%, committed -28%"
+      ]
+    },
+    {
+      "scope_area_id": "S-05",
+      "summary": "We will build the data-quality, integration and model-governance layer on top of the existing ERP, POS and WMS, the foundation without which forecast accuracy (K-06) and every scale-up stall.",
+      "initiatives": [
+        {
+          "id": "IN-14",
+          "name": "Data-quality foundation and governance",
+          "scope_area_id": "S-05",
+          "requirement_ids": [
+            "R-06",
+            "R-15"
+          ],
+          "lever_ids": [
+            "LV-09"
+          ],
+          "description": "Cleanse product master and shelf-life data, run stock-record audits in wave-1 stores, and set up data owners and quality KPIs for each data domain (sales, stock, waste, promo, supplier). Carries no booked benefit to avoid double counting.",
+          "phase": "foundation",
+          "start_month": 2,
+          "end_month": 12,
+          "dependencies": [
+            "IN-01"
+          ],
+          "no_harm_guardrail": "Master-data changes are tested in staging before going live; live replenishment errors must not rise above baseline.",
+          "risks": [
+            "Business data owners are not released from day jobs, slowing cleansing."
+          ]
+        },
+        {
+          "id": "IN-15",
+          "name": "Forecasting SaaS integration with existing ERP, POS and WMS",
+          "scope_area_id": "S-05",
+          "requirement_ids": [
+            "R-06",
+            "R-12",
+            "R-14"
+          ],
+          "lever_ids": [
+            "LV-09",
+            "LV-01"
+          ],
+          "description": "Connect a cloud forecasting and replenishment service to existing ERP, POS and WMS feeds through APIs and batch files, starting with wave-1 stores and fresh categories. No changes are made to the core ERP or POS.",
+          "phase": "foundation",
+          "start_month": 2,
+          "end_month": 9,
+          "dependencies": [
+            "IN-01"
+          ],
+          "no_harm_guardrail": "Ordering falls back to the existing ERP if feeds fail; order transmission 100% on time and no POS downtime caused by the integration.",
+          "risks": [
+            "Legacy batch windows cannot support daily store-SKU order recommendations.",
+            "Integration effort exceeds the COST-02 estimate."
+          ]
+        },
+        {
+          "id": "IN-16",
+          "name": "Model monitoring and forecast-accuracy governance",
+          "scope_area_id": "S-05",
+          "requirement_ids": [
+            "R-06",
+            "R-11"
+          ],
+          "lever_ids": [
+            "LV-09"
+          ],
+          "description": "Track forecast accuracy and bias by category and store weekly against the agreed definition, reporting the 85% pilot-category threshold separately from the provisional 75% enterprise figure, with retraining rules and model-change approval. Hand over to a client analytics team by month 30.",
+          "phase": "scale",
+          "start_month": 9,
+          "end_month": 36,
+          "dependencies": [
+            "IN-02",
+            "IN-15"
+          ],
+          "no_harm_guardrail": "Forecast bias by category stays within ±5%; any model change that lowers pilot OSA is rolled back.",
+          "risks": [
+            "Client analytics team is not hired in time for handover."
+          ]
+        }
+      ],
+      "out_of_scope": [
+        "ERP or POS replacement, upgrade programmes or core customisation: excluded by C-03",
+        "An enterprise data lake or warehouse rebuild: beyond the $8M cap",
+        "Generative-AI or computer-vision shelf scanning: unproven here and not requested",
+        "Building in-house forecasting software instead of configuring SaaS: higher cost and risk"
+      ]
+    },
+    {
+      "scope_area_id": "S-06",
+      "summary": "We will run one benefit ledger, one gross-profit bridge, one reconciled $7.53M cost schedule and stage-gated funding so every dollar is booked once (C-06), costs stay under $8M (C-01) and scale-up is released only on proven pilot results.",
+      "initiatives": [
+        {
+          "id": "IN-17",
+          "name": "Single benefit ledger and Finance-owned gross-profit bridge",
+          "scope_area_id": "S-06",
+          "requirement_ids": [
+            "R-07",
+            "R-17",
+            "R-09"
+          ],
+          "lever_ids": [],
+          "description": "Map each lever to one pool, one primary KPI and one client owner, reconcile monthly to the Finance P&L, and keep inventory cash outside ROI. Build a bridge from the $125M baseline gross profit to the provisional +0.3 to +0.5 pt margin range using scenario revenue as denominator and only gross-profit-eligible benefits, contrasted with the $172.5M implied by the original targets; define retail and margin-dollar lost-sales interpretations separately, carry the retail basis (base $7.23M recovered sales converted once to $1.81M profit) plus a case excluding stockout recovery, and re-run returns only on the Finance-confirmed basis.",
+          "phase": "foundation",
+          "start_month": 1,
+          "end_month": 36,
+          "dependencies": [],
+          "no_harm_guardrail": "OSA, food-safety audits and fill rate are reported alongside every benefit claim; no benefit is booked while its guardrail is breached.",
+          "risks": [
+            "Finance cannot map waste, markdown and shrink ledgers to exclusive pools, holding back booking.",
+            "The margin KPI is mistakenly added on top of the pool benefits."
+          ]
+        },
+        {
+          "id": "IN-18",
+          "name": "Programme governance, reconciled cost schedule and tranche releases",
+          "scope_area_id": "S-06",
+          "requirement_ids": [
+            "R-07",
+            "R-12",
+            "R-16"
+          ],
+          "lever_ids": [],
+          "description": "Hold one Finance-confirmed 36-month schedule of $7.53M ($6.59M of COST-01 to COST-06 including client backfill, plus $0.94M COST-07 contingency), leaving $470k cap headroom; the superseded $7.59M and $7.99M figures are withdrawn and ROI (base 1.1x) and payback (base month 17) use this schedule only. A monthly steering committee releases tranches at Gates 1 (month 6), 2 (month 12) and 3 (month 24), and the sponsor and CFO can stop the next tranche.",
+          "phase": "foundation",
+          "start_month": 1,
+          "end_month": 36,
+          "dependencies": [],
+          "no_harm_guardrail": "Committed spend must not exceed the released tranche or the $8M cap; any wave with a guardrail breach is paused automatically.",
+          "risks": [
+            "Run costs in years 2-3 (SaaS) erode headroom if scope grows."
+          ]
+        },
+        {
+          "id": "IN-19",
+          "name": "Month-6 pilot measurement plan and matched controls",
+          "scope_area_id": "S-06",
+          "requirement_ids": [
+            "R-13",
+            "R-09",
+            "R-17"
+          ],
+          "lever_ids": [],
+          "description": "Recompute month-6 benefit from the selected wave-1 stores' eligible waste, OOS and shrink baselines, actual go-live dates and documented ramps for LV-02, LV-03 and LV-08 only, with a per-lever bridge; the programme-rate figure for these three is about $91k/$179k/$315k before pilot-store scaling, and the earlier $140k/$257k/$429k headline (which included LV-01 and LV-04) is withdrawn. Matched control stores and a minimum detectable gain are agreed with Finance by month 2 as the Gate 1 threshold.",
+          "phase": "foundation",
+          "start_month": 1,
+          "end_month": 6,
+          "dependencies": [
+            "IN-01"
+          ],
+          "no_harm_guardrail": "Pilot and control cohorts both report OSA, food-safety audits and fill rate weekly; a pilot breach triggers rollback before any benefit is claimed.",
+          "risks": [
+            "Pilot-store month-6 benefit is small relative to noise, making Gate 1 inconclusive."
+          ]
+        }
+      ],
+      "out_of_scope": [
+        "Producing the proposal deck: a pre-sale deliverable, not a programme initiative",
+        "Sizing or committing to the full +$75M revenue or +5 pt margin targets: outside the evidenced scope",
+        "Quantifying the margin-dollar lost-sales case before Finance confirms units, addressable pool and incremental margin",
+        "Booking pricing upside from IN-04 in the funded case before validation",
+        "Valuing the inventory carrying-cost benefit: excluded to avoid double counting",
+        "Benefits tracking for non-programme initiatives"
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "id": "RK-01",
+      "description": "Wave-1 benefits are not measurable by month 6 because definitions, baselines or controls are late, or the three-lever pilot effect is too small against noise.",
+      "likelihood": "medium",
+      "impact": "high",
+      "mitigation": "Freeze KPI definitions, pilot-store baselines, matched controls and the minimum detectable gain by month 2 (IN-19); measure weekly from month 3; extend the pilot rather than release funds if results are positive but inconclusive.",
+      "owner": "Client CFO with our programme director"
+    },
+    {
+      "id": "RK-02",
+      "description": "Poor data quality outside mature stores stops scale-up waves.",
+      "likelihood": "high",
+      "impact": "high",
+      "mitigation": "Run maturity-gated waves with stock-record accuracy thresholds and front-load the data-cleansing budget (COST-06).",
+      "owner": "Client head of data"
+    },
+    {
+      "id": "RK-03",
+      "description": "Store and DC staff override new orders and markdown rules, or task changes trigger employee-relations concerns.",
+      "likelihood": "medium",
+      "impact": "high",
+      "mitigation": "Appoint backfilled category and store champions, track overrides, run training waves and consult staff representatives before any role or task change.",
+      "owner": "Client COO (store operations)"
+    },
+    {
+      "id": "RK-04",
+      "description": "Inventory or order cuts harm availability or food safety, or pull against the revised 92% availability stretch.",
+      "likelihood": "medium",
+      "impact": "high",
+      "mitigation": "Baseline floors with weekly OSA and food-safety audits, named stop authority, automatic rollback and restart sign-off; inventory cuts only after Gate 2.",
+      "owner": "Client supply chain director"
+    },
+    {
+      "id": "RK-05",
+      "description": "Benefits fall short or are double-counted; in the low case, 36-month benefit ($8.5M) barely exceeds the $7.53M cost.",
+      "likelihood": "medium",
+      "impact": "high",
+      "mitigation": "Single ledger reconciled to the P&L with Finance sign-off, downside case excluding LV-05, LV-07 and LV-08, and tranche release only on proven run-rate against the same cost schedule.",
+      "owner": "Client finance benefits owner"
+    },
+    {
+      "id": "RK-06",
+      "description": "Costs exceed plan, leaving only $470k of headroom beyond the $0.94M contingency.",
+      "likelihood": "medium",
+      "impact": "medium",
+      "mitigation": "Fixed-scope SaaS contract, monthly tracking against the single reconciled schedule, and descoping later waves before drawing contingency.",
+      "owner": "Our programme director"
+    },
+    {
+      "id": "RK-07",
+      "description": "Late suppliers do not engage, so the assumption-only OTD lever delivers little.",
+      "likelihood": "high",
+      "impact": "medium",
+      "mitigation": "Focus on the top 20-30 suppliers, first correct planned lead times, and book no supplier benefit until measured on the agreed definition.",
+      "owner": "Client procurement director"
+    },
+    {
+      "id": "RK-08",
+      "description": "The lost-sales basis and size are unresolved: the $30M (6% of sales) may be overstated against older 2-4% comparators, and its units (retail or margin dollars) are unconfirmed.",
+      "likelihood": "medium",
+      "impact": "medium",
+      "mitigation": "Carry the retail-basis case converted once plus a case excluding stockout recovery; Finance confirms units and re-estimates lost sales from stockout events by month 3, and returns are recalculated on one basis at Gate 1.",
+      "owner": "Client CFO"
+    }
+  ],
+  "roadmap_notes": [
+    "Board resolution now: release tranche 1 only, built from year-1 COST-01 to COST-06 phased to Gate 1 plus pro-rata contingency (estimated at roughly half of the $3.1M year-1 cost, confirmed in the schedule), covering mobilisation, diagnostics, integration start and wave-1 pilots; the rest of the $7.53M envelope is not authorised until Gate 1.",
+    "By month 2 the client signs off KPI definitions, the lost-sales basis, cap coverage (capex and opex), Finance ledger-to-pool mapping, the 20 wave-1 stores and the CFO-owned Gate 1 threshold.",
+    "Months 3-6 quick wins: hotspot replenishment, markdown/expiry rules and shrink control in about 20 pilot stores. Gate 1 at month 6 needs pilot waste and OOS gains above the minimum detectable gain versus matched controls, with no guardrail breach.",
+    "Month 3 target decision, separate from funding: adopt re-based targets (revenue +$5M to +$7M on the retail basis, margin +0.3 to +0.5 pts provisional, waste -28%, lost sales -24%, inventory -10%), forecast accuracy 75% enterprise-wide provisional with 85% as pilot threshold, 92% availability as stretch against ~91%, and OTD set once measured.",
+    "Months 4-12 foundation: integration, data quality, fresh-forecast pilot and supplier programme start. Gate 2 at month 12 requires a forecast accuracy gain and stable OSA before fresh scale-up or inventory reduction.",
+    "Months 12-30 scale: wave roll-out of forecasting and resets, markdown and shrink, promo availability and private label, then inventory rebalancing. Gate 3 at month 24 tests run-rate against the base case ($7.4M, ROI 1.1x, payback month 17) on the $7.53M schedule."
+  ]
+}
