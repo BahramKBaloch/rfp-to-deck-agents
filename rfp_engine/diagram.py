@@ -198,12 +198,25 @@ def data_flow_mermaid() -> str:
 # ---- tables
 
 
-def stage_table() -> str:
-    """Short stage table (id, agent, kind, reads, writes) used by the UI's Architecture page."""
-    rows = ["| Stage | Agent | Kind | Reads | Writes |", "|---|---|---|---|---|"]
+def stage_table(agent: str | None = None) -> str:
+    """Stage contracts for the UI's Architecture page: what each stage does, why it exists, what it reads and writes.
+
+    Same content as the docs table (stage_contracts_markdown) but without file links, which only work on GitHub;
+    the stage's folder is shown instead. With ``agent`` set, only that agent's stages (and no agent column)."""
+    head = ["Stage", *([] if agent else ["Agent"]), "What it does", "Why it exists", "Reads", "Writes", "Kind", "Folder"]
+    rows = ["| " + " | ".join(head) + " |", "|" + "---|" * len(head)]
+
+    def names(items: tuple[str, ...]) -> str:
+        return ", ".join(SPECIAL_NAMES.get(i, f"`{i}`") for i in items) or "-"
+
     for s in STAGES:
-        writes = ", ".join(s.writes) + (f"; updates {', '.join(s.rewrites)}" if s.rewrites else "")
-        rows.append(f"| `{s.id}` — {s.title} | {AGENTS[s.agent]} | {s.kind} | {', '.join(s.reads)} | {writes} |")
+        if agent and s.agent != agent:
+            continue
+        folder = Path(_stage_module(s).__file__).parent
+        writes = names(s.writes) + (f"; updates {names(s.rewrites)}" if s.rewrites else "")
+        cells = [f"**{s.id}** {s.title}", *([] if agent else [AGENTS[s.agent].split(" · ")[0]]), what_it_does(s),
+                 why_it_exists(s), names(s.reads), writes, s.kind, f"`{folder.parent.name}/{folder.name}/`"]
+        rows.append("| " + " | ".join(cells) + " |")
     return "\n".join(rows)
 
 

@@ -26,7 +26,7 @@ CAPTIONS = {
     OVERVIEW: "The three agents and how work moves between them.",
     CONTROL: "Every LangGraph node (one per stage) and edge, including the QA loop back to earlier stages.",
     DATA: "The artifacts each stage reads and writes.",
-    CONTRACTS: "Each stage's contract: agent, kind, what it reads and writes, and its prompts.",
+    CONTRACTS: "Each stage's contract, grouped by agent: what it does, why it exists, what it reads and writes.",
 }
 
 
@@ -53,7 +53,9 @@ def main() -> None:
     elif view == DATA:
         _mermaid(diagram.data_flow_mermaid(), 1400)
     else:
-        st.markdown(diagram.stage_table())
+        for agent, label in diagram.AGENTS.items():
+            st.subheader(label)
+            st.markdown(diagram.stage_table(agent))
 
 
 main()
