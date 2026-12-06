@@ -33,7 +33,7 @@ def navigation() -> StreamlitPage:
 
 def password_gate() -> bool:
     """Return True when the user may proceed. No gate when ``APP_PASSWORD`` is unset."""
-    expected = os.environ.get("APP_PASSWORD", "")
+    expected = os.environ.get("APP_PASSWORD", "").strip()
     if not expected or st.session_state.get("authed"):
         return True
     st.title("RFP Engine")

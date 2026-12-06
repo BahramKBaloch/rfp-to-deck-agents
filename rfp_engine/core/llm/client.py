@@ -108,7 +108,9 @@ class LLMClient:
         self._lock = threading.Lock()
         self.cache_enabled = os.environ.get("RFP_LLM_CACHE", "1") != "0"
         CACHE_DIR.mkdir(parents=True, exist_ok=True)
-        key = os.environ.get("OPENROUTER_API_KEY")
+        # strip: a key pasted into a secret store often carries a trailing newline, which is illegal in an HTTP header
+        # (the SDK then reports a misleading "Connection error" on every call)
+        key = (os.environ.get("OPENROUTER_API_KEY") or "").strip()
         if not key:
             raise LLMError("OPENROUTER_API_KEY is not set (see .env.example)")
         self.client = OpenAI(base_url=OPENROUTER_URL, api_key=key, timeout=300, max_retries=2,
@@ -220,7 +222,10 @@ class LLMClient:
                     break
                 except (RateLimitError, APITimeoutError, APIConnectionError) as e:
                     wait = 5 * (net_try + 1)
-                    log.warning("%s transient error %s; retry in %ss", name, type(e).__name__, wait)
+                    cause = f" ({type(e.__cause__).__name__}: {str(e.__cause__)[:160]})" if e.__cause__ else ""
+                    if "Bearer" in cause:  # never log the API key (e.g. an illegal-header error quotes the header)
+                        cause = f" ({type(e.__cause__).__name__}: Authorization header rejected)"
+                    log.warning("%s transient error %s%s; retry in %ss", name, type(e).__name__, cause, wait)
                     time.sleep(wait)
                 except APIStatusError as e:
                     if e.status_code == 402:  # provider account out of credits: stop cleanly, like the run budget guard
