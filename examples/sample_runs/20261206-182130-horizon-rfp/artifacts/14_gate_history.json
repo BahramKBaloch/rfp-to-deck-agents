@@ -1,0 +1,505 @@
+[
+  {
+    "round": 1,
+    "checks": [
+      {
+        "check_id": "D1",
+        "name": "ID resolution",
+        "passed": false,
+        "severity": "blocker",
+        "target_ids": [
+          "SL-03"
+        ],
+        "detail": "SL-03: chart 'Pool baseline vs modelled run-rate lever (low case)' data_source 'CALC' does not resolve"
+      },
+      {
+        "check_id": "D2",
+        "name": "Quote verification",
+        "passed": true,
+        "severity": "blocker",
+        "target_ids": [],
+        "detail": "All RFP quotes and evidence quotes verified"
+      },
+      {
+        "check_id": "D3",
+        "name": "Number binding",
+        "passed": true,
+        "severity": "major",
+        "target_ids": [],
+        "detail": "Every number on every slide is bound to a source"
+      },
+      {
+        "check_id": "D4",
+        "name": "Recompute",
+        "passed": true,
+        "severity": "blocker",
+        "target_ids": [],
+        "detail": "Business case recomputed and matches; all CALC numbers match"
+      },
+      {
+        "check_id": "D5:C-01",
+        "name": "Constraint budget_cap: Total investment must not exceed $8M over three years",
+        "passed": true,
+        "severity": "minor",
+        "target_ids": [
+          "C-01"
+        ],
+        "detail": "WARNING: thin headroom. Costs within 36 months $7.6M within cap $8M (headroom 5%)"
+      },
+      {
+        "check_id": "D5:C-02",
+        "name": "Constraint time_to_value: Measurable benefits must appear within six months",
+        "passed": true,
+        "severity": "major",
+        "target_ids": [
+          "C-02",
+          "LV-01",
+          "LV-02",
+          "LV-03",
+          "LV-04",
+          "LV-08",
+          "IN-01",
+          "IN-02",
+          "IN-03",
+          "IN-04",
+          "IN-06",
+          "IN-10",
+          "IN-11",
+          "IN-13",
+          "IN-14",
+          "IN-16",
+          "IN-17"
+        ],
+        "detail": "Benefit realised by month 6: $257k (base); levers starting in window: ['LV-01', 'LV-02', 'LV-03', 'LV-04', 'LV-08']; initiatives starting in window: ['IN-01', 'IN-02', 'IN-03', 'IN-04', 'IN-06', 'IN-10', 'IN-11', 'IN-13', 'IN-14', 'IN-16', 'IN-17']"
+      },
+      {
+        "check_id": "D5:C-03",
+        "name": "Constraint excluded_solution: No ERP or POS replacement",
+        "passed": true,
+        "severity": "blocker",
+        "target_ids": [
+          "C-03"
+        ],
+        "detail": "No initiative, lever or slide proposes 'ERP or POS replacement'"
+      },
+      {
+        "check_id": "D5:C-04",
+        "name": "Constraint data_condition: Data and supplier maturity is uneven",
+        "passed": true,
+        "severity": "minor",
+        "target_ids": [
+          "C-04"
+        ],
+        "detail": "data_condition: LLM-judged (no deterministic rule)"
+      },
+      {
+        "check_id": "D5:C-05",
+        "name": "Constraint must_not_degrade: No harm to availability, food safety or service",
+        "passed": true,
+        "severity": "major",
+        "target_ids": [
+          "C-05"
+        ],
+        "detail": "All 9 levers and 17 initiatives carry a guardrail metric; no mechanism moves 'availability, food safety, service' the wrong way (where determinable)"
+      },
+      {
+        "check_id": "D5:C-06",
+        "name": "Constraint accounting_rule: Financial benefits must not be double-counted",
+        "passed": true,
+        "severity": "blocker",
+        "target_ids": [
+          "C-06"
+        ],
+        "detail": "No double counting and working capital kept out of ROI (code-verified); rule semantics ('No double-counting of financial benefits') LLM-judged"
+      },
+      {
+        "check_id": "D6",
+        "name": "Double counting",
+        "passed": true,
+        "severity": "blocker",
+        "target_ids": [],
+        "detail": "Each lever in one pool, pools within baselines, no duplicates, working capital excluded from ROI"
+      },
+      {
+        "check_id": "D7",
+        "name": "Grounding",
+        "passed": true,
+        "severity": "blocker",
+        "target_ids": [],
+        "detail": "All claims grounded in accepted evidence; assumptions visibly flagged"
+      },
+      {
+        "check_id": "D8",
+        "name": "Coverage",
+        "passed": true,
+        "severity": "major",
+        "target_ids": [],
+        "detail": "All must-have requirements and KPIs covered (deliverable/evaluation requirements ['R-08', 'R-09', 'R-10'] checked via D10)"
+      },
+      {
+        "check_id": "D9",
+        "name": "Scope",
+        "passed": true,
+        "severity": "major",
+        "target_ids": [],
+        "detail": "Every initiative and lever maps to a requirement and an RFP scope area (excluded solutions checked in D5)"
+      },
+      {
+        "check_id": "D10",
+        "name": "Format",
+        "passed": true,
+        "severity": "major",
+        "target_ids": [],
+        "detail": "15 main slides within bounds; layout and text budgets respected"
+      },
+      {
+        "check_id": "D11",
+        "name": "Source quality",
+        "passed": false,
+        "severity": "major",
+        "target_ids": [
+          "LV-06",
+          "LV-07",
+          "LV-09",
+          "SL-04",
+          "SL-08"
+        ],
+        "detail": "LV-06: lever LV-06 is sized on weak evidence (EV-033, EV-041, EV-038: no T1/T2 source, fewer than 2 independent publishers) but is not marked as an assumption; LV-07: lever LV-07 is sized on weak evidence (EV-065, EV-066: no T1/T2 source, fewer than 2 independent publishers) but is not marked as an assumption; LV-09: lever LV-09 is sized on weak evidence (EV-002, EV-003: no T1/T2 source, fewer than 2 independent publishers) but is not marked as an assumption; SL-04: benchmark CL-055 rests on neither a T1/T2 source nor 2 independent publishers and the slide does not disclose it (no 'vendor_reported' callout); SL-04: benchmark CL-055 is vendor-reported only but the slide has no 'vendor_reported' callout; SL-04: '29%' uses vendor evidence EV-047 without a 'vendor_reported' callout; SL-08: benchmark CL-012 rests on neither a T1/T2 source nor 2 independent publishers and the slide does not disclose it (no 'vendor_reported' callout); SL-08: benchmark CL-012 is vendor-reported only but the slide has no 'vendor_reported' callout; SL-08: '38.4%' uses vendor evidence EV-004 without a 'vendor_reported' callout"
+      },
+      {
+        "check_id": "D12",
+        "name": "Overpromise lexicon",
+        "passed": true,
+        "severity": "minor",
+        "target_ids": [],
+        "detail": "No certainty / guarantee language"
+      }
+    ],
+    "partner_scores": [
+      {
+        "criterion": "evidence_strength",
+        "rationale": "The client baselines and most financial figures are traceable. But the deck treats a forecast-error hypothesis as a finding, uses a national availability average as a feasibility ceiling, and does not deliver the verified multi-market benchmarks requested.",
+        "score": 2
+      },
+      {
+        "criterion": "logic_and_structure",
+        "rationale": "The story runs clearly from diagnosis to pilots to gated rollout, and the waterfall separates working-capital release from recurring benefit. The argument breaks where a margin-only lever is presented as revenue growth and where sequencing within pools is taken as proof that different pools do not overlap.",
+        "score": 3
+      },
+      {
+        "criterion": "realism_and_honesty",
+        "rationale": "All eight KPIs get a verdict, and the deck appropriately leaves supplier OTD undefined. But some targets are called evidenced or committed when the underlying ranges, metric definitions or pilot-to-chain assumptions do not support that confidence.",
+        "score": 3
+      },
+      {
+        "criterion": "constraint_fit",
+        "rationale": "The design retains ERP and POS and starts in data-mature stores. The itemised budget is below the cap, but conflicting cost narratives undermine the contingency position; the six-month measurement case and the service and availability protections are not yet operationally defined.",
+        "score": 3
+      },
+      {
+        "criterion": "executive_clarity",
+        "rationale": "A CEO can identify the proposed programme, cost and modelled return quickly. The close does not make clear what is being authorised now, and the cost and downside language makes the risk harder to interpret.",
+        "score": 3
+      },
+      {
+        "criterion": "actionability",
+        "rationale": "There is a first-90-day sequence, a data request and a gated roadmap. The initial funding tranche, accountable owners, and quantified pass, pause and rollback thresholds are missing.",
+        "score": 3
+      }
+    ],
+    "ceo_scores": [
+      {
+        "criterion": "evidence_strength",
+        "rationale": "Client baselines and many model outputs are traceable, but the key causal diagnosis is unverified, peer averages are treated as ceilings, and the evidence does not support several proposed target commitments.",
+        "score": 2
+      },
+      {
+        "criterion": "logic_and_structure",
+        "rationale": "The diagnostic-to-pilot-to-scale storyline is clear, and inventory cash is properly separated from recurring returns. The lost-sales sensitivity, pilot benefit build and cross-pool attribution do not yet support the investment argument.",
+        "score": 2
+      },
+      {
+        "criterion": "realism_and_honesty",
+        "rationale": "The deck challenges the original targets, gives ranges and leaves supplier OTD open. But it presents proposed commitments more firmly than the evidence allows and gives the board a misleading account of a material financial sensitivity.",
+        "score": 2
+      },
+      {
+        "criterion": "constraint_fit",
+        "rationale": "The plan retains ERP and POS and phases rollout by data maturity. It does not yet demonstrate measurable pilot benefits by month six or enforce no degradation in service and availability across the pilot footprint.",
+        "score": 2
+      },
+      {
+        "criterion": "executive_clarity",
+        "rationale": "I can quickly see what is proposed and read the headline cost, benefit range and timing. I cannot tell which budget to rely on or whether the board is being asked to approve a pilot or the full programme.",
+        "score": 3
+      },
+      {
+        "criterion": "actionability",
+        "rationale": "The roadmap names pilot activities, data inputs and gate months. It lacks a costed first tranche, named accountable client roles and measurable criteria for releasing further funding.",
+        "score": 3
+      }
+    ],
+    "rubric_min": 2.0,
+    "open_blockers": 8,
+    "open_majors": 18,
+    "decision": "revise",
+    "route_to": [
+      "research",
+      "strategy",
+      "value"
+    ],
+    "reason": "2 blocking checks failed (D1, D11); 26 open blocker/major objections; min rubric 2.0 < 3.5"
+  },
+  {
+    "round": 2,
+    "checks": [
+      {
+        "check_id": "D1",
+        "name": "ID resolution",
+        "passed": false,
+        "severity": "blocker",
+        "target_ids": [
+          "SL-03"
+        ],
+        "detail": "SL-03: chart 'Pool baseline vs low-case lever run-rate' data_source 'CALC:' does not resolve"
+      },
+      {
+        "check_id": "D2",
+        "name": "Quote verification",
+        "passed": true,
+        "severity": "blocker",
+        "target_ids": [],
+        "detail": "All RFP quotes and evidence quotes verified"
+      },
+      {
+        "check_id": "D3",
+        "name": "Number binding",
+        "passed": false,
+        "severity": "major",
+        "target_ids": [
+          "SL-01",
+          "SL-02"
+        ],
+        "detail": "SL-01: unbound number '$4M' in deck.title; SL-02: unbound number '+0.3 pts' in right.table[6][2]; SL-02: unbound number '+0.5 pts' in right.table[6][2]"
+      },
+      {
+        "check_id": "D4",
+        "name": "Recompute",
+        "passed": true,
+        "severity": "blocker",
+        "target_ids": [],
+        "detail": "Business case recomputed and matches; all CALC numbers match"
+      },
+      {
+        "check_id": "D5:C-01",
+        "name": "Constraint budget_cap: Total investment must not exceed $8M over three years",
+        "passed": true,
+        "severity": "minor",
+        "target_ids": [
+          "C-01"
+        ],
+        "detail": "WARNING: thin headroom. Costs within 36 months $7.6M within cap $8M (headroom 5%)"
+      },
+      {
+        "check_id": "D5:C-02",
+        "name": "Constraint time_to_value: Measurable benefits must appear within six months",
+        "passed": true,
+        "severity": "major",
+        "target_ids": [
+          "C-02",
+          "LV-01",
+          "LV-02",
+          "LV-03",
+          "LV-04",
+          "LV-08",
+          "IN-01",
+          "IN-02",
+          "IN-03",
+          "IN-04",
+          "IN-05",
+          "IN-07",
+          "IN-11",
+          "IN-12",
+          "IN-14",
+          "IN-15",
+          "IN-17",
+          "IN-18",
+          "IN-19"
+        ],
+        "detail": "Benefit realised by month 6: $257k (base); levers starting in window: ['LV-01', 'LV-02', 'LV-03', 'LV-04', 'LV-08']; initiatives starting in window: ['IN-01', 'IN-02', 'IN-03', 'IN-04', 'IN-05', 'IN-07', 'IN-11', 'IN-12', 'IN-14', 'IN-15', 'IN-17', 'IN-18', 'IN-19']"
+      },
+      {
+        "check_id": "D5:C-03",
+        "name": "Constraint excluded_solution: No ERP or POS replacement",
+        "passed": true,
+        "severity": "blocker",
+        "target_ids": [
+          "C-03"
+        ],
+        "detail": "No initiative, lever or slide proposes 'ERP or POS replacement'"
+      },
+      {
+        "check_id": "D5:C-04",
+        "name": "Constraint data_condition: Data and supplier maturity is uneven",
+        "passed": true,
+        "severity": "minor",
+        "target_ids": [
+          "C-04"
+        ],
+        "detail": "data_condition: LLM-judged (no deterministic rule)"
+      },
+      {
+        "check_id": "D5:C-05",
+        "name": "Constraint must_not_degrade: No harm to availability, food safety or service",
+        "passed": true,
+        "severity": "major",
+        "target_ids": [
+          "C-05"
+        ],
+        "detail": "All 9 levers and 19 initiatives carry a guardrail metric; no mechanism moves 'availability, food safety, service' the wrong way (where determinable)"
+      },
+      {
+        "check_id": "D5:C-06",
+        "name": "Constraint accounting_rule: Financial benefits must not be double-counted",
+        "passed": true,
+        "severity": "blocker",
+        "target_ids": [
+          "C-06"
+        ],
+        "detail": "No double counting and working capital kept out of ROI (code-verified); rule semantics ('No double-counting of financial benefits') LLM-judged"
+      },
+      {
+        "check_id": "D6",
+        "name": "Double counting",
+        "passed": true,
+        "severity": "blocker",
+        "target_ids": [],
+        "detail": "Each lever in one pool, pools within baselines, no duplicates, working capital excluded from ROI"
+      },
+      {
+        "check_id": "D7",
+        "name": "Grounding",
+        "passed": true,
+        "severity": "blocker",
+        "target_ids": [],
+        "detail": "All claims grounded in accepted evidence; assumptions visibly flagged"
+      },
+      {
+        "check_id": "D8",
+        "name": "Coverage",
+        "passed": true,
+        "severity": "major",
+        "target_ids": [],
+        "detail": "All must-have requirements and KPIs covered (deliverable/evaluation requirements ['R-08', 'R-09', 'R-10'] checked via D10)"
+      },
+      {
+        "check_id": "D9",
+        "name": "Scope",
+        "passed": true,
+        "severity": "major",
+        "target_ids": [],
+        "detail": "Every initiative and lever maps to a requirement and an RFP scope area (excluded solutions checked in D5)"
+      },
+      {
+        "check_id": "D10",
+        "name": "Format",
+        "passed": true,
+        "severity": "major",
+        "target_ids": [],
+        "detail": "15 main slides within bounds; layout and text budgets respected"
+      },
+      {
+        "check_id": "D11",
+        "name": "Source quality",
+        "passed": false,
+        "severity": "major",
+        "target_ids": [
+          "SL-04"
+        ],
+        "detail": "SL-04: benchmark CL-055 rests on neither a T1/T2 source nor 2 independent publishers and the slide does not disclose it (no 'vendor_reported' callout); SL-04: benchmark CL-055 is vendor-reported only but the slide has no 'vendor_reported' callout; SL-04: '29%' uses vendor evidence EV-047 without a 'vendor_reported' callout"
+      },
+      {
+        "check_id": "D12",
+        "name": "Overpromise lexicon",
+        "passed": true,
+        "severity": "minor",
+        "target_ids": [],
+        "detail": "No certainty / guarantee language"
+      }
+    ],
+    "partner_scores": [
+      {
+        "criterion": "evidence_strength",
+        "rationale": "Client baselines and most headline estimates are traceable, and vendor evidence is generally labelled. The six-month estimate does not substantiate the stated pilot footprint, and the benchmark comparisons do not yet meet the verified cross-market brief.",
+        "score": 3
+      },
+      {
+        "criterion": "logic_and_structure",
+        "rationale": "The pilot-first storyline is clear, and working-capital cash is kept outside recurring returns. The deck still treats target approval as a condition for modelled benefits, treats a root-cause hypothesis as established on SL-05, and claims netting before pool boundaries are verified.",
+        "score": 3
+      },
+      {
+        "criterion": "realism_and_honesty",
+        "rationale": "The deck addresses all eight KPIs, withdraws unsupported revenue and margin stretches, and leaves supplier OTD undetermined. It still presents the gross-margin range without an accounting bridge and attaches an unreconciled benefit estimate to the six-month pilot.",
+        "score": 3
+      },
+      {
+        "criterion": "constraint_fit",
+        "rationale": "The design retains existing systems and gates rollout by data maturity, with baseline floors and rollback. The cost baseline, six-month benefit case and evidence of exclusive financial pools are not yet reconciled well enough to demonstrate compliance.",
+        "score": 3
+      },
+      {
+        "criterion": "executive_clarity",
+        "rationale": "A board reader can identify the proposed interventions and the indicative cost and return. The summary and close still disagree on what to authorise now, and the cost and benefit caveats change how the headline figures should be read.",
+        "score": 3
+      },
+      {
+        "criterion": "actionability",
+        "rationale": "The roadmap gives client inputs, control-store testing and dated gates, with the COO and CFO empowered to stop later funding. It omits the initial spending cap and approval timing, and the later gates do not state decision thresholds clearly enough to authorise release.",
+        "score": 3
+      }
+    ],
+    "ceo_scores": [
+      {
+        "criterion": "evidence_strength",
+        "rationale": "Client baselines and many benchmark figures are traceable, and vendor evidence is more clearly labelled. The proposed pilot return is not grounded in participating stores, and the cross-market evidence is not yet strong enough to support the target recommendations at the precision shown.",
+        "score": 2
+      },
+      {
+        "criterion": "logic_and_structure",
+        "rationale": "The pilot-before-scale storyline is clear, and inventory cash is correctly separated from ROI. But the pilot calculation does not match the pilot plan, cost totals conflict across the papers, and sequential netting within pools does not establish that the pools are mutually exclusive.",
+        "score": 2
+      },
+      {
+        "criterion": "realism_and_honesty",
+        "rationale": "The deck addresses all eight KPIs, cuts unsupported revenue and margin stretches, distinguishes pilot accuracy from enterprise accuracy, and leaves supplier OTD open. The revised margin target is not reconciled to the business case, and the month-six dollars still imply more confidence than the pilot evidence supports.",
+        "score": 3
+      },
+      {
+        "criterion": "constraint_fit",
+        "rationale": "The plan keeps ERP and POS, starts in mature stores, and provides for no-harm floors and tested restoration. The six-month benefit is not substantiated for those stores, the funding baseline is unreconciled, and the inventory model starts before the operating gate allows it.",
+        "score": 2
+      },
+      {
+        "criterion": "executive_clarity",
+        "rationale": "I can quickly see the proposed interventions, the indicative return range and the intended first benefit date. I cannot tell from the opening and closing slides what amount I am authorising now, or whether I am also being asked to adopt new targets at the same meeting.",
+        "score": 3
+      },
+      {
+        "criterion": "actionability",
+        "rationale": "The roadmap has a first-90-day plan, matched controls, month-two inputs and named executive roles. It still lacks a first-tranche cap, quantified client staffing commitments and sufficiently explicit release and rollback authority.",
+        "score": 3
+      }
+    ],
+    "rubric_min": 2.0,
+    "open_blockers": 6,
+    "open_majors": 18,
+    "decision": "force_exit",
+    "route_to": [
+      "research",
+      "strategy",
+      "value"
+    ],
+    "reason": "3 blocking checks failed (D1, D3, D11); 24 open blocker/major objections; min rubric 2.0 < 3.5; iteration cap 2 reached"
+  }
+]

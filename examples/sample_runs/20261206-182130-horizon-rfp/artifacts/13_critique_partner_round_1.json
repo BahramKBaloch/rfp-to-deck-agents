@@ -1,0 +1,118 @@
+{
+  "persona_summary": "I would not send this deck as it stands. The recommendation—a phased programme on Horizon’s existing systems, with pilots before scale—is sound, and the deck is right not to endorse the board’s targets wholesale. But the board cannot rely on the investment case until we correct the lost-sales sensitivity, reconcile the cost and contingency figures, and remove the unsupported revenue stretch. I would bring back a specific first funding decision, backed by a credible month-six measurement plan and enforceable no-harm gates.",
+  "rubric": [
+    {
+      "criterion": "evidence_strength",
+      "rationale": "The client baselines and most financial figures are traceable. But the deck treats a forecast-error hypothesis as a finding, uses a national availability average as a feasibility ceiling, and does not deliver the verified multi-market benchmarks requested.",
+      "score": 2
+    },
+    {
+      "criterion": "logic_and_structure",
+      "rationale": "The story runs clearly from diagnosis to pilots to gated rollout, and the waterfall separates working-capital release from recurring benefit. The argument breaks where a margin-only lever is presented as revenue growth and where sequencing within pools is taken as proof that different pools do not overlap.",
+      "score": 3
+    },
+    {
+      "criterion": "realism_and_honesty",
+      "rationale": "All eight KPIs get a verdict, and the deck appropriately leaves supplier OTD undefined. But some targets are called evidenced or committed when the underlying ranges, metric definitions or pilot-to-chain assumptions do not support that confidence.",
+      "score": 3
+    },
+    {
+      "criterion": "constraint_fit",
+      "rationale": "The design retains ERP and POS and starts in data-mature stores. The itemised budget is below the cap, but conflicting cost narratives undermine the contingency position; the six-month measurement case and the service and availability protections are not yet operationally defined.",
+      "score": 3
+    },
+    {
+      "criterion": "executive_clarity",
+      "rationale": "A CEO can identify the proposed programme, cost and modelled return quickly. The close does not make clear what is being authorised now, and the cost and downside language makes the risk harder to interpret.",
+      "score": 3
+    },
+    {
+      "criterion": "actionability",
+      "rationale": "There is a first-90-day sequence, a data request and a gated roadmap. The initial funding tranche, accountable owners, and quantified pass, pause and rollback thresholds are missing.",
+      "score": 3
+    }
+  ],
+  "objections": [
+    {
+      "target_id": "POOL-LOST",
+      "category": "logic",
+      "severity": "blocker",
+      "finding": "The deck says that if lost sales are measured at margin, the stockout benefit falls roughly fourfold. The base case already applies the 25% margin factor to $7.23M of recovered retail sales to get $1.81M of profit. If the same $30M baseline is already expressed in margin dollars, applying 25% again would double-convert it. With unchanged capture rates and no other changes, the direct stockout benefit would instead be four times the current result. The stated downside is not supported.",
+      "check_used": "POOL-LOST definition and the computed base waterfall versus the sensitivity on SL-07, SL-10, SL-11 and SL-14.",
+      "required_fix": "Show separate retail-value and margin-dollar scenarios, state how the recovery rates are applied, and convert retail sales to profit only once. Recalculate the affected benefits, ROI and payback, or remove the quantified sensitivity until Horizon confirms the basis."
+    },
+    {
+      "target_id": "SL-07",
+      "category": "evidence",
+      "severity": "blocker",
+      "finding": "The proposed '+$15M' revenue stretch exceeds the business case’s high-case recovered sales of about $12.3M. The title also presents private label as a source of sales growth, but LV-07 is explicitly a margin-only lever and the vendor evidence does not establish incremental sales. SL-04 therefore cannot say recovered sales support +3%.",
+      "check_used": "SL-04 and SL-07 revenue targets versus K-04 high-case recovery, POOL-PROMO, LV-07 and EV-065.",
+      "required_fix": "Under the retail-value assumption, cap the sized revenue stretch at the modelled upside of about $12.3M (about 2.5%) unless a separately evidenced incremental sales lever closes the gap. Present private label as a margin lever and explain what pricing analysis will be done without booking a pricing benefit."
+    },
+    {
+      "target_id": "SL-11",
+      "category": "logic",
+      "severity": "blocker",
+      "finding": "The itemised costs total $7.59M including $1.00M of COST-07 contingency, while the value-model narrative says $7.99M including contingency. Those totals leave $410k and $10k of cap headroom, respectively. Calling the $410k 'held for contingency' without distinguishing it from the contingency already costed leaves the board unclear on the actual reserve. SL-14 also compares $4.2M of annual run-rate benefit with the full three-year investment to say the low case barely covers cost.",
+      "check_used": "SL-11, SL-13 and SL-14 versus COST-01 through COST-07, the value-model cost assumption and cumulative benefit.",
+      "required_fix": "Publish one approved cost baseline with a bridge from pre-contingency cost to included contingency and unallocated cap headroom. Reconcile the model narrative and slides, then tie ROI and payback to the same monthly cost schedule. Compare 36-month cost with 36-month benefit when describing low-case coverage."
+    },
+    {
+      "target_id": "SL-13",
+      "category": "constraint",
+      "severity": "major",
+      "finding": "The title promises protection for availability, food safety and service, but the availability floor applies only 'outside hotspots' and there is no service floor. Gate 1 likewise omits service, and a pause is not the same as a tested rollback. The board cannot verify how the no-harm constraint will be enforced where ordering rules change.",
+      "check_used": "SL-06, SL-09, SL-12 and SL-13 versus C-05 and the LV-05 and LV-06 guardrails.",
+      "required_fix": "Define baseline floors, measurement windows, accountable owners and pause or rollback triggers for all three protected metrics. Cover affected hotspots and stores, specify a service measure, and require a tested restoration procedure before rollout."
+    },
+    {
+      "target_id": "SL-09",
+      "category": "evidence",
+      "severity": "major",
+      "finding": "The slide attributes $140k–$429k by month six to about 20 mature stores, but gives no bridge from the chainwide value pools to the participating stores, SKUs and weeks. It also does not say what measured gain is enough to pass Gate 1. The computed total alone does not show that the proposed pilot can meet the six-month requirement.",
+      "check_used": "SL-09 and SL-12 versus the chainwide pools, lever start dates and the computed time-to-value total.",
+      "required_fix": "Show the month-six contribution by lever, eligible pilot baseline, start date and ramp. Reconcile the shrink start across the deck and model. Agree by month two on matched-control measures and a minimum detectable, decision-relevant gain, then use those thresholds at Gate 1."
+    },
+    {
+      "target_id": "SL-03",
+      "category": "evidence",
+      "severity": "major",
+      "finding": "The title says forecast error 'drives both' pools, and the bullets say wastage comes 'mostly' from fresh over-ordering and stockouts are concentrated in hotspots. Horizon supplied the pool totals, not the attribution or concentration. The diagnostic caveat does not undo the stronger claims on SL-01 through SL-03 or the promise on SL-05 to fix a shared root cause.",
+      "check_used": "SL-01, SL-02, SL-03 and SL-05 versus K-03, K-04, CL-003 and CL-004 and the stated gaps in Horizon’s waste and stockout data.",
+      "required_fix": "Separate verified baselines from competing root-cause hypotheses. Specify the store-SKU, waste reason, inventory and supplier analyses that will test forecast error against replenishment settings, inaccurate stock records and delivery failures before recommending scale."
+    },
+    {
+      "target_id": "SL-04",
+      "category": "evidence",
+      "severity": "major",
+      "finding": "The 94.3% availability figure is a 2021 US grocery estimate modelled from POS data, not a best-in-class threshold or a like-for-like comparison with Horizon’s undefined 88%. The 29% figure does not establish a ceiling for Horizon’s gross margin either. The client asked for verified global benchmarks; naming sources in footnotes does not give the board a usable cross-market comparison.",
+      "check_used": "SL-02 through SL-04 and SL-07 versus R-02, EV-020, EV-025 and EV-047.",
+      "required_fix": "Show a compact set of verified multi-market benchmarks with year, segment, geography, metric definition and transfer limits. Replace claims that a snapshot proves a target impossible with a verdict tied to what this programme can support; make any unresolved benchmark coverage explicit."
+    },
+    {
+      "target_id": "SL-10",
+      "category": "double_count",
+      "severity": "major",
+      "finding": "Applying levers to the remaining balance prevents overlap within a pool; it does not prove that the pools themselves are distinct. POOL-WASTE includes fresh shrink and markdown/expiry interventions, while POOL-MD is a $5M assumption for non-waste markdown and shrink leakage. SL-10 declares 'no double count' without showing how Horizon will assign an individual write-off, markdown or shrink event to just one pool. Removing the two columns’ overlap on paper is not the same as validating the underlying baselines.",
+      "check_used": "SL-06 and SL-10 versus POOL-WASTE, POOL-MD, LV-02, LV-08 and C-06.",
+      "required_fix": "Provide a Finance-owned mapping from ledger entries and store events to mutually exclusive pools, with examples for markdowns, expiry and receiving shrink. Until the incremental POOL-MD baseline is verified, show returns with that pool excluded as well as included."
+    },
+    {
+      "target_id": "K-02",
+      "category": "evidence",
+      "severity": "major",
+      "finding": "The 27% stretch margin is 2 points above baseline, while the research team’s stated achievable range tops out at +1.0 point. The dossier also cites a high model case near +2 points before adjustments. SL-04 presents one figure without reconciling the two or showing which benefits qualify as gross profit under Horizon’s accounting.",
+      "check_used": "SL-04 versus K-02 realism, CL-094, the benefit waterfall and the margin-base gap on SL-14.",
+      "required_fix": "Build a gross-margin bridge using the agreed accounting definition, incremental sales and only eligible, non-overlapping gross-profit effects. Separate the evidence-backed planning range from any unvalidated upside; do not propose 27% as a board target until that bridge supports it."
+    },
+    {
+      "target_id": "SL-15",
+      "category": "clarity",
+      "severity": "major",
+      "finding": "SL-02 asks Horizon to fund the $7.6M programme, SL-15 asks for four confirmations by month two, and SL-12 says later funding is gated. None states the amount the board is being asked to release now or who can stop the next tranche. The executive summary also implies that re-basing targets unlocks modelled economics, without showing a dependency in the model.",
+      "check_used": "SL-01, SL-02, SL-12 and SL-15 versus the annual cost schedule and roadmap gates.",
+      "required_fix": "Put one immediate decision in the executive summary and close: the amount and scope authorised now, the approval date or timing assumption, and the sponsor and Finance owner. Distinguish the programme envelope from later conditional releases, and separate target approval from the operating assumptions that actually drive returns."
+    }
+  ],
+  "would_sign": false
+}

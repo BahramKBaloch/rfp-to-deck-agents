@@ -80,6 +80,20 @@ LLM cache: run `scripts/make_demo_runs.py` for demo data, or do a real run first
 author's machine (for example the golden replay in [docs/3_evaluation.md](docs/3_evaluation.md) and the pack id
 `pack-26b68a17fbd0`) only work where those folders exist.
 
+**Recorded example (no API key, nothing to run):** [`examples/sample_runs/`](examples/sample_runs/) holds a real run
+of the sample RFP (the PDF brief) made on the hosted app with the full model set, two QA rounds:
+
+```bash
+RFP_RUNS_DIR=examples/sample_runs uv run streamlit run app.py   # browse it in the UI
+```
+
+Or open its files directly: the deck is
+[`deck/deck.pdf`](examples/sample_runs/20261206-182130-horizon-rfp/deck/deck.pdf) and every stage's output is under
+`artifacts/`. The gate ended in `force_exit` (round cap reached with blocking issues open), so the deck carries an
+"Open issues" slide listing them. Its cost shows as $0.00 because every LLM call was replayed from the cache of an
+earlier attempt that was stopped by a provider credit limit (about $8.35 of model calls). Server paths in the
+recorded files were made relative.
+
 Each run writes `runs/<run_id>/`:
 
 - `deck/deck.pptx`, `deck/deck.pdf` and slide thumbnails;

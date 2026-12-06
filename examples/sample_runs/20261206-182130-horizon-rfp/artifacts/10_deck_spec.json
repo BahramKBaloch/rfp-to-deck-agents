@@ -1,0 +1,2697 @@
+{
+  "title": "On its existing systems and within $8M, Horizon can target $4M-$12.6M annual run-rate benefit from fresh forecasting, hotspot replenishment and expiry control, provided the board re-bases the targets the evidence cannot support.",
+  "subtitle": "Proposal for Horizon Retail Group",
+  "client_name": "Horizon Retail Group",
+  "slides": [
+    {
+      "id": "SL-01",
+      "order": 1,
+      "archetype": "title",
+      "section": "Cover",
+      "action_title": "Which moves within $8M should Horizon fund, and which targets must be re-based?",
+      "left": {
+        "kind": "text",
+        "heading": "Horizon Retail Group: forecasting, replenishment and waste programme",
+        "bullets": [
+          {
+            "text": "Board proposal: a stage-gated programme on existing ERP and POS systems, with board targets re-based to evidence-backed committed and stretch ranges.",
+            "claim_ids": [
+              "CL-089"
+            ],
+            "numbers": []
+          }
+        ],
+        "chart": null,
+        "table": null,
+        "cards": []
+      },
+      "right": {
+        "kind": "bullets",
+        "heading": "Context and decision",
+        "bullets": [
+          {
+            "text": "Context: weak forecasts coincide with $15M of wastage and $30M of lost sales; the plan must fit the $8M cap with no ERP or POS replacement.",
+            "claim_ids": [
+              "CL-003",
+              "CL-004",
+              "CL-089"
+            ],
+            "numbers": [
+              {
+                "value": 15000000.0,
+                "unit": "currency",
+                "display": "$15M",
+                "source": "K-03"
+              },
+              {
+                "value": 30000000.0,
+                "unit": "currency",
+                "display": "$30M",
+                "source": "K-04"
+              },
+              {
+                "value": 8000000.0,
+                "unit": "currency",
+                "display": "$8M",
+                "source": "C-01"
+              }
+            ]
+          },
+          {
+            "text": "Decision asked: fund wave 1 pilots and adopt re-based committed and stretch targets in place of the current board targets.",
+            "claim_ids": [
+              "CL-093",
+              "CL-100"
+            ],
+            "numbers": []
+          }
+        ],
+        "chart": null,
+        "table": null,
+        "cards": []
+      },
+      "callouts": [
+        {
+          "kind": "assumption",
+          "text": "Business-case figures are a modelled scenario and re-based targets are our recommendation; both rest on stated assumptions."
+        }
+      ],
+      "footnote": "Source: Client RFP.",
+      "evidence_ids": [],
+      "claim_ids": [
+        "CL-003",
+        "CL-004",
+        "CL-089",
+        "CL-093",
+        "CL-100"
+      ],
+      "requirement_ids": [
+        "R-08"
+      ],
+      "speaker_notes": "Frame the question: what to fund within $8M and which targets to commit to. The caveat is that the business case is modelled and several levers rest on assumptions."
+    },
+    {
+      "id": "SL-02",
+      "order": 2,
+      "archetype": "exec_summary",
+      "section": "Executive summary",
+      "action_title": "A $7.6M programme could model $4M-$12.6M a year if seven of eight targets are re-based",
+      "left": {
+        "kind": "bullets",
+        "heading": "Situation to governing thought",
+        "bullets": [
+          {
+            "text": "Horizon reports $15M of wastage and $30M of stockout lost sales; forecast error on fresh and promoted items is our hypothesis for both, tested in the first 90 days.",
+            "claim_ids": [
+              "CL-003",
+              "CL-004",
+              "CL-078",
+              "CL-080"
+            ],
+            "numbers": [
+              {
+                "value": 15000000.0,
+                "unit": "currency",
+                "display": "$15M",
+                "source": "K-03"
+              },
+              {
+                "value": 30000000.0,
+                "unit": "currency",
+                "display": "$30M",
+                "source": "K-04"
+              },
+              {
+                "value": -50.0,
+                "unit": "pct",
+                "display": "-50%",
+                "source": "CALC:kpi.K-03.delta_pct"
+              },
+              {
+                "value": -60.0,
+                "unit": "pct",
+                "display": "-60%",
+                "source": "CALC:kpi.K-04.delta_pct"
+              },
+              {
+                "value": 85.0,
+                "unit": "pct",
+                "display": "85%",
+                "source": "ASSUMPTION:realism.K-06"
+              },
+              {
+                "value": 95.0,
+                "unit": "pct",
+                "display": "95%",
+                "source": "K-08"
+              },
+              {
+                "value": 30.0,
+                "unit": "pct",
+                "display": "30%",
+                "source": "K-02"
+              },
+              {
+                "value": 75000000.0,
+                "unit": "currency",
+                "display": "$75M",
+                "source": "CALC:kpi.K-01.delta"
+              },
+              {
+                "value": 5000000.0,
+                "unit": "currency",
+                "display": "$5M",
+                "source": "CALC:pool.POOL-MD.baseline_annual"
+              },
+              {
+                "value": 7000000.0,
+                "unit": "currency",
+                "display": "$7M",
+                "source": "ASSUMPTION:realism.K-04"
+              }
+            ]
+          },
+          {
+            "text": "Board targets exceed the evidenced ranges and conflict: inventory -25% pulls against availability rising to 97%.",
+            "claim_ids": [
+              "CL-097",
+              "CL-099"
+            ],
+            "numbers": [
+              {
+                "value": -25.0,
+                "unit": "pct",
+                "display": "-25%",
+                "source": "CALC:kpi.K-05.delta_pct"
+              },
+              {
+                "value": 97.0,
+                "unit": "pct",
+                "display": "97%",
+                "source": "K-07"
+              }
+            ]
+          },
+          {
+            "text": "We recommend re-basing: waste -28%, lost sales -24%, inventory -10%, availability 92%, accuracy 75% enterprise-wide; supplier OTD is set at Gate 1.",
+            "claim_ids": [
+              "CL-095",
+              "CL-096",
+              "CL-097",
+              "CL-098",
+              "CL-099",
+              "CL-100"
+            ],
+            "numbers": [
+              {
+                "value": -28.0,
+                "unit": "pct",
+                "display": "-28%",
+                "source": "ASSUMPTION:realism.K-03"
+              },
+              {
+                "value": -24.0,
+                "unit": "pct",
+                "display": "-24%",
+                "source": "ASSUMPTION:realism.K-04"
+              },
+              {
+                "value": -10.0,
+                "unit": "pct",
+                "display": "-10%",
+                "source": "ASSUMPTION:realism.K-05"
+              },
+              {
+                "value": 92.0,
+                "unit": "pct",
+                "display": "92%",
+                "source": "ASSUMPTION:realism.K-07"
+              },
+              {
+                "value": 75.0,
+                "unit": "pct",
+                "display": "75%",
+                "source": "ASSUMPTION:realism.K-06"
+              }
+            ]
+          },
+          {
+            "text": "Fund $7.6M on existing systems, inside the $8M cap, starting pilots in months 3-5; benefit by month 6 is only $140k-$429k.",
+            "claim_ids": [
+              "CL-089",
+              "CL-091"
+            ],
+            "numbers": [
+              {
+                "value": 7590000.0,
+                "unit": "currency",
+                "display": "$7.6M",
+                "source": "CALC:business_case.costs_total"
+              },
+              {
+                "value": 8000000.0,
+                "unit": "currency",
+                "display": "$8M",
+                "source": "CALC:business_case.budget_cap"
+              },
+              {
+                "value": 139562.5,
+                "unit": "currency",
+                "display": "$140k",
+                "source": "CALC:business_case.benefit_by_ttv_month.low"
+              },
+              {
+                "value": 428604.1666666666,
+                "unit": "currency",
+                "display": "$429k",
+                "source": "CALC:business_case.benefit_by_ttv_month.high"
+              }
+            ]
+          },
+          {
+            "text": "Modelled annual run-rate benefit is $4M-$12.6M before programme costs, plus one-off cash of $3.2M-$10.4M, if the board re-bases the targets.",
+            "claim_ids": [
+              "CL-087",
+              "CL-092"
+            ],
+            "numbers": [
+              {
+                "value": 3950860.0,
+                "unit": "currency",
+                "display": "$4M",
+                "source": "CALC:business_case.annual_run_rate_total.low"
+              },
+              {
+                "value": 12581000.0,
+                "unit": "currency",
+                "display": "$12.6M",
+                "source": "CALC:business_case.annual_run_rate_total.high"
+              },
+              {
+                "value": 3250000.0,
+                "unit": "currency",
+                "display": "$3.2M",
+                "source": "CALC:business_case.one_off_working_capital.low"
+              },
+              {
+                "value": 10400000.0,
+                "unit": "currency",
+                "display": "$10.4M",
+                "source": "CALC:business_case.one_off_working_capital.high"
+              }
+            ]
+          }
+        ],
+        "chart": null,
+        "table": null,
+        "cards": []
+      },
+      "right": {
+        "kind": "table",
+        "heading": "Target realism",
+        "bullets": [],
+        "chart": null,
+        "table": {
+          "headers": [
+            "KPI",
+            "Board target",
+            "Our view",
+            "RAG"
+          ],
+          "rows": [
+            [
+              "Wastage",
+              "-50%",
+              "Re-base: -28%",
+              "R"
+            ],
+            [
+              "Lost sales",
+              "-60%",
+              "Re-base: -24%",
+              "R"
+            ],
+            [
+              "Inventory",
+              "-25%",
+              "Re-base: -10%",
+              "R"
+            ],
+            [
+              "Forecast accuracy",
+              "85%",
+              "75% enterprise-wide",
+              "A"
+            ],
+            [
+              "Availability",
+              "97%",
+              "Re-base: 92%",
+              "R"
+            ],
+            [
+              "Supplier OTD",
+              "95%",
+              "Undeterminable: define OTD",
+              "A"
+            ],
+            [
+              "Gross margin",
+              "30%",
+              "Re-base: +0.3 pts to +0.5 pts",
+              "R"
+            ],
+            [
+              "Revenue",
+              "+$75M",
+              "Re-base: +$5M-$7M",
+              "R"
+            ]
+          ],
+          "rag_column": 3
+        },
+        "cards": []
+      },
+      "callouts": [
+        {
+          "kind": "assumption",
+          "text": "Re-based targets are our recommendation. The case is a modelled scenario; shrink, private-label and supplier levers rest on assumptions."
+        },
+        {
+          "kind": "data_gap",
+          "text": "Supplier OTD is undeterminable: definition (OTD vs OTIF, window) and supplier-level baseline are unclear."
+        }
+      ],
+      "footnote": "Source: Client RFP; Value model (computed).",
+      "evidence_ids": [],
+      "claim_ids": [
+        "CL-003",
+        "CL-004",
+        "CL-078",
+        "CL-080",
+        "CL-087",
+        "CL-089",
+        "CL-091",
+        "CL-092",
+        "CL-093",
+        "CL-094",
+        "CL-095",
+        "CL-096",
+        "CL-097",
+        "CL-098",
+        "CL-099",
+        "CL-100"
+      ],
+      "requirement_ids": [
+        "R-07",
+        "R-08",
+        "R-09",
+        "R-10",
+        "R-11",
+        "R-12",
+        "R-13",
+        "R-14"
+      ],
+      "speaker_notes": "Six targets are unrealistic, accuracy is a stretch and OTD cannot be assessed. The run-rate range is a modelled scenario, and part of it rests on assumption-only levers."
+    },
+    {
+      "id": "SL-03",
+      "order": 3,
+      "archetype": "chart_insight",
+      "section": "Diagnostic",
+      "action_title": "Forecast error is our working hypothesis for the $15M waste and $30M stockout pools",
+      "left": {
+        "kind": "chart",
+        "heading": "Annual value pools vs low-case lever run-rate",
+        "bullets": [],
+        "chart": {
+          "type": "column",
+          "title": "Pool baseline vs low-case lever run-rate",
+          "categories": [
+            "Waste pool",
+            "Lost sales pool",
+            "Fresh forecast lever",
+            "Hotspot reset lever"
+          ],
+          "series": [
+            {
+              "name": "USD per year",
+              "values": [
+                15000000.0,
+                30000000.0,
+                1710000.0,
+                600000.0
+              ]
+            }
+          ],
+          "unit": "USD",
+          "data_source": "CALC:"
+        },
+        "table": null,
+        "cards": []
+      },
+      "right": {
+        "kind": "bullets",
+        "heading": "So what",
+        "bullets": [
+          {
+            "text": "Hypothesis: fresh over-ordering drives much of the $15M waste; fresh forecasting captures $1.7M-$3.9M a year.",
+            "claim_ids": [
+              "CL-003",
+              "CL-078"
+            ],
+            "numbers": [
+              {
+                "value": 15000000.0,
+                "unit": "currency",
+                "display": "$15M",
+                "source": "K-03"
+              },
+              {
+                "value": 1710000.0,
+                "unit": "currency",
+                "display": "$1.7M",
+                "source": "CALC:waterfall.LV-01.annual_run_rate.low"
+              },
+              {
+                "value": 3936000.0,
+                "unit": "currency",
+                "display": "$3.9M",
+                "source": "CALC:waterfall.LV-01.annual_run_rate.high"
+              }
+            ]
+          },
+          {
+            "text": "Hypothesis: stockouts concentrate in hotspots; a replenishment reset captures $600k-$1.9M a year of the $30M pool.",
+            "claim_ids": [
+              "CL-004",
+              "CL-080"
+            ],
+            "numbers": [
+              {
+                "value": 30000000.0,
+                "unit": "currency",
+                "display": "$30M",
+                "source": "K-04"
+              },
+              {
+                "value": 600000.0,
+                "unit": "currency",
+                "display": "$600k",
+                "source": "CALC:waterfall.LV-03.annual_run_rate.low"
+              },
+              {
+                "value": 1875000.0,
+                "unit": "currency",
+                "display": "$1.9M",
+                "source": "CALC:waterfall.LV-03.annual_run_rate.high"
+              }
+            ]
+          },
+          {
+            "text": "Capture is partial: peers cut waste about 12% in a year in fresh departments, and 30% of out-of-stock demand goes to competitors.",
+            "claim_ids": [
+              "CL-018",
+              "CL-040"
+            ],
+            "numbers": [
+              {
+                "value": 12.0,
+                "unit": "pct",
+                "display": "12%",
+                "source": "EV-010"
+              },
+              {
+                "value": 30.0,
+                "unit": "pct",
+                "display": "30%",
+                "source": "EV-032"
+              }
+            ]
+          },
+          {
+            "text": "Availability of 88% compares with a 94.3% US 2021 figure modelled from POS data: context, not a ceiling or like-for-like.",
+            "claim_ids": [
+              "CL-007",
+              "CL-028"
+            ],
+            "numbers": [
+              {
+                "value": 88.0,
+                "unit": "pct",
+                "display": "88%",
+                "source": "K-07"
+              },
+              {
+                "value": 94.3,
+                "unit": "pct",
+                "display": "94.3%",
+                "source": "EV-020"
+              }
+            ]
+          },
+          {
+            "text": "The first three months test ordering error, stock-record error, supplier delay, shelf execution and expiry by store and category before scaling.",
+            "claim_ids": [
+              "CL-006"
+            ],
+            "numbers": []
+          }
+        ],
+        "chart": null,
+        "table": null,
+        "cards": []
+      },
+      "callouts": [
+        {
+          "kind": "data_gap",
+          "text": "Causes are unproven: fresh vs ambient waste split, lost-sales basis (retail vs margin) and OSA measurement basis are unclear."
+        }
+      ],
+      "footnote": "Source: Client RFP; NielsenIQ (EV-020); ReFED (EV-010); GMA/NACDS (EV-032); Value model (computed).",
+      "evidence_ids": [
+        "EV-020",
+        "EV-010",
+        "EV-032"
+      ],
+      "claim_ids": [
+        "CL-003",
+        "CL-004",
+        "CL-006",
+        "CL-007",
+        "CL-018",
+        "CL-028",
+        "CL-040",
+        "CL-078",
+        "CL-080"
+      ],
+      "requirement_ids": [
+        "R-01",
+        "R-02",
+        "R-09"
+      ],
+      "speaker_notes": "The two pool sizes are client-stated; the causes are hypotheses the first 90 days test. Benchmarks are context and may not transfer to Horizon."
+    },
+    {
+      "id": "SL-04",
+      "order": 4,
+      "archetype": "table_insight",
+      "section": "Target realism",
+      "action_title": "Six targets are unrealistic, forecast accuracy is a stretch, supplier OTD is undeterminable",
+      "left": {
+        "kind": "table",
+        "heading": "Board target vs recommended target",
+        "bullets": [],
+        "chart": null,
+        "table": {
+          "headers": [
+            "KPI",
+            "Board target",
+            "Committed",
+            "Stretch",
+            "RAG"
+          ],
+          "rows": [
+            [
+              "Wastage",
+              "-50%",
+              "-28%",
+              "-44%",
+              "R"
+            ],
+            [
+              "Lost sales",
+              "-60%",
+              "-24%",
+              "-41%",
+              "R"
+            ],
+            [
+              "Inventory",
+              "-25%",
+              "-10%",
+              "-16%",
+              "R"
+            ],
+            [
+              "Forecast accuracy",
+              "85%",
+              "75%",
+              "85% (pilot)",
+              "A"
+            ],
+            [
+              "Availability",
+              "97%",
+              "92%",
+              "94%",
+              "R"
+            ],
+            [
+              "Gross margin",
+              "30%",
+              "+0.3 pts to +0.5 pts",
+              "+1.0 pt",
+              "R"
+            ],
+            [
+              "Revenue",
+              "+$75M",
+              "+$5M-$7M",
+              "up to +$12M",
+              "R"
+            ],
+            [
+              "Supplier OTD",
+              "95%",
+              "Fix at Gate 1",
+              "n/a",
+              "A"
+            ]
+          ],
+          "rag_column": 4
+        },
+        "cards": []
+      },
+      "right": {
+        "kind": "bullets",
+        "heading": "Commentary",
+        "bullets": [
+          {
+            "text": "Targets conflict: inventory -25% pulls against availability rising from 88% to 97%.",
+            "claim_ids": [
+              "CL-097",
+              "CL-099"
+            ],
+            "numbers": [
+              {
+                "value": -25.0,
+                "unit": "pct",
+                "display": "-25%",
+                "source": "CALC:kpi.K-05.delta_pct"
+              },
+              {
+                "value": 88.0,
+                "unit": "pct",
+                "display": "88%",
+                "source": "K-07"
+              },
+              {
+                "value": 97.0,
+                "unit": "pct",
+                "display": "97%",
+                "source": "K-07"
+              },
+              {
+                "value": 95.0,
+                "unit": "pct",
+                "display": "95%",
+                "source": "K-08"
+              }
+            ]
+          },
+          {
+            "text": "Availability 97% is above the 94.3% US 2021 average (POS-modelled) and 89.7% UK audit; these are context, so we rest the verdict on programme reach.",
+            "claim_ids": [
+              "CL-028",
+              "CL-099",
+              "CL-033"
+            ],
+            "numbers": [
+              {
+                "value": 94.3,
+                "unit": "pct",
+                "display": "94.3%",
+                "source": "EV-020"
+              },
+              {
+                "value": 89.7,
+                "unit": "pct",
+                "display": "89.7%",
+                "source": "EV-025"
+              },
+              {
+                "value": 92.0,
+                "unit": "pct",
+                "display": "92%",
+                "source": "ASSUMPTION:realism.K-07"
+              },
+              {
+                "value": 94.0,
+                "unit": "pct",
+                "display": "94%",
+                "source": "ASSUMPTION:realism.K-07"
+              }
+            ]
+          },
+          {
+            "text": "Margin: 30% needs +5 pts; we plan +0.3 pts to +1.0 pt, and 29% for independents' leaders is a reference, not a ceiling.",
+            "claim_ids": [
+              "CL-094",
+              "CL-055"
+            ],
+            "numbers": [
+              {
+                "value": 30.0,
+                "unit": "pct",
+                "display": "30%",
+                "source": "K-02"
+              },
+              {
+                "value": 5.0,
+                "unit": "pts",
+                "display": "+5 pts",
+                "source": "CALC:kpi.K-02.delta"
+              },
+              {
+                "value": 29.0,
+                "unit": "pct",
+                "display": "29%",
+                "source": "EV-047"
+              },
+              {
+                "value": 0.3,
+                "unit": "pts",
+                "display": "+0.3 pts",
+                "source": "ASSUMPTION:realism.K-02"
+              },
+              {
+                "value": 0.5,
+                "unit": "pts",
+                "display": "+0.5 pts",
+                "source": "ASSUMPTION:realism.K-02"
+              },
+              {
+                "value": 1.0,
+                "unit": "pts",
+                "display": "+1.0 pt",
+                "source": "ASSUMPTION:realism.K-02"
+              }
+            ]
+          },
+          {
+            "text": "Revenue: +$75M is far above the sized upside; recovered sales support +$5M-$7M committed, up to +$12M stretch.",
+            "claim_ids": [
+              "CL-093"
+            ],
+            "numbers": [
+              {
+                "value": 75000000.0,
+                "unit": "currency",
+                "display": "$75M",
+                "source": "CALC:kpi.K-01.delta"
+              },
+              {
+                "value": 5000000.0,
+                "unit": "currency",
+                "display": "$5M",
+                "source": "ASSUMPTION:realism.K-01"
+              },
+              {
+                "value": 7000000.0,
+                "unit": "currency",
+                "display": "$7M",
+                "source": "ASSUMPTION:realism.K-01"
+              },
+              {
+                "value": 12000000.0,
+                "unit": "currency",
+                "display": "$12M",
+                "source": "ASSUMPTION:realism.K-01"
+              }
+            ]
+          },
+          {
+            "text": "Waste, lost sales and inventory: committed -28%, -24%, -10%; stretch -44%, -41%, -16%, against board -50%, -60%, -25%.",
+            "claim_ids": [
+              "CL-095",
+              "CL-096",
+              "CL-097"
+            ],
+            "numbers": [
+              {
+                "value": -28.0,
+                "unit": "pct",
+                "display": "-28%",
+                "source": "ASSUMPTION:realism.K-03"
+              },
+              {
+                "value": -44.0,
+                "unit": "pct",
+                "display": "-44%",
+                "source": "ASSUMPTION:realism.K-03"
+              },
+              {
+                "value": -24.0,
+                "unit": "pct",
+                "display": "-24%",
+                "source": "ASSUMPTION:realism.K-04"
+              },
+              {
+                "value": -41.0,
+                "unit": "pct",
+                "display": "-41%",
+                "source": "ASSUMPTION:realism.K-04"
+              },
+              {
+                "value": -10.0,
+                "unit": "pct",
+                "display": "-10%",
+                "source": "ASSUMPTION:realism.K-05"
+              },
+              {
+                "value": -16.0,
+                "unit": "pct",
+                "display": "-16%",
+                "source": "ASSUMPTION:realism.K-05"
+              },
+              {
+                "value": -50.0,
+                "unit": "pct",
+                "display": "-50%",
+                "source": "CALC:kpi.K-03.delta_pct"
+              },
+              {
+                "value": -60.0,
+                "unit": "pct",
+                "display": "-60%",
+                "source": "CALC:kpi.K-04.delta_pct"
+              }
+            ]
+          },
+          {
+            "text": "Accuracy is a stretch: 85% is a pilot-category threshold; enterprise-wide we recommend 75%. OTD stays undeterminable until defined and baselined by supplier.",
+            "claim_ids": [
+              "CL-098",
+              "CL-100"
+            ],
+            "numbers": [
+              {
+                "value": 85.0,
+                "unit": "pct",
+                "display": "85%",
+                "source": "K-06"
+              },
+              {
+                "value": 75.0,
+                "unit": "pct",
+                "display": "75%",
+                "source": "ASSUMPTION:realism.K-06"
+              }
+            ]
+          }
+        ],
+        "chart": null,
+        "table": null,
+        "cards": []
+      },
+      "callouts": [
+        {
+          "kind": "assumption",
+          "text": "Committed and stretch targets are our recommendation, built on evidence ranges; vendor-reported figures (29% margin) are context only."
+        },
+        {
+          "kind": "data_gap",
+          "text": "Definitions of accuracy, availability, OTD and lost-sales basis are unclear; OTD needs a supplier-level baseline."
+        }
+      ],
+      "footnote": "Source: Client RFP; NielsenIQ (EV-020); Retail Economics (EV-025); Metrobi (EV-047, vendor-reported); Value model (computed).",
+      "evidence_ids": [
+        "EV-020",
+        "EV-025",
+        "EV-047"
+      ],
+      "claim_ids": [
+        "CL-028",
+        "CL-033",
+        "CL-055",
+        "CL-093",
+        "CL-094",
+        "CL-095",
+        "CL-096",
+        "CL-097",
+        "CL-098",
+        "CL-099",
+        "CL-100"
+      ],
+      "requirement_ids": [
+        "R-10",
+        "R-11",
+        "R-02",
+        "R-09"
+      ],
+      "speaker_notes": "Be plain: six targets are unrealistic, accuracy is a stretch and OTD cannot yet be assessed. Benchmarks are averages from different markets and bases, so the verdicts rest on what the programme can deliver."
+    },
+    {
+      "id": "SL-05",
+      "order": 5,
+      "archetype": "cards",
+      "section": "Solution: supply & demand",
+      "action_title": "Store-SKU fresh forecasts and maturity-gated waves fix the shared root cause",
+      "left": {
+        "kind": "cards",
+        "heading": "Three supply and demand moves",
+        "bullets": [],
+        "chart": null,
+        "table": null,
+        "cards": [
+          {
+            "title": "Fresh forecast pilot, then waves",
+            "body": "Store-SKU forecasts for produce, bakery, dairy feed existing replenishment; waves of ~40 stores start only after stock-record checks pass.",
+            "tag": "Pilot · M4-12, scale M12-30"
+          },
+          {
+            "title": "Targeted supplier OTD programme",
+            "body": "Scorecards and lead-time reviews with the 20-30 suppliers behind most late deliveries, on an agreed OTD definition.",
+            "tag": "Foundation · M9-24"
+          },
+          {
+            "title": "Guardrailed inventory rebalancing",
+            "body": "Rebalance across 4 DCs, cut safety stock on slow ambient SKUs only where accuracy and OTD improved. No full inventory cut.",
+            "tag": "Scale · M12-30"
+          }
+        ]
+      },
+      "right": {
+        "kind": "bullets",
+        "heading": "What it does and what it does not",
+        "bullets": [
+          {
+            "text": "Fresh forecasting attacks the shared root cause: modelled at $1.7M-$3.9M annual run-rate benefit, base $2.7M, before programme costs.",
+            "claim_ids": [
+              "CL-078",
+              "CL-087"
+            ],
+            "numbers": [
+              {
+                "value": 1710000.0,
+                "unit": "currency",
+                "display": "$1.7M",
+                "source": "CALC:waterfall.LV-01.annual_run_rate.low"
+              },
+              {
+                "value": 3936000.0,
+                "unit": "currency",
+                "display": "$3.9M",
+                "source": "CALC:waterfall.LV-01.annual_run_rate.high"
+              },
+              {
+                "value": 2700000.0,
+                "unit": "currency",
+                "display": "$2.7M",
+                "source": "CALC:waterfall.LV-01.annual_run_rate.base"
+              }
+            ]
+          },
+          {
+            "text": "The supplier OTD lever rests on an assumption with no benchmark; no benefit is booked until measured at supplier level.",
+            "claim_ids": [
+              "CL-082",
+              "CL-100"
+            ],
+            "numbers": []
+          },
+          {
+            "text": "Inventory release is one-off cash of $3.2M-$10.4M, kept out of recurring benefit and ROI, and rests on assumption.",
+            "claim_ids": [
+              "CL-092",
+              "CL-083"
+            ],
+            "numbers": [
+              {
+                "value": 3250000.0,
+                "unit": "currency",
+                "display": "$3.2M",
+                "source": "CALC:business_case.one_off_working_capital.low"
+              },
+              {
+                "value": 10400000.0,
+                "unit": "currency",
+                "display": "$10.4M",
+                "source": "CALC:business_case.one_off_working_capital.high"
+              }
+            ]
+          },
+          {
+            "text": "We will not cut inventory -25% regardless of availability; it conflicts with the no-harm floor on availability.",
+            "claim_ids": [
+              "CL-097",
+              "CL-005"
+            ],
+            "numbers": [
+              {
+                "value": -25.0,
+                "unit": "pct",
+                "display": "-25%",
+                "source": "CALC:kpi.K-05.delta_pct"
+              }
+            ]
+          }
+        ],
+        "chart": null,
+        "table": null,
+        "cards": []
+      },
+      "callouts": [
+        {
+          "kind": "assumption",
+          "text": "Supplier OTD and inventory levers are assumptions; the OTD target stays undefined until measured by supplier."
+        },
+        {
+          "kind": "vendor_reported",
+          "text": "Forecast gains draw on vendor-reported cases; US and UK benchmarks may not transfer."
+        }
+      ],
+      "footnote": "Sources: FalconicLab (EV-004), ReFED (EV-014), Kairo Analytics (EV-033); Client RFP; Value model (computed).",
+      "evidence_ids": [
+        "EV-004",
+        "EV-014",
+        "EV-033",
+        "EV-038",
+        "EV-041"
+      ],
+      "claim_ids": [
+        "CL-005",
+        "CL-078",
+        "CL-082",
+        "CL-083",
+        "CL-087",
+        "CL-092",
+        "CL-097",
+        "CL-100"
+      ],
+      "requirement_ids": [
+        "R-04",
+        "R-15",
+        "R-16",
+        "R-11"
+      ],
+      "speaker_notes": "Fresh forecasting is the core fix for waste, stockouts and accuracy, rolled out in maturity-ranked waves. Supplier and inventory levers follow only once forecasts and OTD improve. Strongest caveat: both rest on assumptions and vendor-reported benchmarks."
+    },
+    {
+      "id": "SL-06",
+      "order": 6,
+      "archetype": "cards",
+      "section": "Solution: waste & margin",
+      "action_title": "Markdown, expiry and shrink rules on existing systems cut waste fastest",
+      "left": {
+        "kind": "cards",
+        "heading": "Three waste and margin moves",
+        "bullets": [],
+        "chart": null,
+        "table": null,
+        "cards": [
+          {
+            "title": "Markdown and expiry rules",
+            "body": "Date-based markdown steps and daily expiry checks in fresh categories of ~20 pilot stores, using existing POS functions.",
+            "tag": "Quick win · M3-6"
+          },
+          {
+            "title": "Shrink and receiving control",
+            "body": "Reconcile book to physical stock and fix receiving errors in pilot stores and one DC.",
+            "tag": "Quick win · M4-6"
+          },
+          {
+            "title": "Roll-out to 150 stores",
+            "body": "After Gate 1, extend proven routines to all 150 stores and 4 DCs in waves, using pilot procedures and training.",
+            "tag": "Scale · M7-18"
+          }
+        ]
+      },
+      "right": {
+        "kind": "bullets",
+        "heading": "Value, guardrails and exclusions",
+        "bullets": [
+          {
+            "text": "Markdown and expiry management is modelled at $750k-$2.7M annual run-rate benefit, from month 3.",
+            "claim_ids": [
+              "CL-079"
+            ],
+            "numbers": [
+              {
+                "value": 750000.0,
+                "unit": "currency",
+                "display": "$750k",
+                "source": "CALC:waterfall.LV-02.annual_run_rate.low"
+              },
+              {
+                "value": 2700000.0,
+                "unit": "currency",
+                "display": "$2.7M",
+                "source": "CALC:waterfall.LV-02.annual_run_rate.high"
+              }
+            ]
+          },
+          {
+            "text": "Shrink control is modelled at $250k-$1.1M on an unverified $5M pool, so treat it as an assumption.",
+            "claim_ids": [
+              "CL-085"
+            ],
+            "numbers": [
+              {
+                "value": 250000.0,
+                "unit": "currency",
+                "display": "$250k",
+                "source": "CALC:waterfall.LV-08.annual_run_rate.low"
+              },
+              {
+                "value": 1100000.0,
+                "unit": "currency",
+                "display": "$1.1M",
+                "source": "CALC:waterfall.LV-08.annual_run_rate.high"
+              },
+              {
+                "value": 5000000.0,
+                "unit": "currency",
+                "display": "$5M",
+                "source": "CALC:pool.POOL-MD.baseline_annual"
+              }
+            ]
+          },
+          {
+            "text": "Food-safety guardrails: zero out-of-date stock in audits and full audit pass rate; waves pause automatically on a breach.",
+            "claim_ids": [
+              "CL-079"
+            ],
+            "numbers": []
+          },
+          {
+            "text": "Out of scope: shelf-life extension or relaxed date rules, electronic shelf labels, CCTV and security hardware.",
+            "claim_ids": [
+              "CL-079"
+            ],
+            "numbers": []
+          }
+        ],
+        "chart": null,
+        "table": null,
+        "cards": []
+      },
+      "callouts": [
+        {
+          "kind": "assumption",
+          "text": "The $5M markdown and shrink pool is an assumption pending Finance ledger mapping; shrink evidence is low-confidence."
+        }
+      ],
+      "footnote": "Sources: ReFED (EV-009, EV-018), IFPA (EV-051), NGA/FMS (EV-054), Parity AI (EV-058); Value model (computed).",
+      "evidence_ids": [
+        "EV-009",
+        "EV-018",
+        "EV-051",
+        "EV-054",
+        "EV-058"
+      ],
+      "claim_ids": [
+        "CL-079",
+        "CL-085"
+      ],
+      "requirement_ids": [
+        "R-05",
+        "R-13",
+        "R-16"
+      ],
+      "speaker_notes": "Rules-based markdown, expiry and shrink control need no new systems and start in months 3-5. Food safety is a hard floor with automatic pause. Strongest caveat: the shrink lever and its pool are unverified until Finance maps ledger entries."
+    },
+    {
+      "id": "SL-07",
+      "order": 7,
+      "archetype": "two_text",
+      "section": "Solution: sales growth",
+      "action_title": "Sales growth comes from recovered stockouts, with private label as a margin lever, not price cuts",
+      "left": {
+        "kind": "bullets",
+        "heading": "What we will do",
+        "bullets": [
+          {
+            "text": "Reset replenishment at stockout hotspots: modelled at $600k-$1.9M annual run-rate benefit, from month 3.",
+            "claim_ids": [
+              "CL-080"
+            ],
+            "numbers": [
+              {
+                "value": 600000.0,
+                "unit": "currency",
+                "display": "$600k",
+                "source": "CALC:waterfall.LV-03.annual_run_rate.low"
+              },
+              {
+                "value": 1875000.0,
+                "unit": "currency",
+                "display": "$1.9M",
+                "source": "CALC:waterfall.LV-03.annual_run_rate.high"
+              }
+            ]
+          },
+          {
+            "text": "Promo-aware forecasting targets promoted-item stockouts: $207k-$675k modelled, from month 6.",
+            "claim_ids": [
+              "CL-081",
+              "CL-035"
+            ],
+            "numbers": [
+              {
+                "value": 207000.0,
+                "unit": "currency",
+                "display": "$207k",
+                "source": "CALC:waterfall.LV-04.annual_run_rate.low"
+              },
+              {
+                "value": 675000.0,
+                "unit": "currency",
+                "display": "$675k",
+                "source": "CALC:waterfall.LV-04.annual_run_rate.high"
+              }
+            ]
+          },
+          {
+            "text": "Private label and assortment, dairy first, is a margin-only lever (no sales booked) on vendor-reported evidence: $300k-$1.8M.",
+            "claim_ids": [
+              "CL-084"
+            ],
+            "numbers": [
+              {
+                "value": 300000.0,
+                "unit": "currency",
+                "display": "$300k",
+                "source": "CALC:waterfall.LV-07.annual_run_rate.low"
+              },
+              {
+                "value": 1800000.0,
+                "unit": "currency",
+                "display": "$1.8M",
+                "source": "CALC:waterfall.LV-07.annual_run_rate.high"
+              }
+            ]
+          },
+          {
+            "text": "Bounded pricing diagnostic on existing data: price gaps, promo incrementality, margin after substitution; board sees findings by month 3.",
+            "claim_ids": [
+              "CL-093"
+            ],
+            "numbers": []
+          }
+        ],
+        "chart": null,
+        "table": null,
+        "cards": []
+      },
+      "right": {
+        "kind": "bullets",
+        "heading": "What we will not do, and re-based targets",
+        "bullets": [
+          {
+            "text": "No broad price cuts, deeper promotions, new stores or price-optimisation software; no pricing upside is booked unless validated at a gate.",
+            "claim_ids": [
+              "CL-093"
+            ],
+            "numbers": []
+          },
+          {
+            "text": "+$75M revenue is outside the evidence; we recommend committed +$5M-$7M and stretch up to +$12M.",
+            "claim_ids": [
+              "CL-093"
+            ],
+            "numbers": [
+              {
+                "value": 75000000.0,
+                "unit": "currency",
+                "display": "$75M",
+                "source": "CALC:kpi.K-01.delta"
+              },
+              {
+                "value": 5000000.0,
+                "unit": "currency",
+                "display": "$5M",
+                "source": "ASSUMPTION:realism.K-01"
+              },
+              {
+                "value": 7000000.0,
+                "unit": "currency",
+                "display": "$7M",
+                "source": "ASSUMPTION:realism.K-01"
+              },
+              {
+                "value": 12000000.0,
+                "unit": "currency",
+                "display": "$12M",
+                "source": "ASSUMPTION:realism.K-01"
+              }
+            ]
+          },
+          {
+            "text": "Availability is unrealistic at 97%: we recommend 92% committed, 94% stretch, since 97% exceeds the 94.3% US grocery average.",
+            "claim_ids": [
+              "CL-028",
+              "CL-099"
+            ],
+            "numbers": [
+              {
+                "value": 97.0,
+                "unit": "pct",
+                "display": "97%",
+                "source": "K-07"
+              },
+              {
+                "value": 92.0,
+                "unit": "pct",
+                "display": "92%",
+                "source": "ASSUMPTION:realism.K-07"
+              },
+              {
+                "value": 94.0,
+                "unit": "pct",
+                "display": "94%",
+                "source": "ASSUMPTION:realism.K-07"
+              },
+              {
+                "value": 94.3,
+                "unit": "pct",
+                "display": "94.3%",
+                "source": "EV-020"
+              }
+            ]
+          }
+        ],
+        "chart": null,
+        "table": null,
+        "cards": []
+      },
+      "callouts": [
+        {
+          "kind": "assumption",
+          "text": "Re-based targets are our recommendation. Revenue stretch holds only if lost sales are measured at retail value."
+        },
+        {
+          "kind": "vendor_reported",
+          "text": "Private-label evidence is vendor-reported (Assora, Europe) and an assumption; the lever is margin only."
+        }
+      ],
+      "footnote": "Sources: NielsenIQ (EV-020), FMI/GMA (EV-027), Assora (EV-065, EV-066); Client RFP; Value model (computed).",
+      "evidence_ids": [
+        "EV-020",
+        "EV-027",
+        "EV-031",
+        "EV-065",
+        "EV-066"
+      ],
+      "claim_ids": [
+        "CL-028",
+        "CL-035",
+        "CL-080",
+        "CL-081",
+        "CL-084",
+        "CL-093",
+        "CL-099"
+      ],
+      "requirement_ids": [
+        "R-03",
+        "R-11"
+      ],
+      "speaker_notes": "Growth is recovered stockout sales plus a margin-only private-label lever; revenue stretch is capped at the modelled upside. Pricing is diagnosed on existing data with no benefit booked. Caveat: if the lost-sales basis is margin dollars rather than retail, the result changes and Finance must confirm it."
+    },
+    {
+      "id": "SL-08",
+      "order": 8,
+      "archetype": "two_text",
+      "section": "Solution: data & AI",
+      "action_title": "A SaaS forecasting layer on existing ERP, POS and WMS avoids re-platforming",
+      "left": {
+        "kind": "bullets",
+        "heading": "What we will build",
+        "bullets": [
+          {
+            "text": "Data-quality foundation: cleanse product master and shelf-life data, audit stock records in wave-1 stores, name data owners.",
+            "claim_ids": [
+              "CL-086"
+            ],
+            "numbers": []
+          },
+          {
+            "text": "Cloud forecasting service connected by APIs and batch files; no changes to core ERP or POS.",
+            "claim_ids": [
+              "CL-086"
+            ],
+            "numbers": []
+          },
+          {
+            "text": "Fallback to existing ERP ordering if feeds fail, so replenishment is never interrupted.",
+            "claim_ids": [
+              "CL-086"
+            ],
+            "numbers": []
+          },
+          {
+            "text": "Weekly accuracy and bias monitoring by category, with model-change approval; handover to client analytics by month 30.",
+            "claim_ids": [
+              "CL-098"
+            ],
+            "numbers": []
+          }
+        ],
+        "chart": null,
+        "table": null,
+        "cards": []
+      },
+      "right": {
+        "kind": "bullets",
+        "heading": "Evidence, limits and exclusions",
+        "bullets": [
+          {
+            "text": "One vendor case shows a 38.4% WAPE cut; single-chain and vendor-reported, so used at the high case only.",
+            "claim_ids": [
+              "CL-012"
+            ],
+            "numbers": [
+              {
+                "value": 38.4,
+                "unit": "pct",
+                "display": "38.4%",
+                "source": "EV-004"
+              }
+            ]
+          },
+          {
+            "text": "Forecast accuracy from 65%: committed 75% enterprise-wide, 85% only in pilot categories, once the definition is agreed.",
+            "claim_ids": [
+              "CL-098"
+            ],
+            "numbers": [
+              {
+                "value": 65.0,
+                "unit": "pct",
+                "display": "65%",
+                "source": "K-06"
+              },
+              {
+                "value": 75.0,
+                "unit": "pct",
+                "display": "75%",
+                "source": "ASSUMPTION:realism.K-06"
+              },
+              {
+                "value": 85.0,
+                "unit": "pct",
+                "display": "85%",
+                "source": "ASSUMPTION:realism.K-06"
+              }
+            ]
+          },
+          {
+            "text": "The foundation is an enabler with no benefit booked; its value shows in the other levers.",
+            "claim_ids": [
+              "CL-086"
+            ],
+            "numbers": []
+          },
+          {
+            "text": "Out of scope: ERP or POS replacement, a data-lake rebuild, generative AI or shelf-scanning, in-house software.",
+            "claim_ids": [
+              "CL-086"
+            ],
+            "numbers": []
+          }
+        ],
+        "chart": null,
+        "table": null,
+        "cards": []
+      },
+      "callouts": [
+        {
+          "kind": "vendor_reported",
+          "text": "The 38.4% WAPE cut is a vendor single-chain case (FalconicLab); the foundation lever is an assumption."
+        },
+        {
+          "kind": "data_gap",
+          "text": "Accuracy formula, level and horizon are undefined, so what the 65% baseline measures is unclear."
+        },
+        {
+          "kind": "assumption",
+          "text": "Some figures are modelled estimates or our recommendations resting on stated assumptions (see Assumptions & data gaps)."
+        }
+      ],
+      "footnote": "Sources: FalconicLab (EV-002, EV-003, EV-004); Client RFP.",
+      "evidence_ids": [
+        "EV-002",
+        "EV-003",
+        "EV-004"
+      ],
+      "claim_ids": [
+        "CL-012",
+        "CL-086",
+        "CL-098"
+      ],
+      "requirement_ids": [
+        "R-06",
+        "R-14",
+        "R-15"
+      ],
+      "speaker_notes": "We layer SaaS forecasting on existing feeds with an ERP fallback, so nothing is replaced. Accuracy targets are re-based to 75% enterprise-wide. Caveat: the vendor evidence is single-chain and the accuracy definition is still open."
+    },
+    {
+      "id": "SL-09",
+      "order": 9,
+      "archetype": "chart_insight",
+      "section": "Quick wins",
+      "action_title": "Month 3-5 pilots could deliver measurable benefit of $140k-$429k by month 6",
+      "left": {
+        "kind": "chart",
+        "heading": "Estimated realised benefit by month 6",
+        "bullets": [],
+        "chart": {
+          "type": "column",
+          "title": "Benefit realised by month 6 (low / base / high)",
+          "categories": [
+            "Low",
+            "Base",
+            "High"
+          ],
+          "series": [
+            {
+              "name": "Realised benefit",
+              "values": [
+                139562.0,
+                256823.0,
+                428604.0
+              ]
+            }
+          ],
+          "unit": "USD",
+          "data_source": "CALC:business_case.benefit_by_ttv_month"
+        },
+        "table": null,
+        "cards": []
+      },
+      "right": {
+        "kind": "bullets",
+        "heading": "So what",
+        "bullets": [
+          {
+            "text": "Pilots in about 20 mature stores could realise $140k-$429k by month 6, base $257k, versus matched controls: leading indicators only.",
+            "claim_ids": [
+              "CL-091"
+            ],
+            "numbers": [
+              {
+                "value": 139562.5,
+                "unit": "currency",
+                "display": "$140k",
+                "source": "CALC:business_case.benefit_by_ttv_month.low"
+              },
+              {
+                "value": 428604.1666666666,
+                "unit": "currency",
+                "display": "$429k",
+                "source": "CALC:business_case.benefit_by_ttv_month.high"
+              },
+              {
+                "value": 256822.91666666666,
+                "unit": "currency",
+                "display": "$257k",
+                "source": "CALC:business_case.benefit_by_ttv_month.base"
+              }
+            ]
+          },
+          {
+            "text": "Only three levers count: markdown and expiry rules and hotspot resets start in month 3, shrink control in month 5. Forecasting and promo are excluded.",
+            "claim_ids": [
+              "CL-079",
+              "CL-080",
+              "CL-085"
+            ],
+            "numbers": []
+          },
+          {
+            "text": "Gate 1 at month 6 needs pilot waste and out-of-stock gains above a Finance-agreed minimum gain, with no availability or food-safety breach.",
+            "claim_ids": [
+              "CL-091"
+            ],
+            "numbers": [
+              {
+                "value": 6.0,
+                "unit": "count",
+                "display": "6",
+                "source": "CALC:business_case.ttv_months"
+              }
+            ]
+          },
+          {
+            "text": "The range is rebuilt from selected-store baselines and go-live dates once stores are chosen; shrink control rests on an assumption.",
+            "claim_ids": [
+              "CL-085",
+              "CL-086"
+            ],
+            "numbers": []
+          }
+        ],
+        "chart": null,
+        "table": null,
+        "cards": []
+      },
+      "callouts": [
+        {
+          "kind": "assumption",
+          "text": "Shrink lever is assumption-based; 'measurable' means pilot-store waste and out-of-stocks versus controls, not total P&L."
+        },
+        {
+          "kind": "client_ask",
+          "text": "By month 2, agree KPI definitions, matched controls and the minimum detectable gain with Finance."
+        }
+      ],
+      "footnote": "Source: Value model (computed); ReFED EV-009, NielsenIQ EV-020, GMA/NACDS EV-031, Metrobi EV-054.",
+      "evidence_ids": [
+        "EV-031",
+        "EV-009",
+        "EV-054"
+      ],
+      "claim_ids": [
+        "CL-079",
+        "CL-080",
+        "CL-085",
+        "CL-086",
+        "CL-091"
+      ],
+      "requirement_ids": [
+        "R-13",
+        "R-15"
+      ],
+      "speaker_notes": "Pilots in mature stores are designed to show measurable waste and out-of-stock gains by month 6. The booked amount is small; the strongest caveat is that the range must be rebuilt from actual pilot baselines and go-live dates."
+    },
+    {
+      "id": "SL-10",
+      "order": 10,
+      "archetype": "chart_insight",
+      "section": "Business case: benefits, costs, ROI, risks, roadmap",
+      "action_title": "Modelled levers could return $4M-$12.6M a year before programme costs, base $7.4M",
+      "left": {
+        "kind": "chart",
+        "heading": "Base annual run-rate benefit by lever",
+        "bullets": [],
+        "chart": {
+          "type": "bar",
+          "title": "Base annual run-rate benefit by lever",
+          "categories": [
+            "Fresh forecast",
+            "Markdown & expiry",
+            "Hotspot replenishment",
+            "Private label & mix",
+            "Shrink control",
+            "Promo availability",
+            "Supplier OTD"
+          ],
+          "series": [
+            {
+              "name": "Base",
+              "values": [
+                2700000.0,
+                1500000.0,
+                1125000.0,
+                800000.0,
+                600000.0,
+                382500.0,
+                299625.0
+              ]
+            }
+          ],
+          "unit": "USD",
+          "data_source": "CALC:waterfall"
+        },
+        "table": null,
+        "cards": []
+      },
+      "right": {
+        "kind": "bullets",
+        "heading": "Ranges and caveats",
+        "bullets": [
+          {
+            "text": "Annual run-rate benefit at full ramp is $4M-$12.6M, base $7.4M, before programme costs, netted across pools. A modelled scenario to validate.",
+            "claim_ids": [
+              "CL-087"
+            ],
+            "numbers": [
+              {
+                "value": 3950860.0,
+                "unit": "currency",
+                "display": "$4M",
+                "source": "CALC:business_case.annual_run_rate_total.low"
+              },
+              {
+                "value": 12581000.0,
+                "unit": "currency",
+                "display": "$12.6M",
+                "source": "CALC:business_case.annual_run_rate_total.high"
+              },
+              {
+                "value": 7407125.0,
+                "unit": "currency",
+                "display": "$7.4M",
+                "source": "CALC:business_case.annual_run_rate_total.base"
+              }
+            ]
+          },
+          {
+            "text": "Cumulative benefit over 36 months is $8.5M-$27.1M, base $15.9M.",
+            "claim_ids": [
+              "CL-088"
+            ],
+            "numbers": [
+              {
+                "value": 8461213.333333334,
+                "unit": "currency",
+                "display": "$8.5M",
+                "source": "CALC:business_case.cumulative_benefit_horizon.low"
+              },
+              {
+                "value": 27072041.666666668,
+                "unit": "currency",
+                "display": "$27.1M",
+                "source": "CALC:business_case.cumulative_benefit_horizon.high"
+              },
+              {
+                "value": 15901739.583333334,
+                "unit": "currency",
+                "display": "$15.9M",
+                "source": "CALC:business_case.cumulative_benefit_horizon.base"
+              }
+            ]
+          },
+          {
+            "text": "Inventory cash of $3.2M-$10.4M is one-off, rests on an assumption, and is kept out of recurring benefit and ROI.",
+            "claim_ids": [
+              "CL-092",
+              "CL-083"
+            ],
+            "numbers": [
+              {
+                "value": 3250000.0,
+                "unit": "currency",
+                "display": "$3.2M",
+                "source": "CALC:business_case.one_off_working_capital.low"
+              },
+              {
+                "value": 10400000.0,
+                "unit": "currency",
+                "display": "$10.4M",
+                "source": "CALC:business_case.one_off_working_capital.high"
+              }
+            ]
+          },
+          {
+            "text": "Supplier, private-label and shrink levers rest on assumptions; markdown and shrink pools need Finance ledger mapping to be exclusive.",
+            "claim_ids": [
+              "CL-082",
+              "CL-084",
+              "CL-085"
+            ],
+            "numbers": []
+          },
+          {
+            "text": "Recovered stockout revenue is converted once at 25% gross margin, on the retail-value basis.",
+            "claim_ids": [
+              "CL-087"
+            ],
+            "numbers": [
+              {
+                "value": 25.0,
+                "unit": "pct",
+                "display": "25%",
+                "source": "K-02"
+              }
+            ]
+          }
+        ],
+        "chart": null,
+        "table": null,
+        "cards": []
+      },
+      "callouts": [
+        {
+          "kind": "assumption",
+          "text": "Retail basis: recovered sales converted once at 25%. Margin-basis case is unquantified until Finance confirms the basis."
+        },
+        {
+          "kind": "vendor_reported",
+          "text": "Private-label uplift rests on vendor-reported cases (Assora); returns should also be shown excluding the shrink pool."
+        }
+      ],
+      "footnote": "Source: Value model (computed); Assora EV-065, EV-066; ReFED; GMA/NACDS EV-031; Client RFP.",
+      "evidence_ids": [
+        "EV-065",
+        "EV-066",
+        "EV-031",
+        "EV-009"
+      ],
+      "claim_ids": [
+        "CL-082",
+        "CL-083",
+        "CL-084",
+        "CL-085",
+        "CL-087",
+        "CL-088",
+        "CL-092"
+      ],
+      "requirement_ids": [
+        "R-07",
+        "R-17",
+        "R-09"
+      ],
+      "speaker_notes": "Levers are applied to the remaining pool within each pool, but pools only count as exclusive once Finance maps ledger entries. Show returns with and without the shrink pool; much of the total rests on assumptions."
+    },
+    {
+      "id": "SL-11",
+      "order": 11,
+      "archetype": "chart_insight",
+      "section": "Business case: costs and ROI",
+      "action_title": "$7.6M cost fits the $8M cap, but ROI of 0.1x-2.6x leaves thin headroom",
+      "left": {
+        "kind": "chart",
+        "heading": "Programme cost by year",
+        "bullets": [],
+        "chart": {
+          "type": "column",
+          "title": "Cost by year (cap $8M over 3 years)",
+          "categories": [
+            "Year 1",
+            "Year 2",
+            "Year 3"
+          ],
+          "series": [
+            {
+              "name": "Cost",
+              "values": [
+                3120000.0,
+                2600000.0,
+                1870000.0
+              ]
+            }
+          ],
+          "unit": "USD",
+          "data_source": "CALC:business_case.costs_by_year"
+        },
+        "table": null,
+        "cards": []
+      },
+      "right": {
+        "kind": "bullets",
+        "heading": "Headroom and sensitivities",
+        "bullets": [
+          {
+            "text": "Cost is $7.6M including contingency, against the $8M cap, leaving $410k unallocated headroom and no separate reserve.",
+            "claim_ids": [
+              "CL-089"
+            ],
+            "numbers": [
+              {
+                "value": 7590000.0,
+                "unit": "currency",
+                "display": "$7.6M",
+                "source": "CALC:business_case.costs_total"
+              },
+              {
+                "value": 8000000.0,
+                "unit": "currency",
+                "display": "$8M",
+                "source": "CALC:business_case.budget_cap"
+              },
+              {
+                "value": 410000.0,
+                "unit": "currency",
+                "display": "$410k",
+                "source": "CALC:business_case.budget_headroom"
+              }
+            ]
+          },
+          {
+            "text": "Cost by year is $3.1M, $2.6M and $1.9M; ROI and payback use this same schedule.",
+            "claim_ids": [
+              "CL-089"
+            ],
+            "numbers": [
+              {
+                "value": 3120000.0,
+                "unit": "currency",
+                "display": "$3.1M",
+                "source": "CALC:business_case.costs_by_year[0]"
+              },
+              {
+                "value": 2600000.0,
+                "unit": "currency",
+                "display": "$2.6M",
+                "source": "CALC:business_case.costs_by_year[1]"
+              },
+              {
+                "value": 1870000.0,
+                "unit": "currency",
+                "display": "$1.9M",
+                "source": "CALC:business_case.costs_by_year[2]"
+              }
+            ]
+          },
+          {
+            "text": "ROI over 36 months is 0.1x-2.6x, base 1.1x; base payback is month 17.",
+            "claim_ids": [
+              "CL-090"
+            ],
+            "numbers": [
+              {
+                "value": 0.11478436539306112,
+                "unit": "ratio",
+                "display": "0.1x",
+                "source": "CALC:business_case.roi_horizon.low"
+              },
+              {
+                "value": 2.566803908651735,
+                "unit": "ratio",
+                "display": "2.6x",
+                "source": "CALC:business_case.roi_horizon.high"
+              },
+              {
+                "value": 1.0950908541941151,
+                "unit": "ratio",
+                "display": "1.1x",
+                "source": "CALC:business_case.roi_horizon.base"
+              },
+              {
+                "value": 17.0,
+                "unit": "count",
+                "display": "17",
+                "source": "CALC:business_case.payback_month_base"
+              }
+            ]
+          },
+          {
+            "text": "In the low case, 36-month cumulative benefit of $8.5M only just exceeds the $7.6M cost, so expansion is stage-gated.",
+            "claim_ids": [
+              "CL-088",
+              "CL-090"
+            ],
+            "numbers": [
+              {
+                "value": 8461213.333333334,
+                "unit": "currency",
+                "display": "$8.5M",
+                "source": "CALC:business_case.cumulative_benefit_horizon.low"
+              }
+            ]
+          },
+          {
+            "text": "The lost-sales basis is unresolved; returns use the retail basis only and will be recalculated at Gate 1 once Finance confirms it.",
+            "claim_ids": [
+              "CL-087"
+            ],
+            "numbers": []
+          }
+        ],
+        "chart": null,
+        "table": null,
+        "cards": []
+      },
+      "callouts": [
+        {
+          "kind": "assumption",
+          "text": "Cost lines are our assumptions; the $8M cap is assumed to cover both capex and opex."
+        },
+        {
+          "kind": "client_ask",
+          "text": "Confirm the cap covers capex and opex, and whether lost sales are retail value or margin."
+        }
+      ],
+      "footnote": "Source: Value model (computed); Client RFP.",
+      "evidence_ids": [
+        "EV-031"
+      ],
+      "claim_ids": [
+        "CL-087",
+        "CL-088",
+        "CL-089",
+        "CL-090"
+      ],
+      "requirement_ids": [
+        "R-07",
+        "R-12",
+        "R-09"
+      ],
+      "speaker_notes": "One cost baseline of $7.59M including contingency sits under the cap with $410k unallocated. The low case barely covers cost over 36 months, which is why funding is released in tranches."
+    },
+    {
+      "id": "SL-12",
+      "order": 12,
+      "archetype": "roadmap",
+      "section": "Roadmap",
+      "action_title": "Quick wins first, then scale only through gates at months 6, 12 and 24",
+      "left": {
+        "kind": "table",
+        "heading": "Four phases, three funding gates",
+        "bullets": [],
+        "chart": null,
+        "table": {
+          "headers": [
+            "Phase",
+            "Months",
+            "Initiatives",
+            "Gate"
+          ],
+          "rows": [
+            [
+              "Mobilise",
+              "1-3",
+              "KPI definitions, maturity scoring, ~20 pilot stores",
+              "Definitions and baselines signed off by month 2"
+            ],
+            [
+              "Quick wins",
+              "3-6",
+              "Markdown/expiry, hotspot resets, shrink control",
+              "Gate 1, month 6: pilot gain vs controls, no breach"
+            ],
+            [
+              "Foundation",
+              "4-12",
+              "Integration, data quality, fresh-forecast pilot",
+              "Gate 2, month 12: accuracy up, availability stable"
+            ],
+            [
+              "Scale",
+              "12-30",
+              "Fresh waves, promo, private label, inventory",
+              "Gate 3, month 24: run-rate vs base case"
+            ]
+          ],
+          "rag_column": -1
+        },
+        "cards": []
+      },
+      "right": {
+        "kind": "bullets",
+        "heading": "Milestones and decisions",
+        "bullets": [
+          {
+            "text": "Pilots start in month 3 (markdown, hotspot resets) and month 5 (shrink), all in data-mature stores.",
+            "claim_ids": [
+              "CL-079",
+              "CL-080",
+              "CL-085"
+            ],
+            "numbers": []
+          },
+          {
+            "text": "Booked benefit by month 6 is small: $140k-$429k, a leading indicator measured against matched controls, not the full prize.",
+            "claim_ids": [
+              "CL-091"
+            ],
+            "numbers": [
+              {
+                "value": 139562.5,
+                "unit": "currency",
+                "display": "$140k",
+                "source": "CALC:business_case.benefit_by_ttv_month.low"
+              },
+              {
+                "value": 428604.1666666666,
+                "unit": "currency",
+                "display": "$429k",
+                "source": "CALC:business_case.benefit_by_ttv_month.high"
+              }
+            ]
+          },
+          {
+            "text": "Gate 1 also requires availability, food safety and fill rate at or above baseline floors, with no breach.",
+            "claim_ids": [
+              "CL-091"
+            ],
+            "numbers": []
+          },
+          {
+            "text": "Fresh scale-up and inventory cuts start only after Gate 2 shows stable availability.",
+            "claim_ids": [
+              "CL-087"
+            ],
+            "numbers": []
+          },
+          {
+            "text": "Month 3: board adopts re-based targets in a decision separate from funding; supplier OTD target is set only once measured.",
+            "claim_ids": [
+              "CL-100"
+            ],
+            "numbers": []
+          }
+        ],
+        "chart": null,
+        "table": null,
+        "cards": []
+      },
+      "callouts": [
+        {
+          "kind": "client_ask",
+          "text": "Sign off KPI definitions, baselines and data access by month 2 to protect the month 6 test."
+        },
+        {
+          "kind": "assumption",
+          "text": "Month-6 range is a modelled estimate; the fresh-forecast pilot is excluded from the month-6 test."
+        }
+      ],
+      "footnote": "Source: Client RFP; Value model (computed); roadmap plan.",
+      "evidence_ids": [],
+      "claim_ids": [
+        "CL-079",
+        "CL-080",
+        "CL-085",
+        "CL-087",
+        "CL-091",
+        "CL-100"
+      ],
+      "requirement_ids": [
+        "R-07",
+        "R-13",
+        "R-15"
+      ],
+      "speaker_notes": "Quick wins sit inside the six-month window and each later release is tied to gate evidence. Strongest caveat: month-6 benefit is small and is a leading indicator only."
+    },
+    {
+      "id": "SL-13",
+      "order": 13,
+      "archetype": "risks",
+      "section": "Risks",
+      "action_title": "Hard guardrails with owners and tested rollback protect availability, food safety and service",
+      "left": {
+        "kind": "table",
+        "heading": "Key risks and mitigations",
+        "bullets": [],
+        "chart": null,
+        "table": {
+          "headers": [
+            "Risk",
+            "Likelihood",
+            "Impact",
+            "Mitigation (owner)"
+          ],
+          "rows": [
+            [
+              "Poor data outside mature stores",
+              "High",
+              "High",
+              "Maturity-gated waves (head of data)"
+            ],
+            [
+              "Staff override new orders and rules",
+              "Medium",
+              "High",
+              "Champions, override tracking (COO)"
+            ],
+            [
+              "Cuts harm availability or food safety",
+              "Medium",
+              "High",
+              "Auto rollback, weekly audits (supply chain)"
+            ],
+            [
+              "Benefits short or double counted",
+              "Medium",
+              "High",
+              "Single ledger, Finance sign-off (Finance)"
+            ],
+            [
+              "Pilot benefit unmeasurable by month 6",
+              "Medium",
+              "High",
+              "Freeze baselines by month 2 (CFO)"
+            ],
+            [
+              "Costs exceed cap",
+              "Medium",
+              "Medium",
+              "Fixed-scope SaaS, descope (programme)"
+            ],
+            [
+              "Late suppliers do not engage",
+              "High",
+              "Medium",
+              "Top 20-30 suppliers (procurement)"
+            ]
+          ],
+          "rag_column": -1
+        },
+        "cards": []
+      },
+      "right": {
+        "kind": "bullets",
+        "heading": "Guardrails and the ask",
+        "bullets": [
+          {
+            "text": "Floors sit at baseline for availability (hotspot and non-hotspot), food safety and fill rate, each with a named owner and weekly measurement.",
+            "claim_ids": [
+              "CL-091"
+            ],
+            "numbers": []
+          },
+          {
+            "text": "A breach triggers pause and rollback; a tested restoration procedure is required before each wave.",
+            "claim_ids": [
+              "CL-087"
+            ],
+            "numbers": []
+          },
+          {
+            "text": "In the low case, ROI is 0.1x, so returns are thin and no benefit is booked until measured in one ledger.",
+            "claim_ids": [
+              "CL-090"
+            ],
+            "numbers": [
+              {
+                "value": 0.11478436539306112,
+                "unit": "ratio",
+                "display": "0.1x",
+                "source": "CALC:business_case.roi_horizon.low"
+              }
+            ]
+          },
+          {
+            "text": "Headroom under the cap is only $410k beyond contingency already included.",
+            "claim_ids": [
+              "CL-089"
+            ],
+            "numbers": [
+              {
+                "value": 410000.0,
+                "unit": "currency",
+                "display": "$410k",
+                "source": "CALC:business_case.budget_headroom"
+              }
+            ]
+          },
+          {
+            "text": "Decision asked: adopt floors and automatic rollback as conditions of every wave.",
+            "claim_ids": [
+              "CL-089"
+            ],
+            "numbers": []
+          }
+        ],
+        "chart": null,
+        "table": null,
+        "cards": []
+      },
+      "callouts": [
+        {
+          "kind": "risk",
+          "text": "Supplier lever rests on an assumption; no supplier benefit is booked until measured."
+        },
+        {
+          "kind": "assumption",
+          "text": "Some figures are modelled estimates or our recommendations resting on stated assumptions (see Assumptions & data gaps)."
+        }
+      ],
+      "footnote": "Source: Value model (computed); programme risk register.",
+      "evidence_ids": [],
+      "claim_ids": [
+        "CL-087",
+        "CL-089",
+        "CL-090",
+        "CL-091"
+      ],
+      "requirement_ids": [
+        "R-16",
+        "R-07",
+        "R-15",
+        "R-17"
+      ],
+      "speaker_notes": "Every wave carries baseline floors, owners and rollback triggers. Strongest caveat: low-case returns are thin, so expansion is gated."
+    },
+    {
+      "id": "SL-14",
+      "order": 14,
+      "archetype": "two_text",
+      "section": "Assumptions and data gaps",
+      "action_title": "Supplier OTD, shrink, promo levers and lost-sales basis remain assumptions to validate",
+      "left": {
+        "kind": "bullets",
+        "heading": "What rests on assumptions",
+        "bullets": [
+          {
+            "text": "Supplier, private-label and shrink levers rest on assumptions, not evidence; inventory release is also assumption-based.",
+            "claim_ids": [
+              "CL-082",
+              "CL-083",
+              "CL-084",
+              "CL-085"
+            ],
+            "numbers": []
+          },
+          {
+            "text": "Private-label and forecasting benchmarks are vendor-reported and used at the high case only.",
+            "claim_ids": [
+              "CL-084",
+              "CL-086"
+            ],
+            "numbers": []
+          },
+          {
+            "text": "Lost sales are taken at retail value and converted once at 25% margin; the margin-dollar case is unquantified until Finance confirms.",
+            "claim_ids": [
+              "CL-087"
+            ],
+            "numbers": [
+              {
+                "value": 25.0,
+                "unit": "pct",
+                "display": "25%",
+                "source": "K-02"
+              }
+            ]
+          },
+          {
+            "text": "Modelled run-rate benefit is $4M-$12.6M against $7.6M cost; a modelled scenario, with thin low-case returns.",
+            "claim_ids": [
+              "CL-087",
+              "CL-089"
+            ],
+            "numbers": [
+              {
+                "value": 3950860.0,
+                "unit": "currency",
+                "display": "$4M",
+                "source": "CALC:business_case.annual_run_rate_total.low"
+              },
+              {
+                "value": 12581000.0,
+                "unit": "currency",
+                "display": "$12.6M",
+                "source": "CALC:business_case.annual_run_rate_total.high"
+              },
+              {
+                "value": 7590000.0,
+                "unit": "currency",
+                "display": "$7.6M",
+                "source": "CALC:business_case.costs_total"
+              }
+            ]
+          }
+        ],
+        "chart": null,
+        "table": null,
+        "cards": []
+      },
+      "right": {
+        "kind": "bullets",
+        "heading": "Undefined items Horizon must confirm",
+        "bullets": [
+          {
+            "text": "Formulas for forecast accuracy, availability, supplier OTD and lost sales need agreeing.",
+            "claim_ids": [
+              "CL-098",
+              "CL-099",
+              "CL-100"
+            ],
+            "numbers": []
+          },
+          {
+            "text": "Whether the $8M cap covers capex and opex is assumed, not confirmed.",
+            "claim_ids": [
+              "CL-089"
+            ],
+            "numbers": [
+              {
+                "value": 8000000.0,
+                "unit": "currency",
+                "display": "$8M",
+                "source": "C-01"
+              }
+            ]
+          },
+          {
+            "text": "Margin base and inventory days are unclear because COGS was not provided.",
+            "claim_ids": [
+              "CL-094",
+              "CL-097"
+            ],
+            "numbers": []
+          },
+          {
+            "text": "Supplier OTD is undeterminable until defined and baselined by supplier.",
+            "claim_ids": [
+              "CL-100"
+            ],
+            "numbers": []
+          }
+        ],
+        "chart": null,
+        "table": null,
+        "cards": []
+      },
+      "callouts": [
+        {
+          "kind": "assumption",
+          "text": "Shrink and supplier benefits are booked only once measured."
+        },
+        {
+          "kind": "data_gap",
+          "text": "Definitions and lost-sales basis need client sign-off."
+        }
+      ],
+      "footnote": "Source: Value model (computed); Client RFP.",
+      "evidence_ids": [],
+      "claim_ids": [
+        "CL-082",
+        "CL-083",
+        "CL-084",
+        "CL-085",
+        "CL-086",
+        "CL-087",
+        "CL-089",
+        "CL-094",
+        "CL-097",
+        "CL-098",
+        "CL-099",
+        "CL-100"
+      ],
+      "requirement_ids": [
+        "R-09",
+        "R-11",
+        "R-17"
+      ],
+      "speaker_notes": "Several levers rest on assumptions and vendor figures. Strongest caveat: the lost-sales basis is unresolved and must be confirmed before ROI is final."
+    },
+    {
+      "id": "SL-15",
+      "order": 15,
+      "archetype": "two_text",
+      "section": "Decision and next steps",
+      "action_title": "By month 2, confirm cap scope, KPI definitions, data access and ledger owners",
+      "left": {
+        "kind": "bullets",
+        "heading": "Decisions we ask of Horizon",
+        "bullets": [
+          {
+            "text": "Release tranche 1 only, for mobilisation and pilots through Gate 1; the rest of the envelope stays unauthorised until Gate 1.",
+            "claim_ids": [
+              "CL-089",
+              "CL-091"
+            ],
+            "numbers": []
+          },
+          {
+            "text": "Confirm the $8M cap covers both capex and opex.",
+            "claim_ids": [
+              "CL-089"
+            ],
+            "numbers": [
+              {
+                "value": 8000000.0,
+                "unit": "currency",
+                "display": "$8M",
+                "source": "C-01"
+              }
+            ]
+          },
+          {
+            "text": "Sign off definitions of forecast accuracy, availability, supplier OTD and lost sales (retail or margin).",
+            "claim_ids": [
+              "CL-100"
+            ],
+            "numbers": []
+          },
+          {
+            "text": "Provide store-level sales, stock, waste and supplier data to pick wave-1 pilots by month 2.",
+            "claim_ids": [
+              "CL-004",
+              "CL-006"
+            ],
+            "numbers": []
+          },
+          {
+            "text": "Name Finance owners for one benefit ledger; the COO sponsor and CFO can stop the next tranche.",
+            "claim_ids": [
+              "CL-087"
+            ],
+            "numbers": []
+          }
+        ],
+        "chart": null,
+        "table": null,
+        "cards": []
+      },
+      "right": {
+        "kind": "bullets",
+        "heading": "What follows",
+        "bullets": [
+          {
+            "text": "Month 3: board adopts re-based committed and stretch targets, a decision separate from funding.",
+            "claim_ids": [
+              "CL-093",
+              "CL-094",
+              "CL-095",
+              "CL-096",
+              "CL-097",
+              "CL-098",
+              "CL-099"
+            ],
+            "numbers": []
+          },
+          {
+            "text": "Returns depend on operating assumptions and gate evidence, not on target approval.",
+            "claim_ids": [
+              "CL-087"
+            ],
+            "numbers": []
+          },
+          {
+            "text": "Supplier OTD target is set only once measured by supplier.",
+            "claim_ids": [
+              "CL-100"
+            ],
+            "numbers": []
+          },
+          {
+            "text": "Months 3-6: pilots run against control stores; Gate 1 at month 6 releases the next tranche.",
+            "claim_ids": [
+              "CL-091"
+            ],
+            "numbers": []
+          }
+        ],
+        "chart": null,
+        "table": null,
+        "cards": []
+      },
+      "callouts": [
+        {
+          "kind": "client_ask",
+          "text": "Four confirmations by month 2 keep the month 6 test achievable."
+        },
+        {
+          "kind": "assumption",
+          "text": "Some figures are modelled estimates or our recommendations resting on stated assumptions (see Assumptions & data gaps)."
+        }
+      ],
+      "footnote": "Source: Client RFP; Value model (computed).",
+      "evidence_ids": [],
+      "claim_ids": [
+        "CL-004",
+        "CL-006",
+        "CL-087",
+        "CL-089",
+        "CL-091",
+        "CL-093",
+        "CL-094",
+        "CL-095",
+        "CL-096",
+        "CL-097",
+        "CL-098",
+        "CL-099",
+        "CL-100"
+      ],
+      "requirement_ids": [
+        "R-07",
+        "R-10",
+        "R-12",
+        "R-17"
+      ],
+      "speaker_notes": "One resolution: release tranche 1 and confirm four inputs by month 2. Strongest caveat: tranche size is assumed and to be confirmed in the monthly schedule."
+    },
+    {
+      "id": "SL-16",
+      "order": 16,
+      "archetype": "two_text",
+      "section": "Open issues",
+      "action_title": "Open issues our internal review could not close, which we will resolve with you in the diagnostic",
+      "left": {
+        "kind": "bullets",
+        "heading": "Blocking issues",
+        "bullets": [
+          {
+            "text": "[blocker] SL-03: ID resolution: SL-03: chart 'Pool baseline vs low-case lever run-rate' data_source 'CALC:' does not resolve",
+            "claim_ids": [],
+            "numbers": []
+          },
+          {
+            "text": "[blocker] SL-11: the value-model assumptions still state $7.99M including contingency, while SL-11 and COST-01–07 use $7.59M, rounded to $7.6M.",
+            "claim_ids": [],
+            "numbers": []
+          },
+          {
+            "text": "[blocker] SL-09: the $256,823 base estimate still reproduces from programme-level run rates with approximately $75k of fresh forecasting and $2.7k of promo availability…",
+            "claim_ids": [],
+            "numbers": []
+          },
+          {
+            "text": "[blocker] SL-09: The slide still attributes the $257k base case to about 20 stores without an eligible pilot baseline.",
+            "claim_ids": [],
+            "numbers": []
+          },
+          {
+            "text": "[blocker] SL-11: The value-model assumptions still say '$7.99M over 3 years incl.",
+            "claim_ids": [],
+            "numbers": []
+          }
+        ],
+        "chart": null,
+        "table": null,
+        "cards": []
+      },
+      "right": {
+        "kind": "bullets",
+        "heading": "Major issues",
+        "bullets": [
+          {
+            "text": "[major] SL-01: unbound number '$4M' in deck.title",
+            "claim_ids": [],
+            "numbers": []
+          },
+          {
+            "text": "[major] SL-02: unbound number '+0.3 pts' in right.table[6][2]; SL-02: unbound number '+0.5 pts' in right.table[6][2]",
+            "claim_ids": [],
+            "numbers": []
+          },
+          {
+            "text": "[major] SL-04: benchmark CL-055 rests on neither a T1/T2 source nor 2 independent publishers and the slide does not disclose it (no 'vendor_reported' callout); SL-04…",
+            "claim_ids": [],
+            "numbers": []
+          },
+          {
+            "text": "[major] POOL-LOST: the value-model narrative still instructs readers that if lost sales are measured at margin, 'the benefit would be about 4x smaller.' Applying 25% to an…",
+            "claim_ids": [],
+            "numbers": []
+          },
+          {
+            "text": "[major] SL-10: the headline return is described as 'netted across pools' and includes $600k of base shrink benefit, but the slide provides neither the Finance mapping that…",
+            "claim_ids": [],
+            "numbers": []
+          }
+        ],
+        "chart": null,
+        "table": null,
+        "cards": []
+      },
+      "callouts": [
+        {
+          "kind": "data_gap",
+          "text": "Raised by the Engagement Lead & QA review; carried forward rather than hidden"
+        }
+      ],
+      "footnote": "Source: internal QA objection ledger",
+      "evidence_ids": [],
+      "claim_ids": [],
+      "requirement_ids": [],
+      "speaker_notes": "OBJ-02-01 (deterministic, logic): ID resolution: SL-03: chart 'Pool baseline vs low-case lever run-rate' data_source 'CALC:' does not resolve | fix: Remove or correct references to ids that do not exist; cite only accepted evidence, real requirements and catalogued CALC paths.\nOBJ-02-02 (deterministic, logic): Number binding: SL-01: unbound number '$4M' in deck.title | fix: Bind every number on the slide to a NumberRef (evidence id, KPI/constraint id or CALC path) or remove it.\nOBJ-02-03 (deterministic, logic): Number binding: SL-02: unbound number '+0.3 pts' in right.table[6][2]; SL-02: unbound number '+0.5 pts' in right.table[6][2] | fix: Bind every number on the slide to a NumberRef (evidence id, KPI/constraint id or CALC path) or remove it.\nOBJ-02-04 (deterministic, clarity): Source quality: SL-04: benchmark CL-055 rests on neither a T1/T2 source nor 2 independent publishers and the slide does not disclose it (no 'vendor_reported' callout); SL-04: benchmark CL-055 is vendor-reported only but the slide has no 'vendor_reported' callout; SL-04: '29%' uses vendor evidence EV-047 without a 'vendor_reported' callout | fix: Back benchmarks with T1/T2 or two independent sources; label vendor-reported figures with a callout.\nOBJ-02-05 (partner, logic): Not resolved: the value-model assumptions still state $7.99M including contingency, while SL-11 and COST-01–07 use $7.59M, rounded to $7.6M. That is $10k versus $410k of cap headroom. The annual chart alone also cannot substantiate month-17 payback. | fix: Use one approved 36-month schedule across the pack. If the itemised schedule is approved, show $6.59M before contingency, $1.00M included contingency and $410k unallocated headroom; correct the $7.99M statement and tie ROI, payback and tranche limits to that same schedule at monthly resolution.\nOBJ-02-06 (partner, evidence): Not resolved: the $256,823 base estimate still reproduces from programme-level run rates with approximately $75k of fresh forecasting and $2.7k of promo availability included, although SL-09 explicitly excludes both. The three named levers reproduce only about $179k before any adjustment for the roughly 20 pilot stores. The chart therefore does not substantiate the six-month benefit for the proposed pilot. | fix: Rebuild low, base and high from eligible store, category and SKU baselines, with each included lever's go-live date, ramp and month-six contribution. Reconcile the shrink start across SL-06, SL-09 and the model. Separate operational gains against controls from realised dollars; until a pilot-based estimate exists, withdraw the range from the board headline.\nOBJ-02-07 (partner, logic): Not resolved: the value-model narrative still instructs readers that if lost sales are measured at margin, 'the benefit would be about 4x smaller.' Applying 25% to an already-margined figure would double-convert it. SL-07 also qualifies only the revenue stretch, although the committed revenue range depends on the same retail-value assumption. | fix: Delete the fourfold claim from the source model. Show the retail-value conversion once, qualify both committed and stretch revenue targets on that basis, and keep the alternative revenue, profit, ROI and payback unquantified until Finance confirms the pool definition and applicable recovery rates.\nOBJ-02-08 (partner, double_count): Not resolved: the headline return is described as 'netted across pools' and includes $600k of base shrink benefit, but the slide provides neither the Finance mapping that establishes POOL-MD as incremental to POOL-WASTE nor the returns excluding POOL-MD. Applying levers to a remaining balance within a pool does not establish that the underlying ledgers are mutually exclusive. | fix: Show the case excluding LV-08 alongside the conditional inclusive case, including 36-month benefit, ROI and payback. Have Finance own a worked allocation for a markdown sale, an expiry write-off and receiving shrink, including the discount cost and the rule for events that cannot yet be assigned uniquely.\nOBJ-02-09 (partner, clarity): Not resolved: 'Release tranche 1 only' gives no dollar cap or approval timing, while SL-02 still says 'Fund $7.6M' and makes the return conditional on re-basing targets. The board cannot tell how much it is authorising now, and the value model shows no financial dependency on target approval. | fix: Put the same resolution on SL-02 and SL-15: approval timing, a capped amount through Gate 1, the unauthorised balance, and client owners and time commitments for the first 90 days. State the evidence required for later releases. Keep the month-three target decision separate and tie returns to operating assumptions and gate evidence.\nOBJ-02-10 (partner, evidence): Not resolved: SL-04 calls +0.3 to +0.5 points 'committed' and +1.0 point 'stretch' without showing which modelled benefits qualify as gross profit, how recovered sales change the denominator, or how the ranges follow from those inputs. SL-14 confirms that the margin base is still unclear. | fix: Show a month-36 bridge from baseline sales and gross profit to revised sales and gross profit, with each eligible non-overlapping benefit identified once. Until Finance confirms the accounting basis, present the range as provisional planning guidance rather than a committed target.\nOBJ-02-11 (partner, evidence): Not resolved: the US POS estimate and UK audit are still isolated comparisons rather than the requested verified cross-market benchmark set, and SL-07 still rules out 97% availability 'since' it exceeds the 94.3% US average. SL-04 says its verdict rests on programme reach but does not show how that reach produces 92% or 94%. | fix: Show a compact cross-market panel with verified source, year, sample or segment, metric definition and transfer limits; flag gaps rather than supplying unsupported details. Keep vendor margin evidence visibly labelled as context. Support the availability targets with a Horizon cohort and rollout bridge, or label them provisional, and remove the average-as-ceiling argument from SL-07.\nOBJ-02-12 (partner, constraint): Not resolved: SL-13 says each floor has 'a named owner' and that a breach triggers rollback, but does not assign an accountable role to each measured floor or identify who declares a breach and executes restoration. The combined supply-chain mitigation row is not a per-metric operating instruction. | fix: Publish a per-wave control table with the accountable role, baseline and observation window, stop trigger and rollback executor for availability by cohort, food safety and fill rate. Make clear which food-safety breaches stop work immediately rather than waiting for weekly review.\nOBJ-02-13 (partner, evidence): Not resolved: the chart's 'CALC:' source is unusable, and the chart visually pairs a $30M lost-sales pool of unconfirmed basis with a $600k gross-profit benefit. The shared dollar axis can read as a direct capture comparison even though the lever figure is after the 25% conversion. | fix: Bind each series to its actual baseline or waterfall entry. Separate retail-value recovery from gross-profit benefit, or show the conversion explicitly and label the $30M basis as provisional so the two amounts cannot be read as like-for-like.\nOBJ-02-14 (partner, overpromise): Not resolved: SL-05 still says fresh forecasts 'fix the shared root cause' and 'attack the shared root cause,' although no Horizon analysis has established that forecast error is the common cause of waste and stockouts. | fix: Retitle SL-05 as a test of the shared-cause hypothesis and make rollout contingent on the diagnostic distinguishing forecast error from replenishment settings, stock-record error, supplier delays and shelf execution.\nOBJ-02-15 (ceo, overpromise): Not resolved: The slide still attributes the $257k base case to about 20 stores without an eligible pilot baseline. The displayed $256,823 can be reproduced from programme-wide run rates and linear ramps, including about $77.7k from fresh forecasts and promo availability, which the slide now expressly excludes. The three named levers reproduce only about $179k on that same programme-wide basis, before any pilot-footprint adjustment. | fix: Replace the month-six range everywhere with a Finance-reproducible calculation by included lever, using eligible pilot-store and SKU baselines, live weeks and ramp assumptions. If those inputs are not available, withdraw the dollar range and make the matched-control measurement plan and minimum detectable gain explicit pre-launch conditions.\nOBJ-02-16 (ceo, logic): Not resolved: The value-model assumptions still say '$7.99M over 3 years incl. contingency', while the itemised schedule supporting the board slide totals $7.59M. Those figures leave $10k and $410k of cap headroom respectively. The board cannot rely on the stated funding room while both totals remain in the papers. | fix: Publish one Finance-approved 36-month cost baseline throughout: pre-contingency cost, included contingency and unallocated headroom. Tie the first tranche, later releases, ROI and payback to that same schedule.\nOBJ-02-17 (ceo, logic): Not resolved: The underlying value model still states that if lost sales are measured at margin, 'the benefit would be about 4x smaller.' At unchanged recovery rates, $7.23M already expressed in recovered margin dollars would not be multiplied by 25% again. The model note gives Finance the wrong direction for the sensitivity. | fix: Remove the fourfold-downside statement from the underlying model. Leave the margin-dollar case unquantified until Finance confirms the pool definition and applicable recovery rates; make both revenue recommendations explicitly conditional on a confirmed retail-value basis or a separately supported revenue conversion.\nOBJ-02-18 (ceo, double_count): Not resolved: The headline is still described as 'netted across pools' and includes LV-08, although the $5M non-waste pool has not been shown to exclude shrink already in POOL-WASTE. The slide calls for returns excluding the shrink pool but does not show them. With low-case returns already close to cost, that omission matters to the funding decision. | fix: Show run-rate, 36-month benefit and ROI excluding POOL-MD until Finance verifies it; label the inclusive case as conditional. Include a Finance-owned attribution rule with worked examples for a discounted sale net of the discount, an expiry write-off and receiving shrink.\nOBJ-02-19 (ceo, clarity): Not resolved: 'Release tranche 1 only' gives me no dollar cap to put in a board resolution. SL-02 still says 'Fund $7.6M' and conditions the return on re-basing targets, while SL-15 separates target approval from both funding and the economics. The first-90-day client roles also have no stated time commitments. | fix: Put the same resolution on SL-02 and SL-15: approval timing, maximum dollars and scope through Gate 1, remaining unauthorised envelope, and who can release or stop further funding on what evidence. Specify client role and time commitments for the first 90 days. Keep the month-three target decision separate from funding and operating economics.\nOBJ-02-20 (ceo, constraint): Not resolved: The slide says each floor has 'a named owner' and that a breach triggers rollback, but it does not assign each metric to an accountable role or say who executes restoration. SL-12's Gate 2 lists accuracy and availability without explicitly carrying forward the food-safety and service tests. I should not have to infer what can stop an inventory or ordering change. | fix: Set out the metric owner, cohort, baseline, monitoring cadence, breach trigger and rollback executor for availability, fill rate and food safety. Make all three no-harm tests explicit at every release and require a documented restoration test before each wave.\nOBJ-02-21 (ceo, evidence): Not resolved: The proposed +0.3 to +0.5 point commitment and +1.0 point stretch still have no bridge from the lever economics to Horizon's gross profit. At about $507.2M of base-case sales, a 0.5-point lift is about $2.54M above gross profit at the existing 25% rate. Base-case waste savings and private-label margin alone total about $5M before checking what qualifies or what offsets apply. I cannot tell which dollars Finance is expected to recognise in this KPI. | fix: Show a month-36 gross-margin bridge from baseline sales and gross profit to scenario sales and gross profit. Include only eligible, non-overlapping effects and identify any offsets or excluded items. Until Finance reconciles it, label the range a planning assumption, not a commitment.\nOBJ-02-22 (ceo, evidence): Not resolved: The promised verified cross-market comparison is still missing. SL-04 gives US and UK availability snapshots and one vendor-reported margin reference, without the sample and measurement detail needed to compare them with Horizon. SL-07 still says 97% is unrealistic 'since' it exceeds the historical US average, which contradicts SL-04's stated use of that average as context. | fix: Show a compact benchmark comparison with source, verified year and sample where available, geography, segment, metric basis and transfer limits. Flag gaps rather than implying comparability. On both slides, base the 97% verdict on what the proposed programme can substantiate, not on exceeding an average.\nOBJ-02-23 (ceo, evidence): Not resolved: SL-05 still says the recommended moves 'fix the shared root cause.' The diagnostic has not established that there is one shared cause, or that the proposed fresh-forecast intervention addresses the principal cause of stockouts. | fix: Make SL-05 conditional on the diagnostic findings. State how results by store and category will determine whether forecasting, replenishment settings, stock records, supplier performance or shelf execution should be addressed first.\nOBJ-02-24 (ceo, logic): The inventory model starts LV-06 in month 8, but SL-05 and SL-12 put inventory scale-up and cuts after the month-12 gate. Without a split between any non-cut preparatory work and actual inventory release, the cash timing assumes action before the availability safeguard allows it. | fix: Distinguish early analysis or stock transfers from actions that reduce inventory. Align the cash-release ramp to the first authorised reduction after Gate 2 and show when the one-off cash is expected, separately from ROI."
+    }
+  ]
+}

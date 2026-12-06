@@ -1,0 +1,449 @@
+{
+  "client": {
+    "name": "Horizon Retail Group",
+    "industry": "Grocery retail",
+    "size_facts": [
+      "150 stores",
+      "4 DCs",
+      "25,000 SKUs",
+      "450 suppliers",
+      "Annual revenue $500M"
+    ],
+    "problem_statement": "Weak forecasts, stockouts and waste are eroding profit.",
+    "currency": "USD"
+  },
+  "deliverable": {
+    "format": "executive slide deck",
+    "slide_min": 10,
+    "slide_max": 15,
+    "aspect": "16:9",
+    "layout_rules": [
+      "two columns per slide"
+    ],
+    "required_sections": [
+      "Business case: benefits, costs, ROI, risks, roadmap"
+    ],
+    "other": [
+      "evidence-backed",
+      "assumptions and data gaps flagged",
+      "honest view of which targets are realistic"
+    ],
+    "source_quote": "A 10–15 slide executive deck (16:9, two columns per slide):"
+  },
+  "kpis": [
+    {
+      "id": "K-01",
+      "name": "Annual revenue",
+      "unit": "currency",
+      "currency": "USD",
+      "baseline": 500000000.0,
+      "target": 575000000.0,
+      "direction": "up",
+      "horizon_months": 36,
+      "target_is_relative_pct": false,
+      "source_quote": "Annual revenue $500M $575M +15%"
+    },
+    {
+      "id": "K-02",
+      "name": "Gross margin",
+      "unit": "pct",
+      "currency": "",
+      "baseline": 25.0,
+      "target": 30.0,
+      "direction": "up",
+      "horizon_months": 36,
+      "target_is_relative_pct": false,
+      "source_quote": "Gross margin 25% 30% +5 pts"
+    },
+    {
+      "id": "K-03",
+      "name": "Product wastage",
+      "unit": "currency",
+      "currency": "USD",
+      "baseline": 15000000.0,
+      "target": 7500000.0,
+      "direction": "down",
+      "horizon_months": 36,
+      "target_is_relative_pct": false,
+      "source_quote": "Product wastage $15M $7.5M −50%"
+    },
+    {
+      "id": "K-04",
+      "name": "Lost sales (stockouts)",
+      "unit": "currency",
+      "currency": "USD",
+      "baseline": 30000000.0,
+      "target": 12000000.0,
+      "direction": "down",
+      "horizon_months": 36,
+      "target_is_relative_pct": false,
+      "source_quote": "Lost sales (stockouts) $30M $12M −60%"
+    },
+    {
+      "id": "K-05",
+      "name": "Average inventory",
+      "unit": "currency",
+      "currency": "USD",
+      "baseline": 65000000.0,
+      "target": 48750000.0,
+      "direction": "down",
+      "horizon_months": 36,
+      "target_is_relative_pct": false,
+      "source_quote": "Average inventory $65M $48.75M −25%"
+    },
+    {
+      "id": "K-06",
+      "name": "Forecast accuracy",
+      "unit": "pct",
+      "currency": "",
+      "baseline": 65.0,
+      "target": 85.0,
+      "direction": "up",
+      "horizon_months": 36,
+      "target_is_relative_pct": false,
+      "source_quote": "Forecast accuracy 65% 85%+ +20 pts"
+    },
+    {
+      "id": "K-07",
+      "name": "On-shelf availability",
+      "unit": "pct",
+      "currency": "",
+      "baseline": 88.0,
+      "target": 97.0,
+      "direction": "up",
+      "horizon_months": 36,
+      "target_is_relative_pct": false,
+      "source_quote": "On-shelf availability 88% 97% +9 pts"
+    },
+    {
+      "id": "K-08",
+      "name": "Supplier on-time delivery",
+      "unit": "pct",
+      "currency": "",
+      "baseline": 78.0,
+      "target": 95.0,
+      "direction": "up",
+      "horizon_months": 36,
+      "target_is_relative_pct": false,
+      "source_quote": "Supplier on-time delivery 78% 95% +17 pts"
+    }
+  ],
+  "constraints": [
+    {
+      "id": "C-01",
+      "kind": "budget_cap",
+      "text": "Total investment must not exceed $8M over three years",
+      "amount": 8000000.0,
+      "currency": "USD",
+      "period_months": 36,
+      "months": null,
+      "solution": "",
+      "metric": "",
+      "threshold": null,
+      "rule": "",
+      "is_ambiguous": false,
+      "ambiguity_note": "",
+      "source_quote": "≤ $8M total investment over three years"
+    },
+    {
+      "id": "C-02",
+      "kind": "time_to_value",
+      "text": "Measurable benefits must appear within six months",
+      "amount": null,
+      "currency": "",
+      "period_months": null,
+      "months": 6,
+      "solution": "",
+      "metric": "",
+      "threshold": null,
+      "rule": "",
+      "is_ambiguous": false,
+      "ambiguity_note": "",
+      "source_quote": "Measurable benefits within six months"
+    },
+    {
+      "id": "C-03",
+      "kind": "excluded_solution",
+      "text": "No ERP or POS replacement",
+      "amount": null,
+      "currency": "",
+      "period_months": null,
+      "months": null,
+      "solution": "ERP or POS replacement",
+      "metric": "",
+      "threshold": null,
+      "rule": "",
+      "is_ambiguous": false,
+      "ambiguity_note": "",
+      "source_quote": "No ERP or POS replacement"
+    },
+    {
+      "id": "C-04",
+      "kind": "data_condition",
+      "text": "Data and supplier maturity is uneven",
+      "amount": null,
+      "currency": "",
+      "period_months": null,
+      "months": null,
+      "solution": "",
+      "metric": "",
+      "threshold": null,
+      "rule": "Uneven data and supplier maturity limits feasibility",
+      "is_ambiguous": false,
+      "ambiguity_note": "",
+      "source_quote": "Uneven data and supplier maturity"
+    },
+    {
+      "id": "C-05",
+      "kind": "must_not_degrade",
+      "text": "No harm to availability, food safety or service",
+      "amount": null,
+      "currency": "",
+      "period_months": null,
+      "months": null,
+      "solution": "",
+      "metric": "availability, food safety, service",
+      "threshold": null,
+      "rule": "",
+      "is_ambiguous": false,
+      "ambiguity_note": "",
+      "source_quote": "No harm to availability, food safety or service"
+    },
+    {
+      "id": "C-06",
+      "kind": "accounting_rule",
+      "text": "Financial benefits must not be double-counted",
+      "amount": null,
+      "currency": "",
+      "period_months": null,
+      "months": null,
+      "solution": "",
+      "metric": "",
+      "threshold": null,
+      "rule": "No double-counting of financial benefits",
+      "is_ambiguous": false,
+      "ambiguity_note": "",
+      "source_quote": "No double-counting of financial benefits"
+    }
+  ],
+  "scope_areas": [
+    {
+      "id": "S-01",
+      "name": "Diagnostic",
+      "items": [
+        "root causes",
+        "verified global benchmarks"
+      ],
+      "source_quote": "• Diagnostic: root causes, verified global benchmarks"
+    },
+    {
+      "id": "S-02",
+      "name": "Sales growth",
+      "items": [
+        "availability",
+        "assortment",
+        "pricing",
+        "promos"
+      ],
+      "source_quote": "• Sales growth: availability, assortment, pricing, promos"
+    },
+    {
+      "id": "S-03",
+      "name": "Supply & demand",
+      "items": [
+        "forecasting",
+        "replenishment",
+        "suppliers"
+      ],
+      "source_quote": "• Supply & demand: forecasting, replenishment, suppliers"
+    },
+    {
+      "id": "S-04",
+      "name": "Waste & margin",
+      "items": [
+        "expiry",
+        "spoilage",
+        "overstock",
+        "shrinkage"
+      ],
+      "source_quote": "• Waste & margin: expiry, spoilage, overstock, shrinkage"
+    },
+    {
+      "id": "S-05",
+      "name": "Data & AI",
+      "items": [
+        "models",
+        "optimisation",
+        "integration",
+        "governance"
+      ],
+      "source_quote": "• Data & AI: models, optimisation, integration, governance"
+    },
+    {
+      "id": "S-06",
+      "name": "Business case",
+      "items": [
+        "benefits",
+        "costs",
+        "ROI",
+        "risks",
+        "roadmap"
+      ],
+      "source_quote": "• Business case: benefits, costs, ROI, risks, roadmap"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "R-01",
+      "text": "Diagnose root causes",
+      "category": "scope",
+      "scope_area_id": "S-01",
+      "must_have": true,
+      "source_quote": "• Diagnostic: root causes, verified global benchmarks"
+    },
+    {
+      "id": "R-02",
+      "text": "Provide verified global benchmarks",
+      "category": "scope",
+      "scope_area_id": "S-01",
+      "must_have": true,
+      "source_quote": "• Diagnostic: root causes, verified global benchmarks"
+    },
+    {
+      "id": "R-03",
+      "text": "Cover sales growth: availability, assortment, pricing, promos",
+      "category": "scope",
+      "scope_area_id": "S-02",
+      "must_have": true,
+      "source_quote": "• Sales growth: availability, assortment, pricing, promos"
+    },
+    {
+      "id": "R-04",
+      "text": "Cover supply & demand: forecasting, replenishment, suppliers",
+      "category": "scope",
+      "scope_area_id": "S-03",
+      "must_have": true,
+      "source_quote": "• Supply & demand: forecasting, replenishment, suppliers"
+    },
+    {
+      "id": "R-05",
+      "text": "Cover waste & margin: expiry, spoilage, overstock, shrinkage",
+      "category": "scope",
+      "scope_area_id": "S-04",
+      "must_have": true,
+      "source_quote": "• Waste & margin: expiry, spoilage, overstock, shrinkage"
+    },
+    {
+      "id": "R-06",
+      "text": "Cover data & AI: models, optimisation, integration, governance",
+      "category": "scope",
+      "scope_area_id": "S-05",
+      "must_have": true,
+      "source_quote": "• Data & AI: models, optimisation, integration, governance"
+    },
+    {
+      "id": "R-07",
+      "text": "Provide business case: benefits, costs, ROI, risks, roadmap",
+      "category": "scope",
+      "scope_area_id": "S-06",
+      "must_have": true,
+      "source_quote": "• Business case: benefits, costs, ROI, risks, roadmap"
+    },
+    {
+      "id": "R-08",
+      "text": "Deck of 10–15 slides, 16:9, two columns per slide",
+      "category": "deliverable",
+      "scope_area_id": "",
+      "must_have": true,
+      "source_quote": "A 10–15 slide executive deck (16:9, two columns per slide):"
+    },
+    {
+      "id": "R-09",
+      "text": "Deck must be evidence-backed with assumptions and data gaps flagged",
+      "category": "deliverable",
+      "scope_area_id": "",
+      "must_have": true,
+      "source_quote": "evidence-backed, assumptions and data gaps flagged, and an"
+    },
+    {
+      "id": "R-10",
+      "text": "Give an honest view of which targets are realistic",
+      "category": "deliverable",
+      "scope_area_id": "",
+      "must_have": true,
+      "source_quote": "honest view of which targets are realistic."
+    },
+    {
+      "id": "R-11",
+      "text": "Address the 3-year KPI targets (revenue, margin, wastage, lost sales, inventory, forecast accuracy, availability, supplier OTD)",
+      "category": "kpi",
+      "scope_area_id": "",
+      "must_have": true,
+      "source_quote": "KPI Today 3-yr target Change"
+    },
+    {
+      "id": "R-12",
+      "text": "Total investment at most $8M over three years",
+      "category": "constraint",
+      "scope_area_id": "",
+      "must_have": true,
+      "source_quote": "• ≤ $8M total investment over three years"
+    },
+    {
+      "id": "R-13",
+      "text": "Measurable benefits within six months",
+      "category": "constraint",
+      "scope_area_id": "",
+      "must_have": true,
+      "source_quote": "• Measurable benefits within six months"
+    },
+    {
+      "id": "R-14",
+      "text": "No ERP or POS replacement",
+      "category": "constraint",
+      "scope_area_id": "",
+      "must_have": true,
+      "source_quote": "• No ERP or POS replacement"
+    },
+    {
+      "id": "R-15",
+      "text": "Plan must work with uneven data and supplier maturity",
+      "category": "constraint",
+      "scope_area_id": "",
+      "must_have": true,
+      "source_quote": "• Uneven data and supplier maturity"
+    },
+    {
+      "id": "R-16",
+      "text": "No harm to availability, food safety or service",
+      "category": "constraint",
+      "scope_area_id": "",
+      "must_have": true,
+      "source_quote": "• No harm to availability, food safety or service"
+    },
+    {
+      "id": "R-17",
+      "text": "No double-counting of financial benefits",
+      "category": "constraint",
+      "scope_area_id": "",
+      "must_have": true,
+      "source_quote": "• No double-counting of financial benefits"
+    }
+  ],
+  "evaluation_criteria": [],
+  "open_questions": [
+    "No evaluation criteria or weights are stated in the RFP.",
+    "Forecast accuracy, on-shelf availability, supplier on-time delivery and lost sales have no definitions or formulas.",
+    "Forecast accuracy target is '85%+' (open-ended) and the change '+20 pts' is consistent only with exactly 85%.",
+    "Gross margin 25% to 30% is +5 pts, but revenue is +15% and the margin base is not defined, so the profit implication is unclear.",
+    "Lost sales ($30M) vs revenue: unclear whether stockout losses are at retail value or margin, and how they relate to the +15% revenue target.",
+    "Average inventory -25% while availability rises 9 pts and lost sales fall 60%: conflicting pressures; constraint 'no harm to availability' pulls against the inventory target.",
+    "The $8M investment cap over three years versus ambitious targets: no baseline for expected benefits; is the cap capex, opex or both?",
+    "Measurable benefits within six months: 'measurable' is undefined (which KPIs, what threshold).",
+    "Constraint 'uneven data and supplier maturity' is vague: which stores, DCs or suppliers and what degree.",
+    "Double-counting rule: no method given for attributing overlapping benefits (e.g. wastage, lost sales and margin).",
+    "Unspecified timeline for the proposal deadline and start date, and whether benchmark sources must be of a specific type ('verified global benchmarks').",
+    "Revenue +15% from $500M to $575M checks out, wastage -50% and inventory -25% check out; the lost sales -60% checks out ($30M to $12M)."
+  ],
+  "client_changes": []
+}

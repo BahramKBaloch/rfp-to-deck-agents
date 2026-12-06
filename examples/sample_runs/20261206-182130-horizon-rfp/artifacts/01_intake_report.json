@@ -1,0 +1,374 @@
+{
+  "quote_checks": [
+    {
+      "item_id": "DELIVERABLE",
+      "kind": "deliverable",
+      "text": "executive slide deck",
+      "quote": "A 10\u201315 slide executive deck (16:9, two columns per slide):",
+      "match": "exact",
+      "verified": true,
+      "requoted": false
+    },
+    {
+      "item_id": "K-01",
+      "kind": "kpi",
+      "text": "Annual revenue: baseline 500000000.0, target 575000000.0",
+      "quote": "Annual revenue $500M $575M +15%",
+      "match": "exact",
+      "verified": true,
+      "requoted": false
+    },
+    {
+      "item_id": "K-02",
+      "kind": "kpi",
+      "text": "Gross margin: baseline 25.0, target 30.0",
+      "quote": "Gross margin 25% 30% +5 pts",
+      "match": "exact",
+      "verified": true,
+      "requoted": false
+    },
+    {
+      "item_id": "K-03",
+      "kind": "kpi",
+      "text": "Product wastage: baseline 15000000.0, target 7500000.0",
+      "quote": "Product wastage $15M $7.5M \u221250%",
+      "match": "exact",
+      "verified": true,
+      "requoted": false
+    },
+    {
+      "item_id": "K-04",
+      "kind": "kpi",
+      "text": "Lost sales (stockouts): baseline 30000000.0, target 12000000.0",
+      "quote": "Lost sales (stockouts) $30M $12M \u221260%",
+      "match": "exact",
+      "verified": true,
+      "requoted": false
+    },
+    {
+      "item_id": "K-05",
+      "kind": "kpi",
+      "text": "Average inventory: baseline 65000000.0, target 48750000.0",
+      "quote": "Average inventory $65M $48.75M \u221225%",
+      "match": "exact",
+      "verified": true,
+      "requoted": false
+    },
+    {
+      "item_id": "K-06",
+      "kind": "kpi",
+      "text": "Forecast accuracy: baseline 65.0, target 85.0",
+      "quote": "Forecast accuracy 65% 85%+ +20 pts",
+      "match": "exact",
+      "verified": true,
+      "requoted": false
+    },
+    {
+      "item_id": "K-07",
+      "kind": "kpi",
+      "text": "On-shelf availability: baseline 88.0, target 97.0",
+      "quote": "On-shelf availability 88% 97% +9 pts",
+      "match": "exact",
+      "verified": true,
+      "requoted": false
+    },
+    {
+      "item_id": "K-08",
+      "kind": "kpi",
+      "text": "Supplier on-time delivery: baseline 78.0, target 95.0",
+      "quote": "Supplier on-time delivery 78% 95% +17 pts",
+      "match": "exact",
+      "verified": true,
+      "requoted": false
+    },
+    {
+      "item_id": "C-01",
+      "kind": "constraint",
+      "text": "Total investment must not exceed $8M over three years",
+      "quote": "\u2264 $8M total investment over three years",
+      "match": "exact",
+      "verified": true,
+      "requoted": false
+    },
+    {
+      "item_id": "C-02",
+      "kind": "constraint",
+      "text": "Measurable benefits must appear within six months",
+      "quote": "Measurable benefits within six months",
+      "match": "exact",
+      "verified": true,
+      "requoted": false
+    },
+    {
+      "item_id": "C-03",
+      "kind": "constraint",
+      "text": "No ERP or POS replacement",
+      "quote": "No ERP or POS replacement",
+      "match": "exact",
+      "verified": true,
+      "requoted": false
+    },
+    {
+      "item_id": "C-04",
+      "kind": "constraint",
+      "text": "Data and supplier maturity is uneven",
+      "quote": "Uneven data and supplier maturity",
+      "match": "exact",
+      "verified": true,
+      "requoted": false
+    },
+    {
+      "item_id": "C-05",
+      "kind": "constraint",
+      "text": "No harm to availability, food safety or service",
+      "quote": "No harm to availability, food safety or service",
+      "match": "exact",
+      "verified": true,
+      "requoted": false
+    },
+    {
+      "item_id": "C-06",
+      "kind": "constraint",
+      "text": "Financial benefits must not be double-counted",
+      "quote": "No double-counting of financial benefits",
+      "match": "exact",
+      "verified": true,
+      "requoted": false
+    },
+    {
+      "item_id": "S-01",
+      "kind": "scope_area",
+      "text": "Diagnostic: root causes, verified global benchmarks",
+      "quote": "\u2022 Diagnostic: root causes, verified global benchmarks",
+      "match": "exact",
+      "verified": true,
+      "requoted": false
+    },
+    {
+      "item_id": "S-02",
+      "kind": "scope_area",
+      "text": "Sales growth: availability, assortment, pricing, promos",
+      "quote": "\u2022 Sales growth: availability, assortment, pricing, promos",
+      "match": "exact",
+      "verified": true,
+      "requoted": false
+    },
+    {
+      "item_id": "S-03",
+      "kind": "scope_area",
+      "text": "Supply & demand: forecasting, replenishment, suppliers",
+      "quote": "\u2022 Supply & demand: forecasting, replenishment, suppliers",
+      "match": "exact",
+      "verified": true,
+      "requoted": false
+    },
+    {
+      "item_id": "S-04",
+      "kind": "scope_area",
+      "text": "Waste & margin: expiry, spoilage, overstock, shrinkage",
+      "quote": "\u2022 Waste & margin: expiry, spoilage, overstock, shrinkage",
+      "match": "exact",
+      "verified": true,
+      "requoted": false
+    },
+    {
+      "item_id": "S-05",
+      "kind": "scope_area",
+      "text": "Data & AI: models, optimisation, integration, governance",
+      "quote": "\u2022 Data & AI: models, optimisation, integration, governance",
+      "match": "exact",
+      "verified": true,
+      "requoted": false
+    },
+    {
+      "item_id": "S-06",
+      "kind": "scope_area",
+      "text": "Business case: benefits, costs, ROI, risks, roadmap",
+      "quote": "\u2022 Business case: benefits, costs, ROI, risks, roadmap",
+      "match": "exact",
+      "verified": true,
+      "requoted": false
+    },
+    {
+      "item_id": "R-01",
+      "kind": "requirement",
+      "text": "Diagnose root causes",
+      "quote": "\u2022 Diagnostic: root causes, verified global benchmarks",
+      "match": "exact",
+      "verified": true,
+      "requoted": false
+    },
+    {
+      "item_id": "R-02",
+      "kind": "requirement",
+      "text": "Provide verified global benchmarks",
+      "quote": "\u2022 Diagnostic: root causes, verified global benchmarks",
+      "match": "exact",
+      "verified": true,
+      "requoted": false
+    },
+    {
+      "item_id": "R-03",
+      "kind": "requirement",
+      "text": "Cover sales growth: availability, assortment, pricing, promos",
+      "quote": "\u2022 Sales growth: availability, assortment, pricing, promos",
+      "match": "exact",
+      "verified": true,
+      "requoted": false
+    },
+    {
+      "item_id": "R-04",
+      "kind": "requirement",
+      "text": "Cover supply & demand: forecasting, replenishment, suppliers",
+      "quote": "\u2022 Supply & demand: forecasting, replenishment, suppliers",
+      "match": "exact",
+      "verified": true,
+      "requoted": false
+    },
+    {
+      "item_id": "R-05",
+      "kind": "requirement",
+      "text": "Cover waste & margin: expiry, spoilage, overstock, shrinkage",
+      "quote": "\u2022 Waste & margin: expiry, spoilage, overstock, shrinkage",
+      "match": "exact",
+      "verified": true,
+      "requoted": false
+    },
+    {
+      "item_id": "R-06",
+      "kind": "requirement",
+      "text": "Cover data & AI: models, optimisation, integration, governance",
+      "quote": "\u2022 Data & AI: models, optimisation, integration, governance",
+      "match": "exact",
+      "verified": true,
+      "requoted": false
+    },
+    {
+      "item_id": "R-07",
+      "kind": "requirement",
+      "text": "Provide business case: benefits, costs, ROI, risks, roadmap",
+      "quote": "\u2022 Business case: benefits, costs, ROI, risks, roadmap",
+      "match": "exact",
+      "verified": true,
+      "requoted": false
+    },
+    {
+      "item_id": "R-08",
+      "kind": "requirement",
+      "text": "Deck of 10\u201315 slides, 16:9, two columns per slide",
+      "quote": "A 10\u201315 slide executive deck (16:9, two columns per slide):",
+      "match": "exact",
+      "verified": true,
+      "requoted": false
+    },
+    {
+      "item_id": "R-09",
+      "kind": "requirement",
+      "text": "Deck must be evidence-backed with assumptions and data gaps flagged",
+      "quote": "evidence-backed, assumptions and data gaps flagged, and an",
+      "match": "exact",
+      "verified": true,
+      "requoted": false
+    },
+    {
+      "item_id": "R-10",
+      "kind": "requirement",
+      "text": "Give an honest view of which targets are realistic",
+      "quote": "honest view of which targets are realistic.",
+      "match": "exact",
+      "verified": true,
+      "requoted": false
+    },
+    {
+      "item_id": "R-11",
+      "kind": "requirement",
+      "text": "Address the 3-year KPI targets (revenue, margin, wastage, lost sales, inventory, forecast accuracy, availability, supplier OTD)",
+      "quote": "KPI Today 3-yr target Change",
+      "match": "exact",
+      "verified": true,
+      "requoted": false
+    },
+    {
+      "item_id": "R-12",
+      "kind": "requirement",
+      "text": "Total investment at most $8M over three years",
+      "quote": "\u2022 \u2264 $8M total investment over three years",
+      "match": "exact",
+      "verified": true,
+      "requoted": false
+    },
+    {
+      "item_id": "R-13",
+      "kind": "requirement",
+      "text": "Measurable benefits within six months",
+      "quote": "\u2022 Measurable benefits within six months",
+      "match": "exact",
+      "verified": true,
+      "requoted": false
+    },
+    {
+      "item_id": "R-14",
+      "kind": "requirement",
+      "text": "No ERP or POS replacement",
+      "quote": "\u2022 No ERP or POS replacement",
+      "match": "exact",
+      "verified": true,
+      "requoted": false
+    },
+    {
+      "item_id": "R-15",
+      "kind": "requirement",
+      "text": "Plan must work with uneven data and supplier maturity",
+      "quote": "\u2022 Uneven data and supplier maturity",
+      "match": "exact",
+      "verified": true,
+      "requoted": false
+    },
+    {
+      "item_id": "R-16",
+      "kind": "requirement",
+      "text": "No harm to availability, food safety or service",
+      "quote": "\u2022 No harm to availability, food safety or service",
+      "match": "exact",
+      "verified": true,
+      "requoted": false
+    },
+    {
+      "item_id": "R-17",
+      "kind": "requirement",
+      "text": "No double-counting of financial benefits",
+      "quote": "\u2022 No double-counting of financial benefits",
+      "match": "exact",
+      "verified": true,
+      "requoted": false
+    }
+  ],
+  "quotes_total": 38,
+  "quotes_verified": 38,
+  "quote_verification_rate": 1.0,
+  "unverified_item_ids": [],
+  "requote_attempted": false,
+  "arithmetic_findings": [],
+  "magnitude_fixes": [],
+  "open_questions": [
+    "No evaluation criteria or weights are stated in the RFP.",
+    "Forecast accuracy, on-shelf availability, supplier on-time delivery and lost sales have no definitions or formulas.",
+    "Forecast accuracy target is '85%+' (open-ended) and the change '+20 pts' is consistent only with exactly 85%.",
+    "Gross margin 25% to 30% is +5 pts, but revenue is +15% and the margin base is not defined, so the profit implication is unclear.",
+    "Lost sales ($30M) vs revenue: unclear whether stockout losses are at retail value or margin, and how they relate to the +15% revenue target.",
+    "Average inventory -25% while availability rises 9 pts and lost sales fall 60%: conflicting pressures; constraint 'no harm to availability' pulls against the inventory target.",
+    "The $8M investment cap over three years versus ambitious targets: no baseline for expected benefits; is the cap capex, opex or both?",
+    "Measurable benefits within six months: 'measurable' is undefined (which KPIs, what threshold).",
+    "Constraint 'uneven data and supplier maturity' is vague: which stores, DCs or suppliers and what degree.",
+    "Double-counting rule: no method given for attributing overlapping benefits (e.g. wastage, lost sales and margin).",
+    "Unspecified timeline for the proposal deadline and start date, and whether benchmark sources must be of a specific type ('verified global benchmarks').",
+    "Revenue +15% from $500M to $575M checks out, wastage -50% and inventory -25% check out; the lost sales -60% checks out ($30M to $12M)."
+  ],
+  "deliverable_notes": [],
+  "counts": {
+    "kpis": 8,
+    "constraints": 6,
+    "scope_areas": 6,
+    "requirements": 17
+  }
+}

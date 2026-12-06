@@ -1,0 +1,93 @@
+{
+  "conflicts": [
+    {
+      "constraint_ids": [
+        "K-05",
+        "K-07",
+        "K-04",
+        "C-05"
+      ],
+      "description": "Average inventory is to fall 25% ($65M to $48.75M) while on-shelf availability rises 9 pts (88% to 97%) and stockout losses fall 60% ($30M to $12M). Cutting stock normally pushes availability down, and C-05 forbids harming availability, so all four are hard to meet together unless forecasting improves sharply."
+    },
+    {
+      "constraint_ids": [
+        "K-01",
+        "K-02",
+        "S-02",
+        "K-04"
+      ],
+      "description": "Revenue +15% ($500M to $575M) and gross margin +5 pts (25% to 30%) pull against each other. Growth levers in scope such as pricing, promos and assortment usually cost margin, and the margin gain would have to come from waste and shrinkage alone."
+    },
+    {
+      "constraint_ids": [
+        "C-02",
+        "K-06",
+        "K-08",
+        "C-04"
+      ],
+      "description": "Measurable benefits are required within six months, yet forecast accuracy (+20 pts) and supplier on-time delivery (+17 pts) depend on data and supplier maturity that C-04 says is uneven. These improvements are unlikely to show measurable results that early."
+    },
+    {
+      "constraint_ids": [
+        "C-01",
+        "C-03",
+        "S-05",
+        "K-06"
+      ],
+      "description": "The $8M three-year cap and the ban on ERP/POS replacement limit how much data integration the Data & AI scope (models, integration, governance) can do. Reaching 85% forecast accuracy across 150 stores, 4 DCs and 25,000 SKUs on existing systems with uneven data is at risk."
+    },
+    {
+      "constraint_ids": [
+        "K-03",
+        "K-04",
+        "C-05",
+        "C-06"
+      ],
+      "description": "Wastage falls 50% ($15M to $7.5M) while stockout losses fall 60%. Less waste often means ordering less, and higher availability means holding more fresh stock. C-05 forbids harming food safety or availability, and C-06 means benefits overlapping across waste, lost sales and margin cannot be counted twice."
+    },
+    {
+      "constraint_ids": [
+        "K-01",
+        "K-04"
+      ],
+      "description": "The $18M reduction in lost sales is part of the +$75M revenue target, but it is unclear whether it is at retail value or margin. The remaining growth would have to come from other levers, which makes the revenue gap hard to attribute without double-counting."
+    }
+  ],
+  "ambiguities": [
+    "C-01: Cap scope is undefined: capex vs opex, fees vs software vs internal time, and whether run costs after year 3 count.",
+    "C-02: 'Measurable benefits' is undefined: which KPIs, what threshold, measured against what baseline, and from what start date.",
+    "C-04: 'Uneven' data and supplier maturity is not specified: which stores, DCs, suppliers or data domains, and by how much.",
+    "C-05: No thresholds or metrics for 'harm' to availability, food safety or service; the baseline and tolerance are not defined.",
+    "C-06: No attribution method for overlapping benefits across wastage, lost sales, margin and inventory.",
+    "C-03: It is unclear whether extensions, upgrades or integrations of ERP/POS count as 'replacement'.",
+    "K-06: '85%+' is open-ended, and the formula and level (SKU, store, horizon) are undefined.",
+    "K-07: On-shelf availability has no definition or measurement method (audits, system data, time of day).",
+    "K-08: Supplier on-time delivery has no definition (in-full, tolerance window, supplier weighting).",
+    "K-04: Lost sales basis (retail value vs margin) and the estimation method are undefined.",
+    "K-02: Gross margin base is undefined (whether it includes waste, shrinkage and supplier terms), so the profit effect is unclear.",
+    "K-01: It is unclear whether the revenue target is like-for-like or includes new stores, inflation or pricing.",
+    "K-01: Annual revenue and all other KPI targets have a 36-month horizon with no interim milestones, and the baseline period is unspecified.",
+    "S-01: 'Verified global benchmarks' has no required source type or verification standard.",
+    "Deliverable: No evaluation criteria, proposal deadline or start date; the two-column layout rule for a 10-15 slide deck is tight given six scope areas."
+  ],
+  "assumptions_we_will_make": [
+    "C-01: We will assume the $8M is total cost of ownership over 36 months (fees, software, implementation and incremental internal costs), and ask the client to confirm.",
+    "C-02: We will assume 'measurable' means leading indicators (forecast accuracy and waste in pilot stores or categories) showing improvement against a baseline, not full financial benefit; to be confirmed.",
+    "C-04: We will assume data and supplier maturity is assessed in the diagnostic, with rollout sequenced to the more mature stores, DCs and suppliers.",
+    "C-05: We will assume current availability, food safety compliance and service levels are floors, with no tolerance for degradation; to be confirmed.",
+    "C-06: We will assume each benefit is assigned to one primary KPI and one owner, with overlaps netted out.",
+    "C-03: We will assume integration, APIs and add-ons on existing ERP/POS are allowed, and only replacement is excluded.",
+    "K-06: We will assume the target is exactly 85% on a stated forecast accuracy definition agreed with the client.",
+    "K-07, K-08, K-04: We will assume standard definitions, stated explicitly in the deck, until the client supplies formulas.",
+    "K-04, K-01: We will assume lost sales are at retail value, that their recovery is part of the revenue target, and that only margin on recovered sales counts as profit.",
+    "K-02, K-01: We will assume gross margin is measured on total revenue and that its calculation includes waste.",
+    "K-01: We will assume like-for-like revenue growth over 36 months with the baseline as the latest full fiscal year.",
+    "K-05, K-07, K-04, C-05: We will assume availability and food safety take priority over the inventory target, and we will give an honest view that the 25% inventory cut may not be fully achievable.",
+    "K-01, K-02, S-02: We will assume the margin and revenue targets are tested together, and flag where price and promo growth levers conflict with margin.",
+    "C-02, K-06, K-08, C-04: We will assume year 1 targets are interim and that full targets are realistic only later in the 36-month horizon.",
+    "C-01, C-03, S-05, K-06: We will assume the data and AI scope fits within the cap by building on existing systems, and we will flag data gaps.",
+    "K-03, K-04, C-05, C-06: We will assume waste and availability benefits are modelled jointly and netted to avoid double-counting.",
+    "S-01: We will assume benchmarks come from published industry or peer sources, with the source and date stated.",
+    "Deliverable: We will assume a start date and proposal deadline will be provided, and that the deck follows the 10-15 slide, 16:9 two-column format."
+  ]
+}

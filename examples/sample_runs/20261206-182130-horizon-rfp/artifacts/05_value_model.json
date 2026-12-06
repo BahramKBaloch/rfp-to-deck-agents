@@ -1,0 +1,440 @@
+{
+  "pools": [
+    {
+      "id": "POOL-WASTE",
+      "name": "Product wastage and fresh shrink",
+      "baseline_annual": 15000000.0,
+      "source": "K-03",
+      "kind": "cost_reduction",
+      "margin_rate": null,
+      "note": "Client baseline $15M/yr. Waste savings are booked only here, not in a margin pool. Finance to map write-offs and expiry to this pool only."
+    },
+    {
+      "id": "POOL-LOST",
+      "name": "Lost sales from stockouts (addressable)",
+      "baseline_annual": 30000000.0,
+      "source": "K-04",
+      "kind": "revenue_margin",
+      "margin_rate": 0.25,
+      "note": "Taken at retail value (assumption); converted at the 25% gross margin (K-02). Covers the stockout slice only, not total revenue."
+    },
+    {
+      "id": "POOL-INV",
+      "name": "Inventory release",
+      "baseline_annual": 65000000.0,
+      "source": "K-05",
+      "kind": "working_capital_one_off",
+      "margin_rate": null,
+      "note": "Average inventory $65M; one-off cash, outside recurring P&L and ROI. Carrying cost excluded."
+    },
+    {
+      "id": "POOL-MD",
+      "name": "Markdown and shrink margin leak (non-waste)",
+      "baseline_annual": 5000000.0,
+      "source": "ASSUMPTION: 1% of $500M revenue for markdowns and unrecorded shrink outside the $15M wastage",
+      "kind": "cost_reduction",
+      "margin_rate": null,
+      "note": "Data gap (RC-08). Unverified until Finance maps ledger entries (marked-down vs written-off items) to exclusive pools. Excluded-case returns must be shown. EV-054 shows 3.5% shrink in independents, so this is conservative."
+    },
+    {
+      "id": "POOL-PROMO",
+      "name": "Promo and private-label mix margin pool",
+      "baseline_annual": 10000000.0,
+      "source": "ASSUMPTION: about 2% of revenue ($10M) of margin exposed to promo and private-label mix in dairy and other categories",
+      "kind": "cost_reduction",
+      "margin_rate": null,
+      "note": "Margin opportunity only, not revenue. Excludes lost sales and waste pools. Unverified baseline."
+    }
+  ],
+  "levers": [
+    {
+      "id": "LV-01",
+      "name": "Fresh forecast and order optimisation on existing data",
+      "scope_area_id": "S-03",
+      "requirement_ids": [
+        "R-04",
+        "R-05"
+      ],
+      "root_cause_ids": [
+        "RC-01",
+        "RC-02"
+      ],
+      "kpi_ids": [
+        "K-03",
+        "K-06"
+      ],
+      "mechanism": "Store-SKU fresh forecasts tied to shelf life and promo feed existing replenishment in mature-store pilots.",
+      "pool_id": "POOL-WASTE",
+      "pnl_effect": "cost_reduction",
+      "impact_pct_of_pool": {
+        "low": 12.0,
+        "base": 20.0,
+        "high": 32.0
+      },
+      "evidence_ids": [
+        "EV-004",
+        "EV-014",
+        "EV-010"
+      ],
+      "is_assumption": false,
+      "start_month": 4,
+      "months_to_full": 18,
+      "guardrail_metric": "On-shelf availability",
+      "rationale": "EV-004 (vendor, 38% error reduction) used at the high end only. EV-014 shows -24.8% unsold tons over 3 years and EV-010 about -12% in fresh departments. Base 20% is below the vendor-implied level. Fresh share of waste is a hypothesis."
+    },
+    {
+      "id": "LV-02",
+      "name": "Markdown timing and expiry management",
+      "scope_area_id": "S-04",
+      "requirement_ids": [
+        "R-05"
+      ],
+      "root_cause_ids": [
+        "RC-02",
+        "RC-06"
+      ],
+      "kpi_ids": [
+        "K-03",
+        "K-02"
+      ],
+      "mechanism": "Date-based markdown rules and stock-record audits cut expiry loss on the waste remaining after LV-01.",
+      "pool_id": "POOL-WASTE",
+      "pnl_effect": "cost_reduction",
+      "impact_pct_of_pool": {
+        "low": 5.0,
+        "base": 10.0,
+        "high": 18.0
+      },
+      "evidence_ids": [
+        "EV-009",
+        "EV-018",
+        "EV-051"
+      ],
+      "is_assumption": false,
+      "start_month": 3,
+      "months_to_full": 12,
+      "guardrail_metric": "Food safety",
+      "rationale": "Pact retailers cut unsold rate about 1.1% a year (EV-009), and produce unsold rate is 5.1% (EV-018). A faster rule-based gain is applied to the remaining pool. Markdown cost is netted by Finance."
+    },
+    {
+      "id": "LV-03",
+      "name": "Replenishment parameter reset for stockout hotspots",
+      "scope_area_id": "S-02",
+      "requirement_ids": [
+        "R-03",
+        "R-04"
+      ],
+      "root_cause_ids": [
+        "RC-03"
+      ],
+      "kpi_ids": [
+        "K-04",
+        "K-07"
+      ],
+      "mechanism": "Dynamic safety stock and order cycles for the categories, stores and days that drive most stockouts.",
+      "pool_id": "POOL-LOST",
+      "pnl_effect": "revenue_margin",
+      "impact_pct_of_pool": {
+        "low": 8.0,
+        "base": 15.0,
+        "high": 25.0
+      },
+      "evidence_ids": [
+        "EV-031",
+        "EV-032",
+        "EV-020"
+      ],
+      "is_assumption": false,
+      "start_month": 3,
+      "months_to_full": 15,
+      "guardrail_metric": "Inventory days (no rise above baseline)",
+      "rationale": "EV-031 puts lost sales at about 2.1% at a 4.1% OOS level, and EV-032 shows 30% of OOS sales shift to competitors. Only part of the $30M is recoverable. Hotspot concentration is a hypothesis to test in the first 90 days."
+    },
+    {
+      "id": "LV-04",
+      "name": "Promo uplift forecasting and promo availability",
+      "scope_area_id": "S-02",
+      "requirement_ids": [
+        "R-03"
+      ],
+      "root_cause_ids": [
+        "RC-07",
+        "RC-01"
+      ],
+      "kpi_ids": [
+        "K-04",
+        "K-07",
+        "K-01"
+      ],
+      "mechanism": "Promo-aware forecasts and pre-positioned stock stop promoted items running out.",
+      "pool_id": "POOL-LOST",
+      "pnl_effect": "revenue_margin",
+      "impact_pct_of_pool": {
+        "low": 3.0,
+        "base": 6.0,
+        "high": 12.0
+      },
+      "evidence_ids": [
+        "EV-027"
+      ],
+      "is_assumption": false,
+      "start_month": 6,
+      "months_to_full": 12,
+      "guardrail_metric": "Promo margin per event",
+      "rationale": "Promoted-item OOS often exceeds 10% (EV-027, lower bound, 2013). A small share of the remaining pool is applied for the promo slice. The promo share of lost sales is an assumption."
+    },
+    {
+      "id": "LV-05",
+      "name": "Targeted supplier OTD programme",
+      "scope_area_id": "S-03",
+      "requirement_ids": [
+        "R-04"
+      ],
+      "root_cause_ids": [
+        "RC-04",
+        "RC-10"
+      ],
+      "kpi_ids": [
+        "K-08",
+        "K-04",
+        "K-05"
+      ],
+      "mechanism": "Scorecards and collaboration with the few late suppliers reduce lead-time variability.",
+      "pool_id": "POOL-LOST",
+      "pnl_effect": "revenue_margin",
+      "impact_pct_of_pool": {
+        "low": 2.0,
+        "base": 5.0,
+        "high": 10.0
+      },
+      "evidence_ids": [],
+      "is_assumption": true,
+      "start_month": 9,
+      "months_to_full": 15,
+      "guardrail_metric": "Service level (fill rate)",
+      "rationale": "No evidence in the register. Wide, conservative range on the remaining pool."
+    },
+    {
+      "id": "LV-06",
+      "name": "Inventory rebalancing and safety-stock reduction",
+      "scope_area_id": "S-03",
+      "requirement_ids": [
+        "R-04"
+      ],
+      "root_cause_ids": [
+        "RC-05",
+        "RC-11"
+      ],
+      "kpi_ids": [
+        "K-05"
+      ],
+      "mechanism": "Rebalance stock across DCs and stores and cut safety stock on slow SKUs once forecasts and OTD improve.",
+      "pool_id": "POOL-INV",
+      "pnl_effect": "working_capital_one_off",
+      "impact_pct_of_pool": {
+        "low": 5.0,
+        "base": 10.0,
+        "high": 16.0
+      },
+      "evidence_ids": [
+        "EV-033",
+        "EV-041",
+        "EV-038"
+      ],
+      "is_assumption": true,
+      "start_month": 8,
+      "months_to_full": 18,
+      "guardrail_metric": "On-shelf availability",
+      "rationale": "ASSUMPTION: only T3/T4 benchmarks (vendor-reported callout). Horizon holds about 47 days of stock on $500M revenue at 75% COGS ($65M/$375M x 365 = 63 days), versus 23-32 days for peers, but definitions differ. A modest 10% base is applied, and the -25% target is not assumed. One-off cash."
+    },
+    {
+      "id": "LV-07",
+      "name": "Private-label and assortment margin optimisation (margin only)",
+      "scope_area_id": "S-02",
+      "requirement_ids": [
+        "R-03"
+      ],
+      "root_cause_ids": [
+        "RC-07"
+      ],
+      "kpi_ids": [
+        "K-02"
+      ],
+      "mechanism": "Private-label mapping and substitution in selected categories, dairy first. No incremental sales booked, and no pricing benefit booked.",
+      "pool_id": "POOL-PROMO",
+      "pnl_effect": "cost_reduction",
+      "impact_pct_of_pool": {
+        "low": 3.0,
+        "base": 8.0,
+        "high": 18.0
+      },
+      "evidence_ids": [
+        "EV-065",
+        "EV-066"
+      ],
+      "is_assumption": true,
+      "start_month": 7,
+      "months_to_full": 12,
+      "guardrail_metric": "Availability and basket sales",
+      "rationale": "ASSUMPTION: vendor_reported single 12-week pilot (+2.2 pts category margin, EV-065) and an unsourced claim (EV-066). They are haircut and used as the high case at most. Scaled to the dairy and selected-category share of the pool, which is assumed. Base is cut from the earlier 12%."
+    },
+    {
+      "id": "LV-08",
+      "name": "Shrink measurement and control",
+      "scope_area_id": "S-04",
+      "requirement_ids": [
+        "R-05"
+      ],
+      "root_cause_ids": [
+        "RC-08"
+      ],
+      "kpi_ids": [
+        "K-02"
+      ],
+      "mechanism": "Reconcile book and physical stock and fix receiving errors. Markdown discipline excluded until Finance assigns it uniquely.",
+      "pool_id": "POOL-MD",
+      "pnl_effect": "cost_reduction",
+      "impact_pct_of_pool": {
+        "low": 5.0,
+        "base": 12.0,
+        "high": 22.0
+      },
+      "evidence_ids": [
+        "EV-054",
+        "EV-058"
+      ],
+      "is_assumption": true,
+      "start_month": 5,
+      "months_to_full": 12,
+      "guardrail_metric": "Food safety",
+      "rationale": "ASSUMPTION on an unverified pool. Independents show shrink of 3.5-3.9% of sales (EV-054, EV-058), so there is room, but the part outside POOL-WASTE is unknown. Shrink start M5 matches the deck."
+    },
+    {
+      "id": "LV-09",
+      "name": "Forecast accuracy and data-quality foundation",
+      "scope_area_id": "S-05",
+      "requirement_ids": [
+        "R-06",
+        "R-15"
+      ],
+      "root_cause_ids": [
+        "RC-06",
+        "RC-10"
+      ],
+      "kpi_ids": [
+        "K-06",
+        "K-08"
+      ],
+      "mechanism": "Data cleansing, governance and model monitoring in wave 1 stores. An enabler with no booked benefit.",
+      "pool_id": "",
+      "pnl_effect": "non_financial",
+      "impact_pct_of_pool": {
+        "low": 0.0,
+        "base": 0.0,
+        "high": 0.0
+      },
+      "evidence_ids": [
+        "EV-002",
+        "EV-003"
+      ],
+      "is_assumption": true,
+      "start_month": 3,
+      "months_to_full": 12,
+      "guardrail_metric": "Forecast bias by category",
+      "rationale": "Enabler only, with no money booked. Vendor_reported WAPE 29.8% to 18.3% (EV-002, EV-003) is context, not a sized benefit."
+    }
+  ],
+  "costs": [
+    {
+      "id": "COST-01",
+      "item": "Forecasting and replenishment software (cloud, on existing ERP/POS data)",
+      "category": "software",
+      "y1": 400000.0,
+      "y2": 550000.0,
+      "y3": 550000.0,
+      "basis": "SaaS licences, phased roll-out from wave 1 stores (assumption)",
+      "is_assumption": true,
+      "evidence_ids": []
+    },
+    {
+      "id": "COST-02",
+      "item": "Integration with existing ERP, POS and WMS feeds",
+      "category": "integration",
+      "y1": 600000.0,
+      "y2": 250000.0,
+      "y3": 120000.0,
+      "basis": "3-4 engineers x 7 months in year 1, then maintenance (assumption)",
+      "is_assumption": true,
+      "evidence_ids": []
+    },
+    {
+      "id": "COST-03",
+      "item": "Programme team, data scientists and analysts",
+      "category": "people",
+      "y1": 900000.0,
+      "y2": 800000.0,
+      "y3": 600000.0,
+      "basis": "5-6 FTE x $165k in year 1, tapering (assumption)",
+      "is_assumption": true,
+      "evidence_ids": []
+    },
+    {
+      "id": "COST-04",
+      "item": "Client backfill and category/store champions",
+      "category": "people",
+      "y1": 220000.0,
+      "y2": 220000.0,
+      "y3": 130000.0,
+      "basis": "2.5 FTE backfill x $85k (assumption)",
+      "is_assumption": true,
+      "evidence_ids": []
+    },
+    {
+      "id": "COST-05",
+      "item": "Training, comms, process redesign and tested rollback procedures",
+      "category": "change",
+      "y1": 300000.0,
+      "y2": 260000.0,
+      "y3": 130000.0,
+      "basis": "Store and DC training waves, supplier workshops, rollback drills before each wave (assumption)",
+      "is_assumption": true,
+      "evidence_ids": []
+    },
+    {
+      "id": "COST-06",
+      "item": "Data cleansing, stock-record audits, ledger mapping and governance",
+      "category": "data",
+      "y1": 300000.0,
+      "y2": 170000.0,
+      "y3": 90000.0,
+      "basis": "Audit of sample stores, master-data fixes, Finance pool mapping (assumption)",
+      "is_assumption": true,
+      "evidence_ids": []
+    },
+    {
+      "id": "COST-07",
+      "item": "Contingency (about 13%)",
+      "category": "contingency",
+      "y1": 400000.0,
+      "y2": 350000.0,
+      "y3": 250000.0,
+      "basis": "About 13% of the lines above, rounded (assumption)",
+      "is_assumption": true,
+      "evidence_ids": []
+    }
+  ],
+  "assumptions": [
+    "Total cost is about $7.99M over 3 years incl. contingency, inside the $8M cap. The cap is assumed to cover capex and opex.",
+    "Rollout is phased: wave 1 in about 20 mature stores, DCs and suppliers, then wider as Gate 1 results fund expansion. Scope is trimmed to fit the cap.",
+    "Lost sales ($30M) are taken at retail value and converted at the 25% gross margin; if measured at margin, the benefit would be about 4x smaller. The sized revenue upside is capped at the modelled high case (about $12.3M, about 2.5%) and no separate sales lever is assumed.",
+    "Each benefit is booked once against one pool. Waste cuts sit only in POOL-WASTE and recovered sales only in POOL-LOST. Margin gains are not counted again in K-02. Pools are shown as independent only once Finance maps ledger entries to mutually exclusive categories.",
+    "POOL-MD ($5M) and POOL-PROMO ($10M) are unverified assumptions. Returns should be shown both with and without POOL-MD. A markdown on an item that is later sold is not waste. A write-off is waste. Markdown discipline benefit is excluded from LV-08 until it can be uniquely assigned.",
+    "Gross-margin planning range is +0.3 to +1.0 pt (about 25.3-26%). 27% and +5 pts are not board targets and are unvalidated upside. The model does not size the +$75M revenue target.",
+    "Inventory release is one-off cash outside ROI. Its carrying-cost benefit is excluded to avoid double counting. LV-06 is an assumption resting on T3/T4 vendor-reported benchmarks.",
+    "Vendor-reported figures (EV-001 to EV-007, EV-065 to EV-068) are haircut and used at the high case only. US, UK and European benchmarks may not transfer to Horizon, and averages are context, not ceilings.",
+    "Causal claims (forecast error drives waste and stockouts, fresh over-ordering, hotspot concentration) are hypotheses. The first 90 days test ordering error, stock-record error, supplier delay, shelf execution and expiry by store and category before scaling.",
+    "Wave 1 pilots (LV-02, LV-03, LV-08) start in months 3-5 for measurable benefit by month 6. Finance and the programme agree matched-control measures and a minimum detectable gain by month 2, used as the Gate 1 threshold.",
+    "No-harm floors are set at baseline for availability (hotspot and non-hotspot cohorts), food safety and a service measure (fill rate). Each has a named owner, a weekly measurement window and pause and rollback triggers, plus a tested restoration procedure before each wave.",
+    "Forecast accuracy of 85% is a pilot-category threshold. The enterprise-wide 85% is judged separately and is less certain. 'Measurable' is assumed to mean pilot-store waste and OOS."
+  ]
+}

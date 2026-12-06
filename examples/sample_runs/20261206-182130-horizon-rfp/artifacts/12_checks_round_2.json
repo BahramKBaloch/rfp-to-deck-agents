@@ -1,0 +1,175 @@
+[
+  {
+    "check_id": "D1",
+    "name": "ID resolution",
+    "passed": false,
+    "severity": "blocker",
+    "target_ids": [
+      "SL-03"
+    ],
+    "detail": "SL-03: chart 'Pool baseline vs low-case lever run-rate' data_source 'CALC:' does not resolve"
+  },
+  {
+    "check_id": "D2",
+    "name": "Quote verification",
+    "passed": true,
+    "severity": "blocker",
+    "target_ids": [],
+    "detail": "All RFP quotes and evidence quotes verified"
+  },
+  {
+    "check_id": "D3",
+    "name": "Number binding",
+    "passed": false,
+    "severity": "major",
+    "target_ids": [
+      "SL-01",
+      "SL-02"
+    ],
+    "detail": "SL-01: unbound number '$4M' in deck.title; SL-02: unbound number '+0.3 pts' in right.table[6][2]; SL-02: unbound number '+0.5 pts' in right.table[6][2]"
+  },
+  {
+    "check_id": "D4",
+    "name": "Recompute",
+    "passed": true,
+    "severity": "blocker",
+    "target_ids": [],
+    "detail": "Business case recomputed and matches; all CALC numbers match"
+  },
+  {
+    "check_id": "D5:C-01",
+    "name": "Constraint budget_cap: Total investment must not exceed $8M over three years",
+    "passed": true,
+    "severity": "minor",
+    "target_ids": [
+      "C-01"
+    ],
+    "detail": "WARNING: thin headroom. Costs within 36 months $7.6M within cap $8M (headroom 5%)"
+  },
+  {
+    "check_id": "D5:C-02",
+    "name": "Constraint time_to_value: Measurable benefits must appear within six months",
+    "passed": true,
+    "severity": "major",
+    "target_ids": [
+      "C-02",
+      "LV-01",
+      "LV-02",
+      "LV-03",
+      "LV-04",
+      "LV-08",
+      "IN-01",
+      "IN-02",
+      "IN-03",
+      "IN-04",
+      "IN-05",
+      "IN-07",
+      "IN-11",
+      "IN-12",
+      "IN-14",
+      "IN-15",
+      "IN-17",
+      "IN-18",
+      "IN-19"
+    ],
+    "detail": "Benefit realised by month 6: $257k (base); levers starting in window: ['LV-01', 'LV-02', 'LV-03', 'LV-04', 'LV-08']; initiatives starting in window: ['IN-01', 'IN-02', 'IN-03', 'IN-04', 'IN-05', 'IN-07', 'IN-11', 'IN-12', 'IN-14', 'IN-15', 'IN-17', 'IN-18', 'IN-19']"
+  },
+  {
+    "check_id": "D5:C-03",
+    "name": "Constraint excluded_solution: No ERP or POS replacement",
+    "passed": true,
+    "severity": "blocker",
+    "target_ids": [
+      "C-03"
+    ],
+    "detail": "No initiative, lever or slide proposes 'ERP or POS replacement'"
+  },
+  {
+    "check_id": "D5:C-04",
+    "name": "Constraint data_condition: Data and supplier maturity is uneven",
+    "passed": true,
+    "severity": "minor",
+    "target_ids": [
+      "C-04"
+    ],
+    "detail": "data_condition: LLM-judged (no deterministic rule)"
+  },
+  {
+    "check_id": "D5:C-05",
+    "name": "Constraint must_not_degrade: No harm to availability, food safety or service",
+    "passed": true,
+    "severity": "major",
+    "target_ids": [
+      "C-05"
+    ],
+    "detail": "All 9 levers and 19 initiatives carry a guardrail metric; no mechanism moves 'availability, food safety, service' the wrong way (where determinable)"
+  },
+  {
+    "check_id": "D5:C-06",
+    "name": "Constraint accounting_rule: Financial benefits must not be double-counted",
+    "passed": true,
+    "severity": "blocker",
+    "target_ids": [
+      "C-06"
+    ],
+    "detail": "No double counting and working capital kept out of ROI (code-verified); rule semantics ('No double-counting of financial benefits') LLM-judged"
+  },
+  {
+    "check_id": "D6",
+    "name": "Double counting",
+    "passed": true,
+    "severity": "blocker",
+    "target_ids": [],
+    "detail": "Each lever in one pool, pools within baselines, no duplicates, working capital excluded from ROI"
+  },
+  {
+    "check_id": "D7",
+    "name": "Grounding",
+    "passed": true,
+    "severity": "blocker",
+    "target_ids": [],
+    "detail": "All claims grounded in accepted evidence; assumptions visibly flagged"
+  },
+  {
+    "check_id": "D8",
+    "name": "Coverage",
+    "passed": true,
+    "severity": "major",
+    "target_ids": [],
+    "detail": "All must-have requirements and KPIs covered (deliverable/evaluation requirements ['R-08', 'R-09', 'R-10'] checked via D10)"
+  },
+  {
+    "check_id": "D9",
+    "name": "Scope",
+    "passed": true,
+    "severity": "major",
+    "target_ids": [],
+    "detail": "Every initiative and lever maps to a requirement and an RFP scope area (excluded solutions checked in D5)"
+  },
+  {
+    "check_id": "D10",
+    "name": "Format",
+    "passed": true,
+    "severity": "major",
+    "target_ids": [],
+    "detail": "15 main slides within bounds; layout and text budgets respected"
+  },
+  {
+    "check_id": "D11",
+    "name": "Source quality",
+    "passed": false,
+    "severity": "major",
+    "target_ids": [
+      "SL-04"
+    ],
+    "detail": "SL-04: benchmark CL-055 rests on neither a T1/T2 source nor 2 independent publishers and the slide does not disclose it (no 'vendor_reported' callout); SL-04: benchmark CL-055 is vendor-reported only but the slide has no 'vendor_reported' callout; SL-04: '29%' uses vendor evidence EV-047 without a 'vendor_reported' callout"
+  },
+  {
+    "check_id": "D12",
+    "name": "Overpromise lexicon",
+    "passed": true,
+    "severity": "minor",
+    "target_ids": [],
+    "detail": "No certainty / guarantee language"
+  }
+]

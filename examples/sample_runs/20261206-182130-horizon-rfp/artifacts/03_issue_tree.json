@@ -1,0 +1,455 @@
+{
+  "governing_question": "How can Horizon Retail Group lift revenue from $500M to $575M and gross margin from 25% to 30% within 36 months by fixing forecasting, stockouts and waste, with at most $8M of investment, benefits measurable within six months, no ERP/POS replacement, no harm to availability, food safety or service, and no double-counting?",
+  "kpi_driver_notes": [
+    "Lost sales recovery: the $18M reduction (K-04) is at most 24% of the +$75M revenue gap (K-01) if measured at retail value; the remaining ~$57M needs other drivers (assortment, pricing, promos, like-for-like growth), and none of these is quantified in the RFP.",
+    "Gross margin +5 pts on $575M is about $172.5M vs $125M today (+$47.5M gross profit); waste halving ($7.5M) is only about 16% of that, so most of the margin gain must come from mix, pricing, shrinkage or supplier terms.",
+    "Wastage (K-03), lost sales (K-04) and gross margin (K-02) overlap: a cut in waste raises margin directly, and recovered sales add margin too. Each benefit must be assigned to one primary KPI (C-06).",
+    "Inventory -25% (K-05, -$16.2M) pulls against availability +9 pts (K-07) and lost sales -60% (K-04); this only reconciles if forecast accuracy (K-06) and supplier OTD (K-08) improve enough to cut safety stock. The inventory release is a one-off cash benefit, not recurring P&L.",
+    "Revenue growth levers (pricing, promos, assortment) typically dilute margin, so K-01 and K-02 pull in opposite directions and must be tested together.",
+    "Forecast accuracy +20 pts and supplier OTD +17 pts are enablers, not financial outcomes; their value only appears through waste, availability and inventory, so count them as drivers, not benefits.",
+    "Definitions and baselines are missing for K-04 (retail value vs margin), K-06 (level, horizon, formula), K-07, K-08, and the gross margin base, so targets cannot yet be verified as consistent.",
+    "The $8M cap against the $75M revenue target and six-month time-to-value means early benefits must come from pilots on the more mature stores, DCs and suppliers."
+  ],
+  "nodes": [
+    {
+      "id": "I-01",
+      "parent_id": "",
+      "kpi_ids": [
+        "K-01",
+        "K-04",
+        "K-07"
+      ],
+      "question": "Where can the +$75M revenue come from, and how much is realistically attributable to availability?",
+      "hypothesis": "Availability recovery supplies at most about $18M of the $75M; the remainder needs commercial levers and is only partly achievable."
+    },
+    {
+      "id": "I-02",
+      "parent_id": "I-01",
+      "kpi_ids": [
+        "K-04",
+        "K-07"
+      ],
+      "question": "What drives lost sales from stockouts by cause, category and location?",
+      "hypothesis": "A minority of categories, stores and DCs drive most stockouts, mainly via forecast error and replenishment gaps rather than supplier shortfalls alone."
+    },
+    {
+      "id": "I-03",
+      "parent_id": "I-01",
+      "kpi_ids": [
+        "K-01"
+      ],
+      "question": "How much growth can assortment, pricing and promotions add without eroding margin?",
+      "hypothesis": "Assortment and promo effectiveness can add some like-for-like growth, but broad price cuts or deeper promos would conflict with the margin target."
+    },
+    {
+      "id": "I-04",
+      "parent_id": "I-01",
+      "kpi_ids": [
+        "K-01",
+        "K-04"
+      ],
+      "question": "How much of the revenue target is like-for-like growth versus recovered lost sales versus other effects (inflation, new stores)?",
+      "hypothesis": "Revenue baseline and growth basis are undefined, so the +15% cannot be attributed until the bridge is built."
+    },
+    {
+      "id": "I-05",
+      "parent_id": "",
+      "kpi_ids": [
+        "K-02",
+        "K-03"
+      ],
+      "question": "How can gross margin rise 5 pts, and what part can waste and shrinkage deliver?",
+      "hypothesis": "Waste reduction delivers only part of the +5 pts; the rest requires mix, supplier terms or pricing, which makes the full target stretching."
+    },
+    {
+      "id": "I-06",
+      "parent_id": "I-05",
+      "kpi_ids": [
+        "K-03"
+      ],
+      "question": "What drives the $15M wastage by cause: expiry, spoilage, overstock, damage?",
+      "hypothesis": "Over-ordering of short-life fresh categories caused by forecast error drives the majority of waste."
+    },
+    {
+      "id": "I-07",
+      "parent_id": "I-05",
+      "kpi_ids": [
+        "K-02"
+      ],
+      "question": "What share of margin erosion comes from shrinkage, markdowns, mix and supplier terms?",
+      "hypothesis": "Markdowns on near-expiry stock and unmanaged shrinkage are material margin leaks, but their size is not in the RFP (data gap)."
+    },
+    {
+      "id": "I-08",
+      "parent_id": "I-05",
+      "kpi_ids": [
+        "K-02",
+        "K-03",
+        "K-04"
+      ],
+      "question": "Can waste cuts and availability gains be achieved together without double-counting?",
+      "hypothesis": "Better forecasting reduces both waste and stockouts, but moving to one benefit ledger with a single primary KPI per benefit is needed to net out overlap."
+    },
+    {
+      "id": "I-09",
+      "parent_id": "",
+      "kpi_ids": [
+        "K-05",
+        "K-06",
+        "K-08"
+      ],
+      "question": "Can inventory fall 25% while availability rises, and what must change in forecasting and supply?",
+      "hypothesis": "A 25% cut is feasible only partly and only if forecast accuracy and supplier OTD improve materially; otherwise availability is put at risk."
+    },
+    {
+      "id": "I-10",
+      "parent_id": "I-09",
+      "kpi_ids": [
+        "K-06"
+      ],
+      "question": "What drives forecast error by category, store and horizon?",
+      "hypothesis": "Error is concentrated in fresh, promoted and new items and is worsened by poor demand signals such as promo and weather inputs."
+    },
+    {
+      "id": "I-11",
+      "parent_id": "I-09",
+      "kpi_ids": [
+        "K-05",
+        "K-07"
+      ],
+      "question": "Is inventory excess or shortage driven by replenishment parameters (safety stock, order cadence) rather than total stock level?",
+      "hypothesis": "Stock is misallocated across SKUs, stores and DCs; rebalancing releases inventory without lowering availability."
+    },
+    {
+      "id": "I-12",
+      "parent_id": "I-09",
+      "kpi_ids": [
+        "K-08",
+        "K-05"
+      ],
+      "question": "How much of supplier OTD failure is concentrated in a few suppliers, and what does it cost in safety stock and stockouts?",
+      "hypothesis": "A small group of the 450 suppliers drives most late deliveries, so targeted supplier programmes can lift OTD."
+    },
+    {
+      "id": "I-13",
+      "parent_id": "",
+      "kpi_ids": [
+        "K-06",
+        "K-08",
+        "K-07"
+      ],
+      "question": "Is the data and system foundation sufficient for the targets within $8M and without ERP/POS replacement?",
+      "hypothesis": "Existing systems support forecasting and replenishment improvements on top of the current stack, but data quality gaps limit rollout to the more mature stores and suppliers first."
+    },
+    {
+      "id": "I-14",
+      "parent_id": "I-13",
+      "kpi_ids": [
+        "K-06"
+      ],
+      "question": "Which data domains (sales, stock, waste, promo, supplier) are good enough for models in the first six months?",
+      "hypothesis": "Sales and stock data are adequate in a subset of stores and categories, enabling pilots; waste and stock accuracy data are weaker."
+    },
+    {
+      "id": "I-15",
+      "parent_id": "I-13",
+      "kpi_ids": [
+        "K-01",
+        "K-02",
+        "K-03",
+        "K-04",
+        "K-05",
+        "K-06",
+        "K-07",
+        "K-08"
+      ],
+      "question": "Which of the eight targets are realistic within the $8M cap and 36 months, and what can show measurable benefit within six months?",
+      "hypothesis": "Waste, forecast accuracy and availability targets are partly achievable and can show early pilot gains; inventory -25%, margin +5 pts and revenue +15% are the least likely at full scale."
+    }
+  ],
+  "root_causes": [
+    {
+      "id": "RC-01",
+      "kpi_ids": [
+        "K-06",
+        "K-03",
+        "K-04"
+      ],
+      "issue_id": "I-10",
+      "hypothesis": "Forecasts ignore promotions, weather and local events and are run at too aggregate a level.",
+      "mechanism": "Biased demand estimates cause over-ordering (waste) in some items and under-ordering (stockouts) in others.",
+      "diagnostic_test": "Measure forecast bias and error by category, store and SKU-week, split by promo vs non-promo and fresh vs ambient.",
+      "status": "hypothesis"
+    },
+    {
+      "id": "RC-02",
+      "kpi_ids": [
+        "K-03",
+        "K-02"
+      ],
+      "issue_id": "I-06",
+      "hypothesis": "Fresh categories are over-ordered because order quantities are not tied to shelf life and local demand.",
+      "mechanism": "Excess stock reaches expiry or needs markdown, adding to wastage and cutting gross margin.",
+      "diagnostic_test": "Decompose waste and markdowns by reason code, category and store, and compare to order-to-sales ratios.",
+      "status": "hypothesis"
+    },
+    {
+      "id": "RC-03",
+      "kpi_ids": [
+        "K-04",
+        "K-07"
+      ],
+      "issue_id": "I-02",
+      "hypothesis": "Stockouts are concentrated in a few categories, stores and days because replenishment parameters are stale or the same everywhere.",
+      "mechanism": "Static safety stock and order cycles do not match demand variability, so shelves are empty.",
+      "diagnostic_test": "Analyse out-of-stock events by cause (DC, store, supplier, parameter) and by day of week, vs inventory position.",
+      "status": "hypothesis"
+    },
+    {
+      "id": "RC-04",
+      "kpi_ids": [
+        "K-08",
+        "K-04",
+        "K-05"
+      ],
+      "issue_id": "I-12",
+      "hypothesis": "Late and short deliveries from a small group of suppliers cause stockouts and force excess safety stock.",
+      "mechanism": "Unreliable lead times raise buffer stock and cause gaps on shelf.",
+      "diagnostic_test": "Rank suppliers by OTD and in-full, and link failures to stockouts and DC stock levels.",
+      "status": "hypothesis"
+    },
+    {
+      "id": "RC-05",
+      "kpi_ids": [
+        "K-05",
+        "K-07"
+      ],
+      "issue_id": "I-11",
+      "hypothesis": "Inventory is misallocated across DCs and stores, with excess on slow SKUs and shortages on fast SKUs.",
+      "mechanism": "Rebalancing stock and fixing SKU-level parameters can cut inventory without hurting availability.",
+      "diagnostic_test": "Compute days of cover by SKU, store and DC, and quantify excess vs short-position stock.",
+      "status": "hypothesis"
+    },
+    {
+      "id": "RC-06",
+      "kpi_ids": [
+        "K-06",
+        "K-07",
+        "K-03"
+      ],
+      "issue_id": "I-14",
+      "hypothesis": "Inaccurate on-hand stock records in stores cause bad automatic orders and invisible stockouts.",
+      "mechanism": "Wrong stock data distorts replenishment and hides phantom inventory.",
+      "diagnostic_test": "Audit store stock records vs physical counts on a sample, and compare to stockout and waste patterns.",
+      "status": "hypothesis"
+    },
+    {
+      "id": "RC-07",
+      "kpi_ids": [
+        "K-01",
+        "K-02"
+      ],
+      "issue_id": "I-03",
+      "hypothesis": "Promotions and pricing are not planned with margin and availability in mind, so promoted items run out or sell at low margin.",
+      "mechanism": "Promo uplift is under-forecast, causing stockouts and dilutive margin on sold volume.",
+      "diagnostic_test": "Evaluate promo events: forecast vs actual uplift, availability during promo, and margin per promo vs baseline.",
+      "status": "data_gap"
+    },
+    {
+      "id": "RC-08",
+      "kpi_ids": [
+        "K-02"
+      ],
+      "issue_id": "I-07",
+      "hypothesis": "Shrinkage and markdowns are significant but not measured clearly, hiding margin leaks.",
+      "mechanism": "Unrecorded losses and untracked markdowns reduce reported gross margin.",
+      "diagnostic_test": "Reconcile book vs physical stock and decompose gross margin walk by shrink, markdown, mix and supplier terms.",
+      "status": "data_gap"
+    },
+    {
+      "id": "RC-09",
+      "kpi_ids": [
+        "K-01",
+        "K-04"
+      ],
+      "issue_id": "I-04",
+      "hypothesis": "The $30M lost sales and the +$75M revenue target are not built on a common basis, so recovered sales cannot be reconciled with the target.",
+      "mechanism": "Basis mismatch (retail value vs margin) and an undefined growth base inflate or double-count expected uplift.",
+      "diagnostic_test": "Build a revenue bridge from baseline to target and re-estimate lost sales from stockout events with a stated method.",
+      "status": "data_gap"
+    },
+    {
+      "id": "RC-10",
+      "kpi_ids": [
+        "K-06",
+        "K-08"
+      ],
+      "issue_id": "I-14",
+      "hypothesis": "Uneven data and supplier maturity means only some stores, DCs and suppliers can use new tools in the first year.",
+      "mechanism": "Poor data quality and manual processes limit model accuracy and supplier collaboration outside the mature segment.",
+      "diagnostic_test": "Score stores, DCs and top suppliers on data completeness, timeliness and process maturity, and map to pilot waves.",
+      "status": "hypothesis"
+    },
+    {
+      "id": "RC-11",
+      "kpi_ids": [
+        "K-05",
+        "K-07",
+        "K-04"
+      ],
+      "issue_id": "I-15",
+      "hypothesis": "The inventory cut conflicts with availability and lost-sales targets unless forecast accuracy and supplier OTD improve first.",
+      "mechanism": "Lower stock with unchanged demand and supply variability increases stockouts.",
+      "diagnostic_test": "Simulate inventory vs service level under current and improved forecast error and supplier OTD scenarios.",
+      "status": "hypothesis"
+    },
+    {
+      "id": "RC-12",
+      "kpi_ids": [
+        "K-03",
+        "K-04",
+        "K-02"
+      ],
+      "issue_id": "I-08",
+      "hypothesis": "Benefits from lower waste, fewer stockouts and higher margin overlap and are likely to be counted more than once.",
+      "mechanism": "The same forecast improvement shows up in three KPIs, inflating the business case.",
+      "diagnostic_test": "Build a benefit ledger mapping each benefit to one primary KPI and owner, and reconcile it to the P&L walk.",
+      "status": "hypothesis"
+    }
+  ],
+  "research_questions": [
+    {
+      "id": "Q-01",
+      "question": "What are typical forecast accuracy levels for grocery retailers at store-SKU level, and what improvements have been achieved with advanced forecasting over 2-3 years?",
+      "metric": "Forecast accuracy (1 - WMAPE) at store-SKU-week level, and percentage-point improvement",
+      "segment": "Grocery retail, fresh and ambient",
+      "geography": "Global, US and Europe",
+      "kpi_ids": [
+        "K-06"
+      ],
+      "search_queries": [
+        "grocery retail demand forecast accuracy benchmark WMAPE store SKU study",
+        "retail demand forecasting machine learning improvement grocery case study peer-reviewed 2020-2024"
+      ]
+    },
+    {
+      "id": "Q-02",
+      "question": "What is typical food waste as a percentage of sales or COGS in grocery retail, and what reductions have peers achieved and over what time?",
+      "metric": "Food waste at retail as % of sales or COGS, and % reduction achieved",
+      "segment": "Supermarkets and grocery chains, fresh categories",
+      "geography": "US and global",
+      "kpi_ids": [
+        "K-03"
+      ],
+      "search_queries": [
+        "supermarket food waste percent of sales benchmark ReFED report",
+        "retail food waste reduction results grocery chains annual report 2021-2024 WRAP FMI"
+      ]
+    },
+    {
+      "id": "Q-03",
+      "question": "What are typical on-shelf availability and out-of-stock rates in grocery retail, and what gains come from replenishment improvements?",
+      "metric": "On-shelf availability % (items in stock on shelf at audit), out-of-stock rate and improvement in points",
+      "segment": "Grocery retail, supermarkets",
+      "geography": "Global, US and Europe",
+      "kpi_ids": [
+        "K-07",
+        "K-04"
+      ],
+      "search_queries": [
+        "on-shelf availability grocery out-of-stock rate benchmark study",
+        "retail out-of-stock global study lost sales percent grocery survey 2019-2024"
+      ]
+    },
+    {
+      "id": "Q-04",
+      "question": "What share of sales is lost to stockouts in grocery retail, and how much is recoverable?",
+      "metric": "Lost sales from stockouts as % of sales and % recovered by interventions",
+      "segment": "Grocery retail",
+      "geography": "Global",
+      "kpi_ids": [
+        "K-04",
+        "K-01"
+      ],
+      "search_queries": [
+        "lost sales out-of-stock percent of grocery revenue research report",
+        "retail stockout cost estimate consumer substitution study grocery"
+      ]
+    },
+    {
+      "id": "Q-05",
+      "question": "What are typical inventory levels (days of inventory) for grocery retailers, and what reductions have been achieved without hurting availability?",
+      "metric": "Days of inventory on hand (inventory/COGS x 365) and % reduction",
+      "segment": "Grocery retail chains, about $500M revenue to large",
+      "geography": "US and Europe",
+      "kpi_ids": [
+        "K-05",
+        "K-07"
+      ],
+      "search_queries": [
+        "grocery retail days inventory outstanding benchmark annual report 2020-2024",
+        "supermarket inventory reduction while maintaining availability case study consultancy report"
+      ]
+    },
+    {
+      "id": "Q-06",
+      "question": "What is typical supplier on-time in-full performance in grocery retail, and what improvements are achievable with supplier collaboration programmes?",
+      "metric": "Supplier OTIF % (on time, in full, defined tolerance) and point improvement over 1-3 years",
+      "segment": "Grocery suppliers to retailers",
+      "geography": "US and Europe",
+      "kpi_ids": [
+        "K-08"
+      ],
+      "search_queries": [
+        "grocery supplier OTIF benchmark retailer fines study",
+        "supplier on-time in-full performance grocery retail survey GS1 report"
+      ]
+    },
+    {
+      "id": "Q-07",
+      "question": "What gross margin levels and gross margin improvements are typical for grocery retailers, and what levers (shrink, markdown, mix) contributed?",
+      "metric": "Gross margin % of sales and basis-point change over 3 years, by driver",
+      "segment": "Grocery retail, mid-sized chains",
+      "geography": "US",
+      "kpi_ids": [
+        "K-02",
+        "K-03"
+      ],
+      "search_queries": [
+        "grocery retail gross margin benchmark FMI annual financial review",
+        "supermarket gross margin improvement waste shrink markdown analysis 2020-2024"
+      ]
+    },
+    {
+      "id": "Q-08",
+      "question": "What revenue growth is realistic from assortment, pricing and promotion optimisation in grocery, and what is the margin effect?",
+      "metric": "Like-for-like sales uplift % and gross margin change in points from assortment and promo optimisation",
+      "segment": "Grocery retail",
+      "geography": "US and Europe",
+      "kpi_ids": [
+        "K-01",
+        "K-02"
+      ],
+      "search_queries": [
+        "grocery assortment optimisation sales uplift study consultancy report",
+        "promotion effectiveness grocery retail margin study academic 2018-2024"
+      ]
+    },
+    {
+      "id": "Q-09",
+      "question": "What typical costs and payback periods apply to AI-driven forecasting and replenishment programmes in grocery that run on existing ERP/POS systems?",
+      "metric": "Total programme cost as % of revenue and payback period in months",
+      "segment": "Grocery retail, mid-sized chains",
+      "geography": "US and Europe",
+      "kpi_ids": [
+        "K-06",
+        "K-03",
+        "K-04"
+      ],
+      "search_queries": [
+        "AI demand forecasting replenishment grocery ROI payback study analyst report",
+        "retail supply chain analytics programme cost benefit grocery benchmark 2021-2024"
+      ]
+    }
+  ]
+}

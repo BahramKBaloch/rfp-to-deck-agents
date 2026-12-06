@@ -1,0 +1,118 @@
+{
+  "persona_summary": "I would not sign this as it stands. The direction is right: keep our existing systems, test a small number of changes, and stop treating the original targets as commitments. But the $257k month-six base case still comes from the programme-wide ramp, not the proposed pilot, and the board papers still carry two different cost totals. Bring me one resolution for a capped first tranche, a pilot estimate Finance can reproduce, and clear authority to stop and restore operations if service, availability or food safety deteriorates. I would consider that pilot decision separately from the wider investment and any reset of board targets.",
+  "rubric": [
+    {
+      "criterion": "evidence_strength",
+      "rationale": "Client baselines and many benchmark figures are traceable, and vendor evidence is more clearly labelled. The proposed pilot return is not grounded in participating stores, and the cross-market evidence is not yet strong enough to support the target recommendations at the precision shown.",
+      "score": 2
+    },
+    {
+      "criterion": "logic_and_structure",
+      "rationale": "The pilot-before-scale storyline is clear, and inventory cash is correctly separated from ROI. But the pilot calculation does not match the pilot plan, cost totals conflict across the papers, and sequential netting within pools does not establish that the pools are mutually exclusive.",
+      "score": 2
+    },
+    {
+      "criterion": "realism_and_honesty",
+      "rationale": "The deck addresses all eight KPIs, cuts unsupported revenue and margin stretches, distinguishes pilot accuracy from enterprise accuracy, and leaves supplier OTD open. The revised margin target is not reconciled to the business case, and the month-six dollars still imply more confidence than the pilot evidence supports.",
+      "score": 3
+    },
+    {
+      "criterion": "constraint_fit",
+      "rationale": "The plan keeps ERP and POS, starts in mature stores, and provides for no-harm floors and tested restoration. The six-month benefit is not substantiated for those stores, the funding baseline is unreconciled, and the inventory model starts before the operating gate allows it.",
+      "score": 2
+    },
+    {
+      "criterion": "executive_clarity",
+      "rationale": "I can quickly see the proposed interventions, the indicative return range and the intended first benefit date. I cannot tell from the opening and closing slides what amount I am authorising now, or whether I am also being asked to adopt new targets at the same meeting.",
+      "score": 3
+    },
+    {
+      "criterion": "actionability",
+      "rationale": "The roadmap has a first-90-day plan, matched controls, month-two inputs and named executive roles. It still lacks a first-tranche cap, quantified client staffing commitments and sufficiently explicit release and rollback authority.",
+      "score": 3
+    }
+  ],
+  "objections": [
+    {
+      "target_id": "SL-09",
+      "category": "overpromise",
+      "severity": "blocker",
+      "finding": "Not resolved: The slide still attributes the $257k base case to about 20 stores without an eligible pilot baseline. The displayed $256,823 can be reproduced from programme-wide run rates and linear ramps, including about $77.7k from fresh forecasts and promo availability, which the slide now expressly excludes. The three named levers reproduce only about $179k on that same programme-wide basis, before any pilot-footprint adjustment.",
+      "check_used": "SL-09 chart versus the base run rates, start months and ramp lengths for LV-01, LV-02, LV-03, LV-04 and LV-08 in the value model.",
+      "required_fix": "Replace the month-six range everywhere with a Finance-reproducible calculation by included lever, using eligible pilot-store and SKU baselines, live weeks and ramp assumptions. If those inputs are not available, withdraw the dollar range and make the matched-control measurement plan and minimum detectable gain explicit pre-launch conditions."
+    },
+    {
+      "target_id": "SL-11",
+      "category": "logic",
+      "severity": "blocker",
+      "finding": "Not resolved: The value-model assumptions still say '$7.99M over 3 years incl. contingency', while the itemised schedule supporting the board slide totals $7.59M. Those figures leave $10k and $410k of cap headroom respectively. The board cannot rely on the stated funding room while both totals remain in the papers.",
+      "check_used": "SL-11 annual cost chart and headroom versus COST-01 through COST-07 and the value-model cost assumption.",
+      "required_fix": "Publish one Finance-approved 36-month cost baseline throughout: pre-contingency cost, included contingency and unallocated headroom. Tie the first tranche, later releases, ROI and payback to that same schedule."
+    },
+    {
+      "target_id": "POOL-LOST",
+      "category": "logic",
+      "severity": "blocker",
+      "finding": "Not resolved: The underlying value model still states that if lost sales are measured at margin, 'the benefit would be about 4x smaller.' At unchanged recovery rates, $7.23M already expressed in recovered margin dollars would not be multiplied by 25% again. The model note gives Finance the wrong direction for the sensitivity.",
+      "check_used": "POOL-LOST valuation assumption versus the business-case bridge from $7.23M recovered retail sales to $1.81M gross profit and the unquantified alternative on SL-10 and SL-14.",
+      "required_fix": "Remove the fourfold-downside statement from the underlying model. Leave the margin-dollar case unquantified until Finance confirms the pool definition and applicable recovery rates; make both revenue recommendations explicitly conditional on a confirmed retail-value basis or a separately supported revenue conversion."
+    },
+    {
+      "target_id": "SL-10",
+      "category": "double_count",
+      "severity": "major",
+      "finding": "Not resolved: The headline is still described as 'netted across pools' and includes LV-08, although the $5M non-waste pool has not been shown to exclude shrink already in POOL-WASTE. The slide calls for returns excluding the shrink pool but does not show them. With low-case returns already close to cost, that omission matters to the funding decision.",
+      "check_used": "SL-10 benefit chart and caveats versus POOL-WASTE, POOL-MD, LV-08 and C-06.",
+      "required_fix": "Show run-rate, 36-month benefit and ROI excluding POOL-MD until Finance verifies it; label the inclusive case as conditional. Include a Finance-owned attribution rule with worked examples for a discounted sale net of the discount, an expiry write-off and receiving shrink."
+    },
+    {
+      "target_id": "SL-15",
+      "category": "clarity",
+      "severity": "major",
+      "finding": "Not resolved: 'Release tranche 1 only' gives me no dollar cap to put in a board resolution. SL-02 still says 'Fund $7.6M' and conditions the return on re-basing targets, while SL-15 separates target approval from both funding and the economics. The first-90-day client roles also have no stated time commitments.",
+      "check_used": "SL-15 decision and client inputs versus the asks on SL-01 and SL-02, the gates on SL-12 and the staffing assumptions in COST-04.",
+      "required_fix": "Put the same resolution on SL-02 and SL-15: approval timing, maximum dollars and scope through Gate 1, remaining unauthorised envelope, and who can release or stop further funding on what evidence. Specify client role and time commitments for the first 90 days. Keep the month-three target decision separate from funding and operating economics."
+    },
+    {
+      "target_id": "SL-13",
+      "category": "constraint",
+      "severity": "major",
+      "finding": "Not resolved: The slide says each floor has 'a named owner' and that a breach triggers rollback, but it does not assign each metric to an accountable role or say who executes restoration. SL-12's Gate 2 lists accuracy and availability without explicitly carrying forward the food-safety and service tests. I should not have to infer what can stop an inventory or ordering change.",
+      "check_used": "SL-13 risk owners and rollback statement versus SL-12 gate criteria, SL-06's food-safety stop rule and C-05.",
+      "required_fix": "Set out the metric owner, cohort, baseline, monitoring cadence, breach trigger and rollback executor for availability, fill rate and food safety. Make all three no-harm tests explicit at every release and require a documented restoration test before each wave."
+    },
+    {
+      "target_id": "K-02",
+      "category": "evidence",
+      "severity": "major",
+      "finding": "Not resolved: The proposed +0.3 to +0.5 point commitment and +1.0 point stretch still have no bridge from the lever economics to Horizon's gross profit. At about $507.2M of base-case sales, a 0.5-point lift is about $2.54M above gross profit at the existing 25% rate. Base-case waste savings and private-label margin alone total about $5M before checking what qualifies or what offsets apply. I cannot tell which dollars Finance is expected to recognise in this KPI.",
+      "check_used": "SL-04 and CL-094 versus baseline gross margin, modelled recovered revenue, and the SL-10 base lever values.",
+      "required_fix": "Show a month-36 gross-margin bridge from baseline sales and gross profit to scenario sales and gross profit. Include only eligible, non-overlapping effects and identify any offsets or excluded items. Until Finance reconciles it, label the range a planning assumption, not a commitment."
+    },
+    {
+      "target_id": "SL-04",
+      "category": "evidence",
+      "severity": "major",
+      "finding": "Not resolved: The promised verified cross-market comparison is still missing. SL-04 gives US and UK availability snapshots and one vendor-reported margin reference, without the sample and measurement detail needed to compare them with Horizon. SL-07 still says 97% is unrealistic 'since' it exceeds the historical US average, which contradicts SL-04's stated use of that average as context.",
+      "check_used": "SL-04 and SL-07 versus EV-020, EV-025, EV-047 and the R-02 benchmark requirement.",
+      "required_fix": "Show a compact benchmark comparison with source, verified year and sample where available, geography, segment, metric basis and transfer limits. Flag gaps rather than implying comparability. On both slides, base the 97% verdict on what the proposed programme can substantiate, not on exceeding an average."
+    },
+    {
+      "target_id": "SL-03",
+      "category": "evidence",
+      "severity": "major",
+      "finding": "Not resolved: SL-05 still says the recommended moves 'fix the shared root cause.' The diagnostic has not established that there is one shared cause, or that the proposed fresh-forecast intervention addresses the principal cause of stockouts.",
+      "check_used": "SL-03 diagnostic hypothesis and unproven-cause callout versus the SL-05 action title and first benefit bullet.",
+      "required_fix": "Make SL-05 conditional on the diagnostic findings. State how results by store and category will determine whether forecasting, replenishment settings, stock records, supplier performance or shelf execution should be addressed first."
+    },
+    {
+      "target_id": "LV-06",
+      "category": "logic",
+      "severity": "major",
+      "finding": "The inventory model starts LV-06 in month 8, but SL-05 and SL-12 put inventory scale-up and cuts after the month-12 gate. Without a split between any non-cut preparatory work and actual inventory release, the cash timing assumes action before the availability safeguard allows it.",
+      "check_used": "LV-06 and CL-083 start dates versus SL-05, SL-12 Gate 2 and the availability constraint.",
+      "required_fix": "Distinguish early analysis or stock transfers from actions that reduce inventory. Align the cash-release ramp to the first authorised reduction after Gate 2 and show when the one-off cash is expected, separately from ROI."
+    }
+  ],
+  "would_sign": false
+}

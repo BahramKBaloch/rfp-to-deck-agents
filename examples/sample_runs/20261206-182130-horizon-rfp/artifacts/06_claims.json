@@ -1,0 +1,1121 @@
+[
+  {
+    "id": "CL-001",
+    "text": "Client-stated Annual revenue: baseline $500M; target $575M within 36 months (required change: +$75M, +15.0% relative in 36 months).",
+    "kind": "fact",
+    "evidence_ids": [
+      "EV-K-01"
+    ],
+    "is_assumption": false,
+    "confidence": "high"
+  },
+  {
+    "id": "CL-002",
+    "text": "Client-stated Gross margin: baseline 25%; target 30% within 36 months (required change: +5.0 pts, +20.0% relative in 36 months).",
+    "kind": "fact",
+    "evidence_ids": [
+      "EV-K-02"
+    ],
+    "is_assumption": false,
+    "confidence": "high"
+  },
+  {
+    "id": "CL-003",
+    "text": "Client-stated Product wastage: baseline $15M; target $7.5M within 36 months (required change: -$7.5M, -50.0% relative in 36 months).",
+    "kind": "fact",
+    "evidence_ids": [
+      "EV-K-03"
+    ],
+    "is_assumption": false,
+    "confidence": "high"
+  },
+  {
+    "id": "CL-004",
+    "text": "Client-stated Lost sales (stockouts): baseline $30M; target $12M within 36 months (required change: -$18M, -60.0% relative in 36 months).",
+    "kind": "fact",
+    "evidence_ids": [
+      "EV-K-04"
+    ],
+    "is_assumption": false,
+    "confidence": "high"
+  },
+  {
+    "id": "CL-005",
+    "text": "Client-stated Average inventory: baseline $65M; target $48.8M within 36 months (required change: -$16.2M, -25.0% relative in 36 months).",
+    "kind": "fact",
+    "evidence_ids": [
+      "EV-K-05"
+    ],
+    "is_assumption": false,
+    "confidence": "high"
+  },
+  {
+    "id": "CL-006",
+    "text": "Client-stated Forecast accuracy: baseline 65%; target 85% within 36 months (required change: +20.0 pts, +30.8% relative in 36 months).",
+    "kind": "fact",
+    "evidence_ids": [
+      "EV-K-06"
+    ],
+    "is_assumption": false,
+    "confidence": "high"
+  },
+  {
+    "id": "CL-007",
+    "text": "Client-stated On-shelf availability: baseline 88%; target 97% within 36 months (required change: +9.0 pts, +10.2% relative in 36 months).",
+    "kind": "fact",
+    "evidence_ids": [
+      "EV-K-07"
+    ],
+    "is_assumption": false,
+    "confidence": "high"
+  },
+  {
+    "id": "CL-008",
+    "text": "Client-stated Supplier on-time delivery: baseline 78%; target 95% within 36 months (required change: +17.0 pts, +21.8% relative in 36 months).",
+    "kind": "fact",
+    "evidence_ids": [
+      "EV-K-08"
+    ],
+    "is_assumption": false,
+    "confidence": "high"
+  },
+  {
+    "id": "CL-009",
+    "text": "Vendor-reported: FalconicLab: SKU-Store Weekly Accuracy (category-weighted) 91.8% (Regional grocery and general merchandise chain, omni-channel).",
+    "kind": "benchmark",
+    "evidence_ids": [
+      "EV-001"
+    ],
+    "is_assumption": false,
+    "confidence": "low"
+  },
+  {
+    "id": "CL-010",
+    "text": "Vendor-reported: FalconicLab: SKU-Store Weekly WAPE, FalconicLab engine 18.3% (Regional grocery and general merchandise chain).",
+    "kind": "benchmark",
+    "evidence_ids": [
+      "EV-002"
+    ],
+    "is_assumption": false,
+    "confidence": "low"
+  },
+  {
+    "id": "CL-011",
+    "text": "Vendor-reported: FalconicLab: SKU-Store Weekly WAPE, legacy ERP (Moving Avg / Prophet) baseline 29.8% (Regional grocery and general merchandise chain).",
+    "kind": "benchmark",
+    "evidence_ids": [
+      "EV-003"
+    ],
+    "is_assumption": false,
+    "confidence": "low"
+  },
+  {
+    "id": "CL-012",
+    "text": "Vendor-reported: FalconicLab: Reduction in WAPE versus legacy 38.4% (Regional grocery and general merchandise chain).",
+    "kind": "benchmark",
+    "evidence_ids": [
+      "EV-004"
+    ],
+    "is_assumption": false,
+    "confidence": "low"
+  },
+  {
+    "id": "CL-013",
+    "text": "Vendor-reported: Amazon Web Services (guest post by More Retail Ltd and Ganit Inc.): Forecasting accuracy improvement for fresh produce (F&V) using Amazon Forecast 76% (Grocery retail, fresh produce (Fruits and Vegetables), India).",
+    "kind": "benchmark",
+    "evidence_ids": [
+      "EV-005"
+    ],
+    "is_assumption": false,
+    "confidence": "low"
+  },
+  {
+    "id": "CL-014",
+    "text": "Vendor-reported: Amazon Web Services (guest post by More Retail Ltd and Ganit Inc.): Baseline store-SKU forecast accuracy using traditional statistical methods 40% (Grocery retail, fresh produce (F&V), India, 2019).",
+    "kind": "benchmark",
+    "evidence_ids": [
+      "EV-006"
+    ],
+    "is_assumption": false,
+    "confidence": "low"
+  },
+  {
+    "id": "CL-015",
+    "text": "Vendor-reported: Amazon Web Services (guest post by More Retail Ltd and Ganit Inc.): Incremental accuracy of ML algorithms vs other models on hard-to-predict (Z bucket) items 10% (Grocery retail, fresh produce, Z bucket SKUs, India).",
+    "kind": "benchmark",
+    "evidence_ids": [
+      "EV-007"
+    ],
+    "is_assumption": false,
+    "confidence": "low"
+  },
+  {
+    "id": "CL-016",
+    "text": "ReFED / U.S. Food Waste Pact: Average unsold food rate, U.S. Food Waste Pact retail signatories, 2024 2.9% (Grocery retail, all departments, United States, 2024).",
+    "kind": "benchmark",
+    "evidence_ids": [
+      "EV-008"
+    ],
+    "is_assumption": false,
+    "confidence": "medium"
+  },
+  {
+    "id": "CL-017",
+    "text": "ReFED / U.S. Food Waste Pact: Year-over-year reduction in average unsold food rate (relative) 1.1% (Pact retail signatories, United States, 2024).",
+    "kind": "benchmark",
+    "evidence_ids": [
+      "EV-009"
+    ],
+    "is_assumption": false,
+    "confidence": "medium"
+  },
+  {
+    "id": "CL-018",
+    "text": "ReFED / U.S. Food Waste Pact: Unsold food rate reduction in Dairy & Eggs and another fresh department (approx.) 12% (Fresh departments (Dairy & Eggs and one other department), United States, 2024).",
+    "kind": "benchmark",
+    "evidence_ids": [
+      "EV-010"
+    ],
+    "is_assumption": false,
+    "confidence": "medium"
+  },
+  {
+    "id": "CL-019",
+    "text": "Pacific Coast Collaborative / ReFED (Pacific Coast Food Waste Commitment): Average unsold food rate in regional grocery stores (2022) 3.2% (Grocery stores, all departments, Pacific Coast region (WA, OR, CA), US, 2022).",
+    "kind": "benchmark",
+    "evidence_ids": [
+      "EV-011"
+    ],
+    "is_assumption": false,
+    "confidence": "medium"
+  },
+  {
+    "id": "CL-020",
+    "text": "Pacific Coast Collaborative / ReFED (Pacific Coast Food Waste Commitment): Lost sales from unsold food as share of annual regional food sales 3.6% (Grocery retail, Pacific Coast region, US, 2022).",
+    "kind": "benchmark",
+    "evidence_ids": [
+      "EV-012"
+    ],
+    "is_assumption": false,
+    "confidence": "medium"
+  },
+  {
+    "id": "CL-021",
+    "text": "Pacific Coast Collaborative / ReFED (Pacific Coast Food Waste Commitment): Unsold food rate in Prepared Foods department 8.4% (Prepared Foods, Pacific Coast region, US, 2022).",
+    "kind": "benchmark",
+    "evidence_ids": [
+      "EV-013"
+    ],
+    "is_assumption": false,
+    "confidence": "high"
+  },
+  {
+    "id": "CL-022",
+    "text": "Pacific Coast Collaborative / ReFED (Pacific Coast Food Waste Commitment): Change in tons of unsold food, average across departments, 2019 to 2022 24.8% (All departments average, Pacific Coast region, US, 2022).",
+    "kind": "benchmark",
+    "evidence_ids": [
+      "EV-014"
+    ],
+    "is_assumption": false,
+    "confidence": "high"
+  },
+  {
+    "id": "CL-023",
+    "text": "ReFED (U.S. Food Waste Pact): Retail unsold food rate (all departments), 2025 3% (Grocery retail, all departments, US, 2025).",
+    "kind": "benchmark",
+    "evidence_ids": [
+      "EV-015"
+    ],
+    "is_assumption": false,
+    "confidence": "high"
+  },
+  {
+    "id": "CL-024",
+    "text": "ReFED (U.S. Food Waste Pact): Unsold food rate trend, 2023 to 2025 3.1% (Grocery retail, all departments, US, 2023).",
+    "kind": "benchmark",
+    "evidence_ids": [
+      "EV-016"
+    ],
+    "is_assumption": false,
+    "confidence": "medium"
+  },
+  {
+    "id": "CL-025",
+    "text": "ReFED (U.S. Food Waste Pact): Unsold food rate, Prepared Foods department, 2025 7.9% (Prepared Foods, US, 2025).",
+    "kind": "benchmark",
+    "evidence_ids": [
+      "EV-017"
+    ],
+    "is_assumption": false,
+    "confidence": "high"
+  },
+  {
+    "id": "CL-026",
+    "text": "ReFED (U.S. Food Waste Pact): Unsold food rate, Produce department, 2025 5.1% (Produce, US, 2025).",
+    "kind": "benchmark",
+    "evidence_ids": [
+      "EV-018"
+    ],
+    "is_assumption": false,
+    "confidence": "high"
+  },
+  {
+    "id": "CL-027",
+    "text": "ReFED (U.S. Food Waste Pact): Unsold food rate, Breads & Bakery, 2025 6% (Breads & Bakery, US, 2025).",
+    "kind": "benchmark",
+    "evidence_ids": [
+      "EV-019"
+    ],
+    "is_assumption": false,
+    "confidence": "medium"
+  },
+  {
+    "id": "CL-028",
+    "text": "NielsenIQ: Total on-shelf availability (OSA) rate, US grocery, full year 2021 94.3% (Grocery (total), US, 2021).",
+    "kind": "benchmark",
+    "evidence_ids": [
+      "EV-020"
+    ],
+    "is_assumption": false,
+    "confidence": "medium"
+  },
+  {
+    "id": "CL-029",
+    "text": "NielsenIQ: Total on-shelf availability (OSA) rate, November 2021 (Thanksgiving period) 93.2% (Grocery (total), US, 2021).",
+    "kind": "benchmark",
+    "evidence_ids": [
+      "EV-021"
+    ],
+    "is_assumption": false,
+    "confidence": "low"
+  },
+  {
+    "id": "CL-030",
+    "text": "NielsenIQ: OSA rate decline in RTE cereals (April to July 2021) 93.8% (RTE cereals and granola, US, 2021).",
+    "kind": "benchmark",
+    "evidence_ids": [
+      "EV-022"
+    ],
+    "is_assumption": false,
+    "confidence": "medium"
+  },
+  {
+    "id": "CL-031",
+    "text": "NielsenIQ: Illustrative OSA rate and implied out-of-shelf rate for RTE cereals 4.2% (RTE cereals, 2022).",
+    "kind": "benchmark",
+    "evidence_ids": [
+      "EV-023"
+    ],
+    "is_assumption": false,
+    "confidence": "low"
+  },
+  {
+    "id": "CL-032",
+    "text": "NielsenIQ: Drop in OSA for toilet paper in November 2021 1.8% (Toilet paper, US, 2021).",
+    "kind": "benchmark",
+    "evidence_ids": [
+      "EV-024"
+    ],
+    "is_assumption": false,
+    "confidence": "low"
+  },
+  {
+    "id": "CL-033",
+    "text": "Retail Economics (with DHL Supply Chain): Average on-shelf availability rate (UK grocery national audit) 89.7% (Grocery retail, all formats and retailers, UK, 2026).",
+    "kind": "benchmark",
+    "evidence_ids": [
+      "EV-025"
+    ],
+    "is_assumption": false,
+    "confidence": "low"
+  },
+  {
+    "id": "CL-034",
+    "text": "Retail Economics (with DHL Supply Chain): Annual UK grocery sales at risk from stock gaps $2.1B (Grocery retail, UK, 2026).",
+    "kind": "benchmark",
+    "evidence_ids": [
+      "EV-026"
+    ],
+    "is_assumption": false,
+    "confidence": "low"
+  },
+  {
+    "id": "CL-035",
+    "text": "Food Marketing Institute (FMI) / Grocery Manufacturers Association (GMA) Trading Partner Alliance: Out-of-stock rate for promoted items 10% (Promoted items, grocery, 2013).",
+    "kind": "benchmark",
+    "evidence_ids": [
+      "EV-027"
+    ],
+    "is_assumption": false,
+    "confidence": "medium"
+  },
+  {
+    "id": "CL-036",
+    "text": "Food Marketing Institute (FMI) / Grocery Manufacturers Association (GMA) Trading Partner Alliance: Share of retailers measuring OSA with physical in-store shelf audits 86% (Retailers, 2014).",
+    "kind": "benchmark",
+    "evidence_ids": [
+      "EV-028"
+    ],
+    "is_assumption": false,
+    "confidence": "high"
+  },
+  {
+    "id": "CL-037",
+    "text": "Grocery Manufacturers Association / NACDS (Gruen & Corsten report): Retailers' annual sales lost due to out-of-stock (OOS) items 4% (FMCG retail, 2002).",
+    "kind": "benchmark",
+    "evidence_ids": [
+      "EV-029"
+    ],
+    "is_assumption": false,
+    "confidence": "medium"
+  },
+  {
+    "id": "CL-038",
+    "text": "Grocery Manufacturers Association / NACDS (Gruen & Corsten report): Average OOS rate (share of items out of stock) 8.3% (FMCG, 2002).",
+    "kind": "benchmark",
+    "evidence_ids": [
+      "EV-030"
+    ],
+    "is_assumption": false,
+    "confidence": "high"
+  },
+  {
+    "id": "CL-039",
+    "text": "Grocery Manufacturers Association / NACDS (Gruen & Corsten report): Estimated lost sales at a 4.1 percent OOS level, adjusted for promoted items and ordering/delivery cycles 2.1% (range 2.1%-2.2%) (Single retailer case study, FMCG, US, 2008).",
+    "kind": "benchmark",
+    "evidence_ids": [
+      "EV-031"
+    ],
+    "is_assumption": false,
+    "confidence": "high"
+  },
+  {
+    "id": "CL-040",
+    "text": "Grocery Manufacturers Association / NACDS (Gruen & Corsten report): Share of OOS items purchased at another retail store 30% (FMCG retail, 2002).",
+    "kind": "benchmark",
+    "evidence_ids": [
+      "EV-032"
+    ],
+    "is_assumption": false,
+    "confidence": "high"
+  },
+  {
+    "id": "CL-041",
+    "text": "Vendor-reported: Kairo Analytics: Median inventory days (DIO) across listed Retail Grocery & General companies 32 days (Retail Grocery & General, 15 listed companies, US and Australia (ASX) listed companies, 2024).",
+    "kind": "benchmark",
+    "evidence_ids": [
+      "EV-033"
+    ],
+    "is_assumption": false,
+    "confidence": "low"
+  },
+  {
+    "id": "CL-042",
+    "text": "Vendor-reported: Kairo Analytics: Inventory days, fastest quartile threshold 29 days (Retail Grocery & General, 15 listed companies, US and Australia (ASX), 2024).",
+    "kind": "benchmark",
+    "evidence_ids": [
+      "EV-034"
+    ],
+    "is_assumption": false,
+    "confidence": "low"
+  },
+  {
+    "id": "CL-043",
+    "text": "Vendor-reported: Kairo Analytics: Inventory days (DIO), Albertsons 31 days (Supermarket chain, US, 2025).",
+    "kind": "benchmark",
+    "evidence_ids": [
+      "EV-035"
+    ],
+    "is_assumption": false,
+    "confidence": "low"
+  },
+  {
+    "id": "CL-044",
+    "text": "Vendor-reported: Kairo Analytics: Inventory days (DIO), Kroger 22 days (Supermarket chain, US, 2025).",
+    "kind": "benchmark",
+    "evidence_ids": [
+      "EV-036"
+    ],
+    "is_assumption": false,
+    "confidence": "low"
+  },
+  {
+    "id": "CL-045",
+    "text": "Vendor-reported: Kairo Analytics: Inventory days (DIO), Woolworths Group 30 days (Supermarket, Australia, 2024).",
+    "kind": "benchmark",
+    "evidence_ids": [
+      "EV-037"
+    ],
+    "is_assumption": false,
+    "confidence": "low"
+  },
+  {
+    "id": "CL-046",
+    "text": "Inventory Turnover Calculator (inventoryturnovercalculator.com): Grocery inventory turnover expressed as days of inventory (COGS-based) 28 days (US grocery stores (NAICS 4451), all firms; supermarkets and convenience food stores, US, 2022).",
+    "kind": "benchmark",
+    "evidence_ids": [
+      "EV-038"
+    ],
+    "is_assumption": false,
+    "confidence": "low"
+  },
+  {
+    "id": "CL-047",
+    "text": "Inventory Turnover Calculator (inventoryturnovercalculator.com): Grocery inventory turnover ratio (COGS/average inventory) 12.9x (US grocery stores (NAICS 4451), all firms, US, 2022).",
+    "kind": "benchmark",
+    "evidence_ids": [
+      "EV-039"
+    ],
+    "is_assumption": false,
+    "confidence": "low"
+  },
+  {
+    "id": "CL-048",
+    "text": "Inventory Turnover Calculator (inventoryturnovercalculator.com): Grocery inventory turnover ratio, 2018 11.9x (US grocery stores (NAICS 4451), all firms, US, 2018).",
+    "kind": "benchmark",
+    "evidence_ids": [
+      "EV-040"
+    ],
+    "is_assumption": false,
+    "confidence": "low"
+  },
+  {
+    "id": "CL-049",
+    "text": "AisleStock.com: Days of inventory on hand, blended grocery store 23 days (range 23 days-30 days) (Conventional supermarkets / grocery stores, US, 2026).",
+    "kind": "benchmark",
+    "evidence_ids": [
+      "EV-041"
+    ],
+    "is_assumption": false,
+    "confidence": "low"
+  },
+  {
+    "id": "CL-050",
+    "text": "AisleStock.com: Kroger inventory turnover 16.3x (Large pure-play grocer (Kroger), US, 2025).",
+    "kind": "benchmark",
+    "evidence_ids": [
+      "EV-042"
+    ],
+    "is_assumption": false,
+    "confidence": "low"
+  },
+  {
+    "id": "CL-051",
+    "text": "AisleStock.com: Days on hand, centre-store dry grocery 20 days (range 20 days-30 days) (Centre-store dry grocery within conventional supermarkets, US, 2026).",
+    "kind": "benchmark",
+    "evidence_ids": [
+      "EV-043"
+    ],
+    "is_assumption": false,
+    "confidence": "low"
+  },
+  {
+    "id": "CL-052",
+    "text": "Vendor-reported: Eightx: Days inventory outstanding (DIO), Sprouts Farmers Market (food/grocery) 26 days (Food/grocery retail (Sprouts Farmers Market), US, 2024).",
+    "kind": "benchmark",
+    "evidence_ids": [
+      "EV-044"
+    ],
+    "is_assumption": false,
+    "confidence": "low"
+  },
+  {
+    "id": "CL-053",
+    "text": "Vendor-reported: Eightx: Typical DIO range for fast-turn consumables (food, pet) 25 days (range 25 days-45 days) (Fast-turn consumables (food, pet), ecommerce brands, 2026).",
+    "kind": "benchmark",
+    "evidence_ids": [
+      "EV-045"
+    ],
+    "is_assumption": false,
+    "confidence": "low"
+  },
+  {
+    "id": "CL-054",
+    "text": "Vendor-reported: Metrobi: Total-store gross margin, independent grocers, fiscal 2025 (vs 27.4% prior year) 27.9% (Independent grocers, US, 2025).",
+    "kind": "benchmark",
+    "evidence_ids": [
+      "EV-046"
+    ],
+    "is_assumption": false,
+    "confidence": "low"
+  },
+  {
+    "id": "CL-055",
+    "text": "Vendor-reported: Metrobi: Total-store gross margin, profit leaders (top 25%) 29% (Independent grocers, profit leaders, US, 2025).",
+    "kind": "benchmark",
+    "evidence_ids": [
+      "EV-047"
+    ],
+    "is_assumption": false,
+    "confidence": "low"
+  },
+  {
+    "id": "CL-056",
+    "text": "Vendor-reported: Metrobi: Average shrink as % of sales 3.9% (Independent grocers, US, 2025).",
+    "kind": "benchmark",
+    "evidence_ids": [
+      "EV-048"
+    ],
+    "is_assumption": false,
+    "confidence": "low"
+  },
+  {
+    "id": "CL-057",
+    "text": "Vendor-reported: Metrobi: Bakery department shrink as % of department sales 7.3% (Independent grocers, bakery, US, 2025).",
+    "kind": "benchmark",
+    "evidence_ids": [
+      "EV-049"
+    ],
+    "is_assumption": false,
+    "confidence": "low"
+  },
+  {
+    "id": "CL-058",
+    "text": "International Fresh Produce Association (IFPA): Produce department gross margin % of sales 39% (Supermarket produce department (national average), US, 2025).",
+    "kind": "benchmark",
+    "evidence_ids": [
+      "EV-050"
+    ],
+    "is_assumption": false,
+    "confidence": "medium"
+  },
+  {
+    "id": "CL-059",
+    "text": "International Fresh Produce Association (IFPA): Produce shrink as % of produce sales 6% (Supermarket produce department (national average), US, 2025).",
+    "kind": "benchmark",
+    "evidence_ids": [
+      "EV-051"
+    ],
+    "is_assumption": false,
+    "confidence": "medium"
+  },
+  {
+    "id": "CL-060",
+    "text": "International Fresh Produce Association (IFPA): Produce contribution estimate (% of sales) after labor and shrink 25% (Supermarket produce department (national average), US, 2025).",
+    "kind": "benchmark",
+    "evidence_ids": [
+      "EV-052"
+    ],
+    "is_assumption": false,
+    "confidence": "high"
+  },
+  {
+    "id": "CL-061",
+    "text": "National Grocers Association (NGA) and FMS Solutions: Gross margin % of sales, independent grocers 27.4% (Independent grocers, US, 2024).",
+    "kind": "benchmark",
+    "evidence_ids": [
+      "EV-053"
+    ],
+    "is_assumption": false,
+    "confidence": "medium"
+  },
+  {
+    "id": "CL-062",
+    "text": "National Grocers Association (NGA) and FMS Solutions: Shrink as % of sales, independent grocers 3.5% (Independent grocers, US, 2024).",
+    "kind": "benchmark",
+    "evidence_ids": [
+      "EV-054"
+    ],
+    "is_assumption": false,
+    "confidence": "high"
+  },
+  {
+    "id": "CL-063",
+    "text": "Vendor-reported: Parity AI: Total store gross margin, independent grocers (fiscal 2025), up from 27.4% prior year 27.9% (Independent grocers, US, 2025).",
+    "kind": "benchmark",
+    "evidence_ids": [
+      "EV-055"
+    ],
+    "is_assumption": false,
+    "confidence": "low"
+  },
+  {
+    "id": "CL-064",
+    "text": "Vendor-reported: Parity AI: Gross margin of grocery stores (NAICS 4451), % of sales 28% (Grocery stores (NAICS 4451), US, 2022).",
+    "kind": "benchmark",
+    "evidence_ids": [
+      "EV-056"
+    ],
+    "is_assumption": false,
+    "confidence": "low"
+  },
+  {
+    "id": "CL-065",
+    "text": "Vendor-reported: Parity AI: Gross margin of top-quartile independents versus field average 29% (Top-quartile independent grocers, US, 2025).",
+    "kind": "benchmark",
+    "evidence_ids": [
+      "EV-057"
+    ],
+    "is_assumption": false,
+    "confidence": "low"
+  },
+  {
+    "id": "CL-066",
+    "text": "Vendor-reported: Parity AI: Shrink as % of sales, independent grocers, fiscal 2025 (up from 3.5%) 3.9% (Independent grocers, US, 2025).",
+    "kind": "benchmark",
+    "evidence_ids": [
+      "EV-058"
+    ],
+    "is_assumption": false,
+    "confidence": "low"
+  },
+  {
+    "id": "CL-067",
+    "text": "Vendor-reported: Parity AI: Shrink as % of department sales in bakery (fresh departments, FMS/NGA study) 7.3% (Independent grocers, bakery department, US, 2025).",
+    "kind": "benchmark",
+    "evidence_ids": [
+      "EV-059"
+    ],
+    "is_assumption": false,
+    "confidence": "low"
+  },
+  {
+    "id": "CL-068",
+    "text": "Vendor-reported: FMS Solutions (The Shelby Report, republished): Total store gross margin, % of sales, independent grocers (prior year to latest year) 27.9% (Independent grocers (average), United States, 2026).",
+    "kind": "benchmark",
+    "evidence_ids": [
+      "EV-060"
+    ],
+    "is_assumption": false,
+    "confidence": "low"
+  },
+  {
+    "id": "CL-069",
+    "text": "Vendor-reported: FMS Solutions (The Shelby Report, republished): Total store gross margin, profit leaders (top 25%) vs field 29% (Independent grocers, profit leaders (top 25%), United States, 2026).",
+    "kind": "benchmark",
+    "evidence_ids": [
+      "EV-061"
+    ],
+    "is_assumption": false,
+    "confidence": "low"
+  },
+  {
+    "id": "CL-070",
+    "text": "Vendor-reported: FMS Solutions (The Shelby Report, republished): Shrink as % of sales, total store (prior year to latest year) 3.9% (Independent grocers (average), United States, 2026).",
+    "kind": "benchmark",
+    "evidence_ids": [
+      "EV-062"
+    ],
+    "is_assumption": false,
+    "confidence": "low"
+  },
+  {
+    "id": "CL-071",
+    "text": "Vendor-reported: FMS Solutions (The Shelby Report, republished): Shrink as % of sales in deli department 6.8% (Independent grocers, deli department, United States, 2026).",
+    "kind": "benchmark",
+    "evidence_ids": [
+      "EV-063"
+    ],
+    "is_assumption": false,
+    "confidence": "low"
+  },
+  {
+    "id": "CL-072",
+    "text": "Vendor-reported: FMS Solutions (The Shelby Report, republished): Fresh perimeter (meat, deli, bakery, seafood) share of sales, profit leaders vs others (mix lever) 31.4% (Independent grocers, profit leaders vs the rest (25.1%), United States, 2026).",
+    "kind": "benchmark",
+    "evidence_ids": [
+      "EV-064"
+    ],
+    "is_assumption": false,
+    "confidence": "low"
+  },
+  {
+    "id": "CL-073",
+    "text": "Vendor-reported: Assora: Category gross margin improvement in dairy after private label mix optimisation +2.2 pts (Grocery retail, dairy (yogurt, cream, butter, soft cheese), Europe).",
+    "kind": "benchmark",
+    "evidence_ids": [
+      "EV-065"
+    ],
+    "is_assumption": false,
+    "confidence": "low"
+  },
+  {
+    "id": "CL-074",
+    "text": "Vendor-reported: Assora: Gross margin outperformance of European grocers with strong private label programs +3 pts (range +3 pts-+5 pts) (Grocery retail, private label programs, Europe).",
+    "kind": "benchmark",
+    "evidence_ids": [
+      "EV-066"
+    ],
+    "is_assumption": false,
+    "confidence": "low"
+  },
+  {
+    "id": "CL-075",
+    "text": "Vendor-reported: Assora: Increase in private label penetration in dairy during pilot +6.3 pts (Grocery retail, dairy, Europe).",
+    "kind": "benchmark",
+    "evidence_ids": [
+      "EV-067"
+    ],
+    "is_assumption": false,
+    "confidence": "low"
+  },
+  {
+    "id": "CL-076",
+    "text": "Vendor-reported: Assora: Increase in private label average selling price in yogurt 4.8% (Grocery retail, yogurt, Europe).",
+    "kind": "benchmark",
+    "evidence_ids": [
+      "EV-068"
+    ],
+    "is_assumption": false,
+    "confidence": "low"
+  },
+  {
+    "id": "CL-077",
+    "text": "Nucleus Research: Return on investment from Logile Fresh Inventory Management Suite at Vallarta Supermarkets 1070% (Grocery chain (fresh inventory management, production planning), California, US).",
+    "kind": "benchmark",
+    "evidence_ids": [
+      "EV-069"
+    ],
+    "is_assumption": false,
+    "confidence": "medium"
+  },
+  {
+    "id": "CL-078",
+    "text": "Fresh forecast and order optimisation on existing data: captures 12-32% (base 20%) of Product wastage and fresh shrink, $1.7M-$3.9M a year at full run-rate, from month 4.",
+    "kind": "estimate",
+    "evidence_ids": [
+      "EV-004",
+      "EV-014",
+      "EV-010"
+    ],
+    "is_assumption": false,
+    "confidence": "medium"
+  },
+  {
+    "id": "CL-079",
+    "text": "Markdown timing and expiry management: captures 5-18% (base 10%) of Product wastage and fresh shrink, $750k-$2.7M a year at full run-rate, from month 3.",
+    "kind": "estimate",
+    "evidence_ids": [
+      "EV-009",
+      "EV-018",
+      "EV-051"
+    ],
+    "is_assumption": false,
+    "confidence": "medium"
+  },
+  {
+    "id": "CL-080",
+    "text": "Replenishment parameter reset for stockout hotspots: captures 8-25% (base 15%) of Lost sales from stockouts (addressable), $600k-$1.9M a year at full run-rate, from month 3.",
+    "kind": "estimate",
+    "evidence_ids": [
+      "EV-031",
+      "EV-032",
+      "EV-020"
+    ],
+    "is_assumption": false,
+    "confidence": "medium"
+  },
+  {
+    "id": "CL-081",
+    "text": "Promo uplift forecasting and promo availability: captures 3-12% (base 6%) of Lost sales from stockouts (addressable), $207k-$675k a year at full run-rate, from month 6.",
+    "kind": "estimate",
+    "evidence_ids": [
+      "EV-027"
+    ],
+    "is_assumption": false,
+    "confidence": "medium"
+  },
+  {
+    "id": "CL-082",
+    "text": "Targeted supplier OTD programme: captures 2-10% (base 5%) of Lost sales from stockouts (addressable), $134k-$495k a year at full run-rate, from month 9.",
+    "kind": "estimate",
+    "evidence_ids": [],
+    "is_assumption": true,
+    "confidence": "low"
+  },
+  {
+    "id": "CL-083",
+    "text": "Inventory rebalancing and safety-stock reduction: captures 5-16% (base 10%) of Inventory release, from month 8.",
+    "kind": "estimate",
+    "evidence_ids": [
+      "EV-033",
+      "EV-041",
+      "EV-038"
+    ],
+    "is_assumption": true,
+    "confidence": "low"
+  },
+  {
+    "id": "CL-084",
+    "text": "Private-label and assortment margin optimisation (margin only): captures 3-18% (base 8%) of Promo and private-label mix margin pool, $300k-$1.8M a year at full run-rate, from month 7.",
+    "kind": "estimate",
+    "evidence_ids": [
+      "EV-065",
+      "EV-066"
+    ],
+    "is_assumption": true,
+    "confidence": "low"
+  },
+  {
+    "id": "CL-085",
+    "text": "Shrink measurement and control: captures 5-22% (base 12%) of Markdown and shrink margin leak (non-waste), $250k-$1.1M a year at full run-rate, from month 5.",
+    "kind": "estimate",
+    "evidence_ids": [
+      "EV-054",
+      "EV-058"
+    ],
+    "is_assumption": true,
+    "confidence": "low"
+  },
+  {
+    "id": "CL-086",
+    "text": "Forecast accuracy and data-quality foundation: captures 0-0% (base 0%) of , from month 3.",
+    "kind": "estimate",
+    "evidence_ids": [
+      "EV-002",
+      "EV-003"
+    ],
+    "is_assumption": true,
+    "confidence": "low"
+  },
+  {
+    "id": "CL-087",
+    "text": "Annual run-rate benefit at full ramp: $4M-$12.6M (base $7.4M), net of pool overlaps.",
+    "kind": "estimate",
+    "evidence_ids": [
+      "EV-002",
+      "EV-003",
+      "EV-004",
+      "EV-009",
+      "EV-010",
+      "EV-014",
+      "EV-018",
+      "EV-020",
+      "EV-027",
+      "EV-031",
+      "EV-032",
+      "EV-033",
+      "EV-038",
+      "EV-041",
+      "EV-051",
+      "EV-054",
+      "EV-058",
+      "EV-065",
+      "EV-066"
+    ],
+    "is_assumption": false,
+    "confidence": "medium"
+  },
+  {
+    "id": "CL-088",
+    "text": "Cumulative benefit over 36 months: $8.5M-$27.1M (base $15.9M).",
+    "kind": "estimate",
+    "evidence_ids": [
+      "EV-002",
+      "EV-003",
+      "EV-004",
+      "EV-009",
+      "EV-010",
+      "EV-014",
+      "EV-018",
+      "EV-020",
+      "EV-027",
+      "EV-031",
+      "EV-032",
+      "EV-033",
+      "EV-038",
+      "EV-041",
+      "EV-051",
+      "EV-054",
+      "EV-058",
+      "EV-065",
+      "EV-066"
+    ],
+    "is_assumption": false,
+    "confidence": "medium"
+  },
+  {
+    "id": "CL-089",
+    "text": "Programme cost $7.6M against a cap of $8M (headroom $410k).",
+    "kind": "estimate",
+    "evidence_ids": [],
+    "is_assumption": true,
+    "confidence": "medium"
+  },
+  {
+    "id": "CL-090",
+    "text": "ROI over 36 months: 0.1x-2.6x (base 1.1x); base-case payback in month 17.",
+    "kind": "estimate",
+    "evidence_ids": [
+      "EV-002",
+      "EV-003",
+      "EV-004",
+      "EV-009",
+      "EV-010",
+      "EV-014",
+      "EV-018",
+      "EV-020",
+      "EV-027",
+      "EV-031",
+      "EV-032",
+      "EV-033",
+      "EV-038",
+      "EV-041",
+      "EV-051",
+      "EV-054",
+      "EV-058",
+      "EV-065",
+      "EV-066"
+    ],
+    "is_assumption": false,
+    "confidence": "medium"
+  },
+  {
+    "id": "CL-091",
+    "text": "Benefit realised by month 6: $140k-$429k (base $257k).",
+    "kind": "estimate",
+    "evidence_ids": [
+      "EV-002",
+      "EV-003",
+      "EV-004",
+      "EV-009",
+      "EV-010",
+      "EV-014",
+      "EV-018",
+      "EV-020",
+      "EV-027",
+      "EV-031",
+      "EV-032",
+      "EV-033",
+      "EV-038",
+      "EV-041",
+      "EV-051",
+      "EV-054",
+      "EV-058",
+      "EV-065",
+      "EV-066"
+    ],
+    "is_assumption": false,
+    "confidence": "medium"
+  },
+  {
+    "id": "CL-092",
+    "text": "One-off working-capital release of $3.2M-$10.4M (base $6.5M), kept out of recurring benefits and ROI.",
+    "kind": "estimate",
+    "evidence_ids": [
+      "EV-002",
+      "EV-003",
+      "EV-004",
+      "EV-009",
+      "EV-010",
+      "EV-014",
+      "EV-018",
+      "EV-020",
+      "EV-027",
+      "EV-031",
+      "EV-032",
+      "EV-033",
+      "EV-038",
+      "EV-041",
+      "EV-051",
+      "EV-054",
+      "EV-058",
+      "EV-065",
+      "EV-066"
+    ],
+    "is_assumption": false,
+    "confidence": "medium"
+  },
+  {
+    "id": "CL-093",
+    "text": "Annual revenue target (+$75M, +15.0% relative in 36 months) is unrealistic; evidence-backed range +$5M to +$12.3M in 36 months (about +1% to +2.5%; base +$7.2M from recovered lost sales); recommended target: Committed +$5M to +$7M; stretch up to +$12M within 36 months (about +1.4% to +2.4%).",
+    "kind": "estimate",
+    "evidence_ids": [
+      "EV-029",
+      "EV-031",
+      "EV-012",
+      "EV-001"
+    ],
+    "is_assumption": false,
+    "confidence": "medium"
+  },
+  {
+    "id": "CL-094",
+    "text": "Gross margin target (+5.0 pts, +20.0% relative in 36 months) is unrealistic; evidence-backed range +0.3 pts to +1.0 pts in 36 months (base about +0.5 pts); recommended target: Committed +0.3 pts to +0.5 pts; stretch +1.0 pt (25.3% to 26.0%) in 36 months.",
+    "kind": "estimate",
+    "evidence_ids": [
+      "EV-046",
+      "EV-047",
+      "EV-061",
+      "EV-056",
+      "EV-065"
+    ],
+    "is_assumption": false,
+    "confidence": "medium"
+  },
+  {
+    "id": "CL-095",
+    "text": "Product wastage target (-$7.5M, -50.0% relative in 36 months) is unrealistic; evidence-backed range -$2.3M to -$6.6M in 36 months (about -16% to -44%; base -$4.2M, -28%); recommended target: Committed -$4.2M (-28%); stretch -$6.6M (-44%) in 36 months.",
+    "kind": "estimate",
+    "evidence_ids": [
+      "EV-014",
+      "EV-010",
+      "EV-009",
+      "EV-018",
+      "EV-051"
+    ],
+    "is_assumption": false,
+    "confidence": "medium"
+  },
+  {
+    "id": "CL-096",
+    "text": "Lost sales (stockouts) target (-$18M, -60.0% relative in 36 months) is unrealistic; evidence-backed range -$3.9M to -$12.3M in 36 months (about -13% to -41%; base -$7.2M, -24%); recommended target: Committed -$7M (-24%); stretch -$12M (-41%) in 36 months.",
+    "kind": "estimate",
+    "evidence_ids": [
+      "EV-029",
+      "EV-031",
+      "EV-032",
+      "EV-027"
+    ],
+    "is_assumption": false,
+    "confidence": "medium"
+  },
+  {
+    "id": "CL-097",
+    "text": "Average inventory target (-$16.2M, -25.0% relative in 36 months) is unrealistic; evidence-backed range -$3.3M to -$10.4M in 36 months (about -5% to -16%; base -$6.5M, -10%); recommended target: Committed -$6.5M (-10%); stretch -$10.4M (-16%) in 36 months.",
+    "kind": "estimate",
+    "evidence_ids": [
+      "EV-033",
+      "EV-036",
+      "EV-041",
+      "EV-038"
+    ],
+    "is_assumption": false,
+    "confidence": "medium"
+  },
+  {
+    "id": "CL-098",
+    "text": "Forecast accuracy target (+20.0 pts, +30.8% relative in 36 months) is stretch; evidence-backed range +8 pts to +20 pts in 36 months (pilot categories can reach the upper end; enterprise-wide base about +10 pts); recommended target: Committed +10 pts (about 75%) enterprise-wide; stretch 85% in pilot categories, within 36 months.",
+    "kind": "estimate",
+    "evidence_ids": [
+      "EV-001",
+      "EV-002",
+      "EV-003",
+      "EV-004",
+      "EV-005"
+    ],
+    "is_assumption": false,
+    "confidence": "medium"
+  },
+  {
+    "id": "CL-099",
+    "text": "On-shelf availability target (+9.0 pts, +10.2% relative in 36 months) is unrealistic; evidence-backed range +2 pts to +6 pts in 36 months (base about +4 pts; 90% to 94%); recommended target: Committed 92%; stretch 94% (+4 pts to +6 pts) in 36 months, after fixing the measurement basis.",
+    "kind": "estimate",
+    "evidence_ids": [
+      "EV-020",
+      "EV-025",
+      "EV-030",
+      "EV-028"
+    ],
+    "is_assumption": false,
+    "confidence": "medium"
+  },
+  {
+    "id": "CL-100",
+    "text": "Supplier on-time delivery target (+17.0 pts, +21.8% relative in 36 months) is undeterminable; evidence-backed range undeterminable; provisional assumption +3 pts to +8 pts in 36 months; recommended target: Define OTD and baseline by supplier in the first 90 days; provisional (assumption) +3 pts to +8 pts, to be fixed at Gate 1.",
+    "kind": "estimate",
+    "evidence_ids": [],
+    "is_assumption": true,
+    "confidence": "low"
+  }
+]

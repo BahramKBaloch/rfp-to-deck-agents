@@ -1,0 +1,204 @@
+{
+  "slides": [
+    {
+      "order": 1,
+      "archetype": "title",
+      "section": "Cover",
+      "action_title": "Which moves within $8M should Horizon fund, and which targets must be re-based?",
+      "purpose": "Frame the decision question for the board: profit erosion from weak forecasts, stockouts and waste, under an $8M cap with no ERP/POS replacement.",
+      "requirement_ids": [
+        "R-08"
+      ],
+      "key_line_index": -1
+    },
+    {
+      "order": 2,
+      "archetype": "exec_summary",
+      "section": "Executive summary",
+      "action_title": "A $7.6M programme could model $4.2M-$13.3M a year if seven targets are re-based",
+      "purpose": "State the governing thought, the run-rate prize as a range, the honest target view (seven of eight re-based, OTD undeterminable), month-6 pilots and the ask.",
+      "requirement_ids": [
+        "R-07",
+        "R-08",
+        "R-09",
+        "R-10",
+        "R-11",
+        "R-12",
+        "R-13",
+        "R-14"
+      ],
+      "key_line_index": -1
+    },
+    {
+      "order": 3,
+      "archetype": "chart_insight",
+      "section": "Diagnostic",
+      "action_title": "Forecast error drives both the $15M waste and $30M stockout pools",
+      "purpose": "Show the two value pools against benchmarks (US OSA 94.3%, peer waste reductions), trace them to fresh over-ordering and hotspot stockouts, and flag which root causes remain hypotheses to test in the diagnostic.",
+      "requirement_ids": [
+        "R-01",
+        "R-02",
+        "R-09"
+      ],
+      "key_line_index": 0
+    },
+    {
+      "order": 4,
+      "archetype": "table_insight",
+      "section": "Target realism",
+      "action_title": "Six targets are unrealistic, forecast accuracy is a stretch, supplier OTD is undeterminable",
+      "purpose": "RAG table of all eight KPIs with required vs evidenced range and recommended committed/stretch targets (e.g. wastage -28%/-44%, OSA 91%/93%, margin ~26%/27%), plus the internal conflicts such as inventory -25% vs 97% availability.",
+      "requirement_ids": [
+        "R-10",
+        "R-11",
+        "R-02",
+        "R-09"
+      ],
+      "key_line_index": 1
+    },
+    {
+      "order": 5,
+      "archetype": "cards",
+      "section": "Solution: supply & demand",
+      "action_title": "Store-SKU fresh forecasts and maturity-gated waves fix the shared root cause",
+      "purpose": "Present fresh forecasting pilot and scale-up, targeted supplier OTD programme for 20-30 suppliers and guardrailed inventory rebalancing, and state we will not cut inventory 25% regardless of availability.",
+      "requirement_ids": [
+        "R-04",
+        "R-15",
+        "R-16",
+        "R-11"
+      ],
+      "key_line_index": 0
+    },
+    {
+      "order": 6,
+      "archetype": "cards",
+      "section": "Solution: waste & margin",
+      "action_title": "Markdown, expiry and shrink rules on existing systems cut waste fastest",
+      "purpose": "Show markdown/expiry rules, shrink and receiving control and the 150-store roll-out, with food-safety guardrails and exclusions (no shelf-life relaxation, no ESL or CCTV).",
+      "requirement_ids": [
+        "R-05",
+        "R-13",
+        "R-16"
+      ],
+      "key_line_index": 0
+    },
+    {
+      "order": 7,
+      "archetype": "two_text",
+      "section": "Solution: sales growth",
+      "action_title": "Sales growth comes from recovered stockouts and private label, not price cuts",
+      "purpose": "Cover availability, promo-aware forecasting, assortment and private-label mix, and explain why broad price cuts, deeper promos and new stores are out of scope, so +$75M is not pursued.",
+      "requirement_ids": [
+        "R-03",
+        "R-11"
+      ],
+      "key_line_index": 1
+    },
+    {
+      "order": 8,
+      "archetype": "two_text",
+      "section": "Solution: data & AI",
+      "action_title": "A SaaS forecasting layer on existing ERP, POS and WMS avoids re-platforming",
+      "purpose": "Describe data-quality foundation, API integration with fallback, model monitoring and governance, and exclusions (no ERP/POS replacement, no data-lake rebuild).",
+      "requirement_ids": [
+        "R-06",
+        "R-14",
+        "R-15"
+      ],
+      "key_line_index": 0
+    },
+    {
+      "order": 9,
+      "archetype": "chart_insight",
+      "section": "Quick wins",
+      "action_title": "Month 3-5 pilots could deliver measurable benefit of $140k-$429k by month 6",
+      "purpose": "Chart cumulative realised benefit to month 6 from hotspot resets, markdown/expiry rules and shrink control in ~20 data-mature stores versus control stores.",
+      "requirement_ids": [
+        "R-13",
+        "R-15"
+      ],
+      "key_line_index": 2
+    },
+    {
+      "order": 10,
+      "archetype": "chart_insight",
+      "section": "Business case: benefits, costs, ROI, risks, roadmap",
+      "action_title": "Modelled levers could return $4.2M-$13.3M a year net of overlaps, base $7.8M",
+      "purpose": "Benefits waterfall by lever applied to remaining pools (no double count), recovered revenue counted at 25% margin, $3.2M-$10.4M inventory cash kept out of recurring benefit.",
+      "requirement_ids": [
+        "R-07",
+        "R-17",
+        "R-09"
+      ],
+      "key_line_index": 3
+    },
+    {
+      "order": 11,
+      "archetype": "chart_insight",
+      "section": "Business case: costs and ROI",
+      "action_title": "$7.6M cost fits the $8M cap, but ROI of 0.2x-2.8x leaves thin headroom",
+      "purpose": "Show cost by year vs cap ($410k headroom), ROI range and base payback in month 17, and the sensitivity that the low case barely covers cost and lost sales at margin cut stockout benefit fourfold.",
+      "requirement_ids": [
+        "R-07",
+        "R-12",
+        "R-09"
+      ],
+      "key_line_index": 3
+    },
+    {
+      "order": 12,
+      "archetype": "roadmap",
+      "section": "Roadmap",
+      "action_title": "Quick wins first, then scale only through gates at months 6, 12 and 24",
+      "purpose": "Lay out mobilise (M1-3), quick wins (M3-6), foundation (M4-12) and scale (M12-30) phases with stage-gate criteria and the month-3 board re-basing decision.",
+      "requirement_ids": [
+        "R-07",
+        "R-13",
+        "R-15"
+      ],
+      "key_line_index": 2
+    },
+    {
+      "order": 13,
+      "archetype": "risks",
+      "section": "Risks",
+      "action_title": "Hard guardrails with automatic rollback protect availability, food safety and service",
+      "purpose": "Present the seven risks with owners and mitigations, highlighting data quality, staff overrides, inventory cuts harming OSA and benefit shortfall, plus the guardrail floors.",
+      "requirement_ids": [
+        "R-16",
+        "R-07",
+        "R-15",
+        "R-17"
+      ],
+      "key_line_index": 3
+    },
+    {
+      "order": 14,
+      "archetype": "two_text",
+      "section": "Assumptions and data gaps",
+      "action_title": "Supplier OTD, shrink, promo levers and lost-sales basis remain assumptions to validate",
+      "purpose": "List assumption-only levers and undefined items (KPI formulas, lost-sales retail vs margin, cap scope, margin base, inventory days) and what the client must confirm.",
+      "requirement_ids": [
+        "R-09",
+        "R-11",
+        "R-17"
+      ],
+      "key_line_index": 4
+    },
+    {
+      "order": 15,
+      "archetype": "two_text",
+      "section": "Decision and next steps",
+      "action_title": "By month 2, confirm cap scope, KPI definitions, data access and ledger owners",
+      "purpose": "State the exact decisions: cap covers capex and opex, sign off four KPI definitions, provide store-level data to pick wave-1 pilots, name benefit-ledger owners, and adopt re-based targets at month 3.",
+      "requirement_ids": [
+        "R-07",
+        "R-10",
+        "R-12",
+        "R-17"
+      ],
+      "key_line_index": 4
+    }
+  ]
+}

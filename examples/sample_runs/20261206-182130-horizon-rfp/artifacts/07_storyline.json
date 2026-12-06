@@ -1,0 +1,80 @@
+{
+  "situation": "Horizon Retail Group runs 150 stores, 4 DCs, 25,000 SKUs and 450 suppliers on $500M revenue and a 25% gross margin. It reports $15M of annual wastage, $30M of lost sales from stockouts, $65M of average inventory, 65% forecast accuracy and 88% on-shelf availability.",
+  "complication": "Weak forecasts are eroding profit through waste and empty shelves, but the board's 36-month targets (+$75M revenue, +5 pts margin, -50% waste, -60% lost sales, -25% inventory, 97% availability) go well beyond what the evidence supports, and several pull against each other. The fix must also fit an $8M cap, show measurable benefit within six months, avoid ERP/POS replacement, work with uneven data and supplier maturity, protect availability and food safety, and count each benefit once.",
+  "question": "Which forecasting, replenishment and waste levers should Horizon fund within $8M and on its existing systems, and which 36-month targets should the board commit to instead of the current ones?",
+  "answer": "Start with wave 1 pilots in about 20 data-mature stores from months 3-5: markdown and expiry control, hotspot replenishment resets and shrink control. Then scale fresh forecast and order optimisation, promo availability and supplier and inventory levers through stage gates, with no-harm floors on availability and food safety. At the same time, re-base the board targets to evidence-backed committed and stretch ranges: a modelled $4M-$12.6M annual run-rate benefit for $7.6M of cost, plus a one-off cash release of $3.2M-$10.4M.",
+  "governing_thought": "On its existing systems and within $8M, Horizon can target $4M-$12.6M annual run-rate benefit from fresh forecasting, hotspot replenishment and expiry control, provided the board re-bases the targets the evidence cannot support.",
+  "key_lines": [
+    {
+      "message": "Most of the recoverable value sits in two pools: the $15M of wastage and the $30M of stockout lost sales. Our working hypothesis is that forecast error on fresh and promoted items in a minority of categories, stores and days drives both, and the first 90 days will test this. Even so, only part of each pool can be captured: peers cut waste by about 12-25%, and about 30% of out-of-stock demand goes to competitors.",
+      "claim_ids": [
+        "CL-003",
+        "CL-004",
+        "CL-018",
+        "CL-022",
+        "CL-037",
+        "CL-039",
+        "CL-040",
+        "CL-078",
+        "CL-080"
+      ]
+    },
+    {
+      "message": "We must tell the board plainly that six of the eight targets are unrealistic, one is stretch and one cannot be assessed yet. We recommend re-basing them:\n- Revenue: +$5M-$7M committed (up to +$12M stretch)\n- Gross margin: +0.3-0.5 pts (stretch +1.0 pt)\n- Waste: -28% (stretch -44%)\n- Lost sales: -24% (stretch -41%)\n- Inventory: -10% (stretch -16%)\n- Availability: 92% (stretch 94%); 97% is above the US average of 94.3%\n- Forecast accuracy: 75% enterprise-wide, with 85% only in pilot categories\n- Supplier OTD: to be fixed at Gate 1 once it is defined",
+      "claim_ids": [
+        "CL-001",
+        "CL-002",
+        "CL-005",
+        "CL-006",
+        "CL-007",
+        "CL-008",
+        "CL-028",
+        "CL-033",
+        "CL-055",
+        "CL-093",
+        "CL-094",
+        "CL-095",
+        "CL-096",
+        "CL-097",
+        "CL-098",
+        "CL-099",
+        "CL-100"
+      ]
+    },
+    {
+      "message": "We can meet the six-month test inside the constraints by starting markdown and expiry control, hotspot replenishment resets and shrink control in mature wave 1 stores in months 3-5. We will measure pilot waste and out-of-stocks against matched controls. Booked benefit by month 6 is small ($140k-$429k), so these are leading indicators, not the full prize. Availability, food safety and fill-rate floors carry named owners and rollback triggers.",
+      "claim_ids": [
+        "CL-079",
+        "CL-080",
+        "CL-085",
+        "CL-086",
+        "CL-091"
+      ]
+    },
+    {
+      "message": "The business case is a modelled scenario to be validated:\n- Programme cost of $7.6M stays within the $8M cap, with $410k headroom.\n- Annual run-rate benefit at full ramp is $4M-$12.6M before programme costs, netted across pools, or $8.5M-$27.1M cumulative over 36 months.\n- ROI is 0.1x-2.6x (base 1.1x) with base-case payback in month 17.\n- The supplier, private-label and shrink levers rest on assumptions rather than evidence.\n- The $3.2M-$10.4M inventory release is one-off cash and is excluded from ROI.\nIn the low case returns are thin, which is why expansion is stage-gated.",
+      "claim_ids": [
+        "CL-082",
+        "CL-083",
+        "CL-084",
+        "CL-085",
+        "CL-087",
+        "CL-088",
+        "CL-089",
+        "CL-090",
+        "CL-092"
+      ]
+    },
+    {
+      "message": "To start, we need Horizon to:\n- Agree definitions for forecast accuracy, availability, supplier OTD and lost sales (retail versus margin value).\n- Have Finance map write-offs, markdowns and shrink to exclusive pools, so no benefit is counted twice.\n- Confirm whether the $8M cap covers both capex and opex.\n- Provide a supplier-level OTD baseline and data-maturity scores, so the pilot waves are chosen on facts by month 2.",
+      "claim_ids": [
+        "CL-004",
+        "CL-006",
+        "CL-007",
+        "CL-008",
+        "CL-089",
+        "CL-100"
+      ]
+    }
+  ]
+}

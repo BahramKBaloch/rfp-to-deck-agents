@@ -1,0 +1,24 @@
+{
+  "rfp_path": "runs/_uploads/20261206-182130-horizon_rfp.pdf",
+  "run_label": "horizon_rfp",
+  "parent_run_id": null,
+  "change_request": "",
+  "models": {
+    "intake": "anthropic/claude-sonnet-5.5",
+    "research": "anthropic/claude-sonnet-5.5",
+    "extract": "anthropic/claude-sonnet-5.5",
+    "judge": "anthropic/claude-haiku-5.5",
+    "search": "anthropic/claude-sonnet-5.5",
+    "strategy": "anthropic/claude-opus-5.5",
+    "slides": "anthropic/claude-sonnet-5.5",
+    "responder": "anthropic/claude-sonnet-5.5",
+    "critic_partner": "openai/gpt-6.2-sol",
+    "critic_ceo": "openai/gpt-6.2-sol"
+  },
+  "max_qa_rounds": 2,
+  "max_cost_usd": 15.0,
+  "evidence_mode": "live",
+  "evidence_pack_id": null,
+  "max_sources_per_question": 6,
+  "max_research_questions": 10
+}

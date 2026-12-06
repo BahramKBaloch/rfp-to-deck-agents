@@ -1,0 +1,118 @@
+{
+  "persona_summary": "I would not sign this as it stands. A phased programme on our existing systems is the right shape, and I agree we should not ask it to deliver $75M in additional sales. But I cannot take the cost, returns or six-month benefit forecast to the board as presented. The budget has two versions, the lost-sales sensitivity runs in the wrong direction under the model’s own assumptions, and the month-six figure is not tied to the stores and activities we will actually pilot. Bring me one CFO-reconciled case, a capped pilot decision for the next board meeting, and operating safeguards that protect availability, food safety and service before any wave proceeds.",
+  "rubric": [
+    {
+      "criterion": "evidence_strength",
+      "rationale": "Client baselines and many model outputs are traceable, but the key causal diagnosis is unverified, peer averages are treated as ceilings, and the evidence does not support several proposed target commitments.",
+      "score": 2
+    },
+    {
+      "criterion": "logic_and_structure",
+      "rationale": "The diagnostic-to-pilot-to-scale storyline is clear, and inventory cash is properly separated from recurring returns. The lost-sales sensitivity, pilot benefit build and cross-pool attribution do not yet support the investment argument.",
+      "score": 2
+    },
+    {
+      "criterion": "realism_and_honesty",
+      "rationale": "The deck challenges the original targets, gives ranges and leaves supplier OTD open. But it presents proposed commitments more firmly than the evidence allows and gives the board a misleading account of a material financial sensitivity.",
+      "score": 2
+    },
+    {
+      "criterion": "constraint_fit",
+      "rationale": "The plan retains ERP and POS and phases rollout by data maturity. It does not yet demonstrate measurable pilot benefits by month six or enforce no degradation in service and availability across the pilot footprint.",
+      "score": 2
+    },
+    {
+      "criterion": "executive_clarity",
+      "rationale": "I can quickly see what is proposed and read the headline cost, benefit range and timing. I cannot tell which budget to rely on or whether the board is being asked to approve a pilot or the full programme.",
+      "score": 3
+    },
+    {
+      "criterion": "actionability",
+      "rationale": "The roadmap names pilot activities, data inputs and gate months. It lacks a costed first tranche, named accountable client roles and measurable criteria for releasing further funding.",
+      "score": 3
+    }
+  ],
+  "objections": [
+    {
+      "target_id": "POOL-LOST",
+      "category": "logic",
+      "severity": "blocker",
+      "finding": "The deck says the stockout benefit would be ‘about four times smaller’ if the $30M lost-sales baseline is already measured at margin. Holding the baseline and recovery rates fixed, the opposite is true: the model converts $7.23M of recovered retail sales into $1.81M of gross profit. If $7.23M is already recovered margin, multiplying by 25% again is wrong. The board gets a misleading view of downside and ROI.",
+      "check_used": "Compared the POOL-LOST formula and computed $7.23M-to-$1.81M bridge with the sensitivity repeated on SL-07, SL-10, SL-11 and SL-14.",
+      "required_fix": "Show separate retail-value and margin-basis cases, with units, addressable pools and recovery assumptions explicit. Do not margin an already-margined figure or infer recovered revenue without a supported conversion. Recalculate returns and payback, or mark the alternative case unquantifiable pending Finance confirmation."
+    },
+    {
+      "target_id": "SL-11",
+      "category": "logic",
+      "severity": "blocker",
+      "finding": "The board is shown $7.6M of cost and $410k of headroom ‘held for contingency,’ but the $7.59M cost schedule already includes $1.0M in COST-07 contingency. The value-model assumptions separately say $7.99M including contingency, which would leave only $10k under the cap. These are materially different funding positions.",
+      "check_used": "Summed COST-01 through COST-07 and compared the result with SL-11, SL-13 and the value-model cost assumption.",
+      "required_fix": "Publish one reconciled 36-month cost schedule showing committed costs, included contingency, any separate board reserve and remaining cap headroom. Use the same approved cost basis for ROI, payback and staged funding."
+    },
+    {
+      "target_id": "SL-09",
+      "category": "overpromise",
+      "severity": "blocker",
+      "finding": "The $257k base case is presented as a result achievable in about 20 pilot stores. The figure can be reproduced from the programme run rates using the lever start dates and ramps, without a separate pilot-footprint adjustment; that reconstruction also includes about $78k from fresh forecasting and promo availability, neither of which is identified as a contributor in the slide’s pilot plan. The figure does not establish that the proposed pilots can clear the six-month requirement.",
+      "check_used": "Reconstructed the $256,823 base result from LV-01, LV-02, LV-03, LV-04 and LV-08 using their base run rates and linear ramps through month six; compared with SL-09 and SL-12 pilot activities and footprint.",
+      "required_fix": "Rebuild the month-six range from the selected stores’ and categories’ eligible baselines, actual go-live dates and ramp assumptions. Identify every contributing lever, show how matched controls will be used, and agree a minimum measurable result with Finance before launch."
+    },
+    {
+      "target_id": "SL-13",
+      "category": "constraint",
+      "severity": "blocker",
+      "finding": "The title promises protection for availability, food safety and service, but the explicit availability floor applies only ‘outside hotspots’ and there is no measurable service floor. The gate could therefore pass while service deteriorates or while availability falls in the very categories being changed. The slide also does not say who executes rollback.",
+      "check_used": "Compared C-05 and R-16 with the operating floors on SL-13, the month-six gate on SL-09 and the food-safety controls on SL-06.",
+      "required_fix": "Define no-degradation tests for availability in affected and unaffected cohorts and for relevant service measures, alongside the food-safety stop rules. For each wave, specify baselines, monitoring frequency, breach triggers, accountable owners and the tested rollback procedure."
+    },
+    {
+      "target_id": "SL-10",
+      "category": "double_count",
+      "severity": "major",
+      "finding": "Applying levers to the remaining balance prevents reuse within a pool, but does not prove the pools are separate in Horizon’s accounts. LV-02 claims value from markdown and expiry in POOL-WASTE, while LV-08 also tightens markdown discipline in the assumed non-waste POOL-MD. Without a rule for an item marked down rather than written off, the headline claim of ‘no double count’ is not demonstrated.",
+      "check_used": "Compared the SL-10 waterfall and ledger claim with the definitions and activities of LV-02, LV-08, POOL-WASTE and POOL-MD.",
+      "required_fix": "Have Finance map the pools to mutually exclusive transaction and ledger categories. Show an example tracing a marked-down item versus a write-off, including the discount cost, and exclude any benefit that cannot yet be assigned uniquely."
+    },
+    {
+      "target_id": "SL-04",
+      "category": "evidence",
+      "severity": "major",
+      "finding": "The proposed targets are described as ‘based on evidenced ranges,’ but the $15M revenue stretch exceeds the model’s $12.3M high-case stockout recovery, its only sized revenue source. The 27% gross-margin stretch also exceeds the research team’s stated evidence-backed improvement ceiling of one percentage point from 25%. In addition, 85% forecast accuracy in pilot categories is not a verdict on Horizon’s enterprise-wide 85%+ target.",
+      "check_used": "Compared SL-04 and SL-07 with CL-093, CL-094, CL-098 and the business case’s revenue and margin levers.",
+      "required_fix": "Show a like-for-like month-36 KPI bridge from the sized levers, with consistent units, denominators and scope. Remove unsupported stretches or label and quantify the additional levers or assumptions needed. Give a separate verdict on enterprise forecast accuracy and label the pilot threshold as such."
+    },
+    {
+      "target_id": "SL-03",
+      "category": "evidence",
+      "severity": "major",
+      "finding": "‘Forecast error drives both’ and ‘wastage ... comes mostly from over-ordering short-life fresh items’ read as findings about Horizon. The RFP gives the size of the pools, not their causes or concentration, and the slide itself says the fresh/ambient split is unknown. The proposed pilot could otherwise test the wrong problem.",
+      "check_used": "Compared the title and causal claims on SL-01 through SL-03 and SL-05 with K-03, K-04 and the deck’s own diagnostic caveat.",
+      "required_fix": "Label the causal and concentration claims as hypotheses wherever they appear. In the first 90 days, test ordering error, inventory-record error, supplier delays, shelf execution and expiry by store and category, then use the findings to confirm or change pilot scope."
+    },
+    {
+      "target_id": "SL-04",
+      "category": "evidence",
+      "severity": "major",
+      "finding": "The deck uses 94.3% to argue that 97% availability is beyond best-in-class, but EV-020 is a 2021 US aggregate modelled from POS data, not a leading-peer threshold. EV-047 does not verify the deck’s ‘top-quartile’ framing for 29% margin. The deck therefore neither delivers the requested verified global comparison nor supports ruling out those targets on these benchmarks alone.",
+      "check_used": "Compared the use of EV-020 and EV-047 on SL-03, SL-04 and SL-07 with their evidence records and R-02.",
+      "required_fix": "Present verified peer comparisons across relevant markets with source, year, sample and measurement basis; flag where Horizon’s definitions are not comparable. Use averages as context, not ceilings, and base target verdicts on what the programme can deliver."
+    },
+    {
+      "target_id": "SL-07",
+      "category": "scope",
+      "severity": "major",
+      "finding": "The sales-growth response covers availability, assortment and promo forecasting, but treats pricing as a choice between broad cuts and new software. Neither is necessary to assess pricing, and the deck gives no evidence for dismissing targeted pricing opportunities while the board is being asked to re-base its growth ambition.",
+      "check_used": "Compared the ‘What we will not do’ column with the explicit pricing requirement in R-03 and the growth gaps identified under K-01.",
+      "required_fix": "Include a bounded pricing diagnostic using existing data and systems, such as price gaps on key items, promo incrementality and margin after substitution. Keep pricing upside out of the funded case unless validated, and say when the board will see the findings."
+    },
+    {
+      "target_id": "SL-15",
+      "category": "clarity",
+      "severity": "major",
+      "finding": "SL-01 and SL-02 ask us to fund the programme and adopt new targets, while SL-12 and SL-15 defer target adoption to month three and release the next phase at month six. I cannot tell what I am authorising at the next board meeting, how much we commit before Gate 1, or who on my team must deliver the first 90 days.",
+      "check_used": "Compared the opening approval request with the roadmap’s funding gates and the final decision slide.",
+      "required_fix": "Put one resolution on the decision slide for the next board meeting: the initial spending cap and scope, the remaining envelope not yet authorised, the named client roles and time commitments, and the evidence required for each subsequent release. Separate the month-three target decision from the funding decision."
+    }
+  ],
+  "would_sign": false
+}

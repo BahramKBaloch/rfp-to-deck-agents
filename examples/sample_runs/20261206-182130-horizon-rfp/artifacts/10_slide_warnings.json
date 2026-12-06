@@ -1,0 +1,5 @@
+{
+  "warnings": [
+    "SL-02: unbound numbers remain: ['90 days', '+0.3 pts', '+0.5 pts']"
+  ]
+}
