@@ -20,7 +20,7 @@ effort:
 
 limits:
   max_qa_rounds: 3
-  max_cost_usd_per_run: 8.0
+  max_cost_usd_per_run: 15.0  # hard USD stop per run (a full run on the default models costs ~$7-9)
   max_research_questions: 10
   max_sources_per_question: 6
 

@@ -1,4 +1,4 @@
-"""Command line: `rfp run`, `rfp revise`, `rfp runs`, `rfp show`, `rfp diagram`.
+"""Command line: `rfp run`, `rfp revise`, `rfp runs`, `rfp diagram`.
 
 Examples
     uv run rfp run examples/rfps/horizon_retail/rfp.md --label horizon
@@ -87,7 +87,7 @@ def cmd_run(a: argparse.Namespace) -> None:
     lim = load_config().get("limits", {})
     pick = lambda v, key, fallback: v if v is not None else lim.get(key, fallback)
     cfg = RunConfig(rfp_path=str(Path(a.rfp).resolve()), run_label=a.label or Path(a.rfp).parent.name, models=resolve_models(a.profile),
-                    max_qa_rounds=pick(a.rounds, "max_qa_rounds", 3), max_cost_usd=pick(a.max_cost, "max_cost_usd_per_run", 8.0),
+                    max_qa_rounds=pick(a.rounds, "max_qa_rounds", 3), max_cost_usd=pick(a.max_cost, "max_cost_usd_per_run", 15.0),
                     evidence_mode="frozen" if a.pack else "live", evidence_pack_id=a.pack,
                     max_research_questions=pick(a.questions, "max_research_questions", 10),
                     max_sources_per_question=pick(a.sources, "max_sources_per_question", 4))

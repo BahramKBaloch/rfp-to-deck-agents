@@ -11,6 +11,14 @@
 #   SERVICE      (default rfp-engine)
 #   RUNTIME_SA   (default: the project's default compute service account)
 #   LANGFUSE_BASE_URL (default https://cloud.langfuse.com) - plain env var, used for trace links
+#   BUILD_SA     (optional) a user-managed service account email for Cloud Build to build the image with (it needs
+#                roles/cloudbuild.builds.builder). Leave unset to use the project's default build account.
+#
+# Build permissions: on new projects the default build account is the compute default service account, which may
+# have no roles. If the deploy fails with "default service account is missing required IAM permissions", a project
+# owner grants it the builder role once:
+#   gcloud projects add-iam-policy-binding PROJECT_ID \
+#     --member=serviceAccount:PROJECT_NUMBER-compute@developer.gserviceaccount.com --role=roles/cloudbuild.builds.builder
 #   MIN_INSTANCES / MAX_INSTANCES (default 1 / 1) - one always-on instance: a long run never loses its
 #                instance when the browser tab closes, and only one process writes the shared bucket.
 #                Set MIN_INSTANCES=0 after the demo to stop paying for an idle instance.
@@ -109,9 +117,15 @@ for flag in "${SECRET_FLAGS[@]}"; do
 done
 SECRETS_ARG="$(IFS=,; echo "${SECRET_FLAGS[*]}")"
 
+BUILD_FLAGS=()
+if [[ -n "${BUILD_SA:-}" ]]; then
+  BUILD_FLAGS=(--build-service-account "projects/$PROJECT_ID/serviceAccounts/$BUILD_SA")
+  echo "    build service account: $BUILD_SA"
+fi
+
 echo "==> Deploying $SERVICE to $REGION (Cloud Build builds the Dockerfile)"
 gc run deploy "$SERVICE" \
-  --source . \
+  --source . ${BUILD_FLAGS[@]+"${BUILD_FLAGS[@]}"} \
   --region "$REGION" \
   --service-account "$RUNTIME_SA" \
   --allow-unauthenticated \
