@@ -1,0 +1,40 @@
+# Role -> model mapping (OpenRouter ids). Swap any model here without code changes.
+models:
+  intake: anthropic/claude-sonnet-5.5        # RFP extraction, constraint typing
+  research: anthropic/claude-sonnet-5.5      # issue tree, levers, realism, screening
+  extract: anthropic/claude-sonnet-5.5       # benchmark extraction from sources
+  judge: anthropic/claude-haiku-5.5          # evidence support (entailment) checks
+  search: anthropic/claude-sonnet-5.5        # web search discovery (OpenRouter web_search tool)
+  strategy: anthropic/claude-opus-5.5        # storyline, ghost deck
+  slides: anthropic/claude-sonnet-5.5        # slide specs (3-4 slides per call)
+  responder: anthropic/claude-sonnet-5.5     # authors' responses to QA objections
+  critic_partner: openai/gpt-6.2-sol         # different model family -> independent critique
+  critic_ceo: openai/gpt-6.2-sol
+
+# Reasoning effort per role (low|medium|high). Keep low/medium for latency.
+effort:
+  default: low
+  strategy: medium
+  critic_partner: medium
+  critic_ceo: medium
+
+limits:
+  max_qa_rounds: 3
+  max_cost_usd_per_run: 8.0
+  max_research_questions: 10
+  max_sources_per_question: 6
+
+# Cheap profile for development / CI: everything on Haiku + Luna.
+profiles:
+  dev:
+    models:
+      intake: anthropic/claude-haiku-5.5
+      research: anthropic/claude-haiku-5.5
+      extract: anthropic/claude-haiku-5.5
+      judge: anthropic/claude-haiku-5.5
+      search: anthropic/claude-haiku-5.5
+      strategy: anthropic/claude-haiku-5.5
+      slides: anthropic/claude-haiku-5.5
+      responder: anthropic/claude-haiku-5.5
+      critic_partner: openai/gpt-6-luna
+      critic_ceo: openai/gpt-6-luna

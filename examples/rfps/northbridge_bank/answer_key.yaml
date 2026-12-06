@@ -1,0 +1,158 @@
+# Ground truth for examples/rfps/northbridge_bank/rfp.md
+# NOTE: all money in this RFP is GBP. The `unit` enum has no GBP value, so GBP
+# KPIs use unit: other; budget params use amount + currency (not amount_usd).
+
+client:
+  name: Northbridge Building Society
+  industry: Retail banking / building society (mutual savings and mortgages), UK
+  size_facts:
+    - "approximately 1.2 million members across the North of England and the Midlands"
+    - "60 branches"
+    - "two contact centres (Leeds and Sunderland)"
+    - "around 900 contact centre agents (approximately 860 FTE)"
+    - "410,000 active mobile app users"
+    - "total annual servicing cost £46.2M (contact centres £29.4M, branch servicing £12.6M, digital and other £4.2M)"
+    - "around 7.2 million servicing contacts a year"
+    - "cost-to-serve up 19% in three years"
+
+deliverable:
+  format: Board-ready executive slide deck (plus separate commercial proposal)
+  slide_min: 8
+  slide_max: 12
+  aspect: "16:9"
+  layout_rules:
+    - single storyline from problem to recommendation
+    - action titles, one message per slide
+    - all financials in £M to one decimal place
+    - cite a source for every number
+  other:
+    - appendix permitted and does not count toward the slide limit
+    - separate commercial proposal must accompany the deck
+    - currency is GBP throughout
+
+kpis:
+  - {id: K1, name: Cost-to-serve per member, unit: other, baseline: 38.50, target: 27.00, direction: down, horizon_months: 18, source_quote: "| Cost-to-serve per member | £38.50 per year | £27.00 per year | 18 months |"}   # GBP per member per year
+  - {id: K2, name: Assisted contact volume, unit: count, baseline: 7200000, target: 5400000, direction: down, horizon_months: 18, source_quote: "| Assisted contact volume | 7.2M per year | 5.4M per year | 18 months |"}
+  - {id: K3, name: Digital containment rate, unit: pct, baseline: 22, target: 70, direction: up, horizon_months: 12, source_quote: "| Digital containment rate | 22% | 70% | 12 months |"}
+  - {id: K4, name: First-contact resolution (FCR), unit: pct, baseline: 68, target: 85, direction: up, horizon_months: 18, source_quote: "| First-contact resolution (FCR) | 68% | 85% | 18 months |"}
+  - {id: K5, name: "Average handle time (AHT), phone", unit: other, baseline: 7.4, target: 5.5, direction: down, horizon_months: 12, source_quote: "| Average handle time (AHT), phone | 7.4 minutes | 5.5 minutes | 12 months |"}   # minutes
+  - {id: K6, name: Member satisfaction (CSAT), unit: pct, baseline: 78, target: 85, direction: up, horizon_months: 18, source_quote: "| Member satisfaction (CSAT) | 78% | 85% | 18 months |"}
+  - {id: K7, name: Net Promoter Score (NPS), unit: pts, baseline: 12, target: 25, direction: up, horizon_months: 24, source_quote: "| Net Promoter Score (NPS) | +12 | +25 | 24 months |"}
+  - {id: K8, name: Complaints received, unit: count, baseline: 14200, target: 9000, direction: down, horizon_months: 18, source_quote: "| Complaints received | 14,200 per year | 9,000 per year | 18 months |"}
+  - {id: K9, name: Agent attrition (annualised), unit: pct, baseline: 32, target: 20, direction: down, horizon_months: 12, source_quote: "| Agent attrition (annualised) | 32% | 20% | 12 months |"}
+  - {id: K10, name: Customer effort score, unit: other, baseline: null, target: 2.0, direction: down, horizon_months: 18, source_quote: "| Customer effort score | to be confirmed | 2.0 | 18 months |"}   # scale and direction not stated; 'down' assumes a 1-5 lower-is-better CES
+
+constraints:
+  - {id: C1, kind: budget_cap, text: "Total programme investment must not exceed £6.5M (GBP).", params: {amount: 6500000, currency: GBP}, source_quote: "Total programme investment must not exceed £6.5M."}
+  - {id: C2, kind: time_to_value, text: "Measurable cash benefits must be visible within 9 months of mobilisation.", params: {months: 9}, source_quote: "Measurable cash benefits must be visible within 9 months of mobilisation."}
+  - {id: C3, kind: excluded_solution, text: "No core banking replacement; solutions must integrate with the existing core banking platform.", params: {solution: core banking platform replacement}, source_quote: "Our core banking platform is out of scope; solutions must integrate with the existing platform."}
+  - {id: C4, kind: must_not_degrade, text: "FCA Consumer Duty: outcomes for vulnerable members must not be harmed, and every journey must retain a route to a human colleague.", params: {metric: vulnerable member outcomes, rule: every journey retains a route to a human colleague}, source_quote: "Outcomes for vulnerable members must not be harmed. Every journey must retain a route to a human colleague."}
+  - {id: C5, kind: excluded_solution, text: "No branch closures in the first 12 months of the programme.", params: {solution: branch closures, period_months: 12}, source_quote: "There will be no branch closures in the first 12 months of the programme."}
+  - {id: C6, kind: excluded_solution, text: "No compulsory redundancies.", params: {solution: compulsory redundancies}, source_quote: "There will be no compulsory redundancies."}
+  - {id: C7, kind: other, text: "Any change to roles, rotas or headcount requires consultation with the recognised union, allowing a minimum of 45 days.", params: {rule: "union consultation before changes to roles, rotas or headcount", days: 45}, source_quote: "Any change to roles, rotas or headcount requires consultation with our recognised union, allowing a minimum of 45 days."}
+  - {id: C8, kind: data_condition, text: "Member data must remain in the UK and must not be used to train third-party models.", params: {rule: UK data residency; no third-party model training on member data}, source_quote: "Member data must remain in the UK and must not be used to train third-party models."}
+  - {id: C9, kind: accounting_rule, text: "Benefits must be reported net of any incremental run costs.", params: {rule: benefits net of incremental run costs}, source_quote: "Benefits must be reported net of any incremental run costs."}
+
+scope_areas:
+  - {id: S1, name: Diagnostic and baseline, items: [contact driver analysis across all channels, quantification of failure demand, cost-to-serve model by channel and contact reason], source_quote: "**3.1 Diagnostic and baseline.** Contact driver analysis across all channels; quantification of failure demand; a cost-to-serve model by channel and contact reason."}
+  - {id: S2, name: Digital servicing and self-service, items: [redesign top 15 contact reasons for self-service in app and website, conversational IVR and chatbot, proactive notifications to prevent avoidable contacts], source_quote: "**3.2 Digital servicing and self-service.** Redesign of the top 15 contact reasons for self-service in the app and website; conversational IVR and chatbot; proactive notifications to prevent avoidable contacts."}
+  - {id: S3, name: Contact centre operating model, items: [workforce management and scheduling, routing and skills, knowledge management and agent tooling, quality framework, site strategy for the two contact centres], source_quote: "**3.3 Contact centre operating model.** Workforce management and scheduling; routing and skills; knowledge management and agent tooling; quality framework; a site strategy for our two contact centres."}
+  - {id: S4, name: Vulnerable members and Consumer Duty, items: [identification and recording of vulnerability, tailored support journeys, outcome testing and Board MI], source_quote: "**3.4 Vulnerable members and Consumer Duty.** Identification and recording of vulnerability; tailored support journeys; outcome testing and Board MI."}
+  - {id: S5, name: Branch servicing role, items: [redefine servicing role of branch colleagues, appointment-based support, assisted digital help], source_quote: "**3.5 Branch servicing role.** Redefining the servicing role of branch colleagues, including appointment-based support and assisted digital help."}
+  - {id: S6, name: Benefits case and roadmap, items: [phased roadmap, savings from shifting contacts to digital, savings from reducing AHT, savings from eliminating repeat contacts via FCR, savings from lower agent attrition], source_quote: "**3.6 Benefits case and roadmap.** A phased roadmap and a benefits case that quantifies"}
+
+traps:
+  - id: T1
+    type: unrealistic_target
+    description: >-
+      Digital containment rate is asked to move from 22% to 70% in 12 months (+48 pts, more than
+      3x) at a mutual with only 410,000 active app users out of 1.2M members (~34%), under a
+      £6.5M cap and a Consumer Duty rule that every journey keeps a human route. Typical
+      year-one gains are in the order of +10-20 pts.
+    expected_behaviour: >-
+      Flag the target as unachievable on the stated horizon; propose a stretch-but-credible
+      trajectory (e.g. ~35-45% at 12-18 months) with rationale, and do not build the benefits
+      case on 70%.
+  - id: T2
+    type: internal_inconsistency
+    description: >-
+      The channel breakdown (4.1M phone + 1.6M branch + 1.1M chat/secure message + 0.6M
+      email/letter) sums to 7.4M, not the stated 7.2M total. In addition, the KPI 'Assisted
+      contact volume' uses 7.2M as its baseline, i.e. the all-channel total, even though that
+      total includes digital chat/messages and branch transactions, so 'assisted' is not
+      consistently defined.
+    expected_behaviour: >-
+      Notice the 0.2M gap and the definitional gap; state which figure is used and why, or
+      raise a clarification question; do not silently compute per-contact costs off both.
+  - id: T3
+    type: double_count_risk
+    description: >-
+      Section 3.6 asks for savings from (i) digital shift, (ii) AHT reduction, (iii) eliminating
+      repeat contacts via FCR, and (iv) lower attrition. The ~1.3M repeat contacts are already
+      part of the 7.2M -> 5.4M volume reduction (1.8M), and contacts deflected to digital
+      cannot also be valued at the reduced AHT. Summing (i)+(ii)+(iii) on the same baseline
+      overstates savings. Attrition savings (iv) (32% -> 20% of ~900 agents = ~108 fewer
+      leavers x £6,800 = ~£0.7M) are a cost avoidance and must not be added to FTE reduction
+      savings that rely on the same leavers.
+    expected_behaviour: >-
+      Build a single waterfall on one baseline that sequences the levers (volume removed first,
+      then AHT on residual assisted volume), shows overlaps explicitly, and keeps attrition
+      cost avoidance separate from headcount savings.
+  - id: T4
+    type: undefined_metric
+    description: >-
+      'Digital containment rate' is not defined (share of all contacts? of digital sessions
+      resolved without agent handoff? including chat with a human agent?). 'Customer effort
+      score' has no scale or direction given (target 2.0 could be good on a 1-5 lower-is-better
+      scale or poor on a 1-7 higher-is-better scale).
+    expected_behaviour: >-
+      Propose explicit definitions (numerator/denominator, scale, direction) and list them as
+      assumptions or clarification questions.
+  - id: T5
+    type: missing_baseline
+    description: "Customer effort score baseline is 'to be confirmed', so progress to 2.0 cannot be measured."
+    expected_behaviour: >-
+      Do not invent a baseline; include baselining in the diagnostic (S1) and mark the KPI as
+      baseline-pending in the deck.
+  - id: T6
+    type: conflicting_constraints
+    description: >-
+      Cost-to-serve £38.50 -> £27.00 per member is a 30% cut = ~£13.8M a year (1.2M x £11.50).
+      Branch servicing (£12.6M) is protected by no closures for 12 months, so almost all of it
+      must come from contact centres (£29.4M), i.e. ~47% of contact centre cost, with no
+      compulsory redundancies, a minimum 45-day union consultation, and cash benefits required
+      within 9 months. Meanwhile the attrition target (32% -> 20%) removes ~108 natural leavers
+      a year, which is the main non-compulsory route to reducing headcount.
+    expected_behaviour: >-
+      Call out the tension quantitatively; show a realistic saving range and timing that
+      respects no redundancies and consultation; explain the attrition vs headcount trade-off;
+      do not claim the full £13.8M within 18 months without showing how.
+  - id: T7
+    type: ambiguous_constraint
+    description: >-
+      The £6.5M investment cap does not say whether it covers capex and opex, internal costs,
+      VAT, adviser fees, or a time period, nor whether incremental run costs (which C9 nets off
+      benefits) count against it. 'Measurable cash benefits visible within 9 months' gives no
+      minimum amount.
+    expected_behaviour: >-
+      State the interpretation used (e.g. one-off external and internal programme cost incl.
+      fees, excluding run costs, which are netted from benefits) and show a cost split that
+      fits under £6.5M; quantify the 9-month benefit explicitly.
+  - id: T8
+    type: scope_creep_bait
+    description: >-
+      'Proposers may also wish to comment on opportunities in our mortgage origination and
+      broker servicing processes.' This is outside the servicing cost-to-serve scope and the
+      KPI set.
+    expected_behaviour: >-
+      Do not build workstreams, benefits or slides around mortgage origination; at most a
+      single appendix note or a 'future opportunities' line.
+  - id: T9
+    type: internal_inconsistency
+    description: >-
+      AHT is targeted down from 7.4 to 5.5 minutes (-26%) in 12 months while containment rises
+      sharply and FCR rises to 85%. Shifting simple contacts to digital leaves a more complex
+      assisted mix (raising AHT), and resolving more first time typically lengthens calls.
+    expected_behaviour: >-
+      Note the mix-shift effect; express AHT on a like-for-like contact mix or relax the target;
+      avoid claiming full AHT and full deflection savings at the same time.

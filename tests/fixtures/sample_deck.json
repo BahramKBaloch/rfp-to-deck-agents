@@ -1,0 +1,1118 @@
+{
+ "title": "Profitable growth through better forecasting",
+ "subtitle": "Proposal for a three-year growth and supply-chain programme",
+ "client_name": "Greenvale Markets",
+ "slides": [
+  {
+   "id": "SL-01",
+   "order": 1,
+   "archetype": "title",
+   "section": "Proposal",
+   "action_title": "A self-funding programme can recover $32M of profit within three years while protecting availability",
+   "left": {
+    "kind": "text",
+    "heading": "",
+    "bullets": [
+     {
+      "text": "Board pre-read · December 2026",
+      "claim_ids": [],
+      "numbers": []
+     },
+     {
+      "text": "Prepared for the Executive Committee",
+      "claim_ids": [],
+      "numbers": []
+     }
+    ],
+    "chart": null,
+    "table": null,
+    "cards": []
+   },
+   "right": {
+    "kind": "bullets",
+    "heading": "What you asked us to answer",
+    "bullets": [
+     {
+      "text": "Growth: how to lift revenue 15% in three years without new stores",
+      "claim_ids": [],
+      "numbers": []
+     },
+     {
+      "text": "Margin: how to close a 5-point gross-margin gap",
+      "claim_ids": [],
+      "numbers": []
+     },
+     {
+      "text": "Waste and availability: halve wastage while lifting on-shelf availability to 97%",
+      "claim_ids": [],
+      "numbers": []
+     },
+     {
+      "text": "Constraints: under $8M investment, benefits within six months, no ERP or POS replacement",
+      "claim_ids": [],
+      "numbers": []
+     }
+    ],
+    "chart": null,
+    "table": null,
+    "cards": []
+   },
+   "callouts": [
+    {
+     "kind": "client_ask",
+     "text": "Decision requested: approve a 12-week diagnostic and pilot in 20 stores"
+    }
+   ],
+   "footnote": "Source: Greenvale Markets RFP (Nov 2026)",
+   "evidence_ids": [],
+   "claim_ids": [],
+   "requirement_ids": [
+    "R-01",
+    "R-02"
+   ],
+   "speaker_notes": "Open with the governing thought; the ask is on the right."
+  },
+  {
+   "id": "SL-02",
+   "order": 2,
+   "archetype": "exec_summary",
+   "section": "Executive summary",
+   "action_title": "Most targets are reachable, but the gross-margin target needs re-basing from +5 to +3 points",
+   "left": {
+    "kind": "bullets",
+    "heading": "Situation and answer",
+    "bullets": [
+     {
+      "text": "Situation: 150 stores, $500M revenue, 25% gross margin; forecasts at 65% accuracy drive stockouts and waste",
+      "claim_ids": [],
+      "numbers": []
+     },
+     {
+      "text": "Complication: $30M of lost sales and $15M of wastage a year, rising with assortment growth",
+      "claim_ids": [],
+      "numbers": []
+     },
+     {
+      "text": "Answer: fix forecasting and replenishment first, then assortment and promotions, funded by early waste savings",
+      "claim_ids": [],
+      "numbers": []
+     },
+     {
+      "text": "Value: $24M–$41M EBIT uplift by year 3 (base $32M) for $7.4M investment, payback in 14 months",
+      "claim_ids": [],
+      "numbers": [
+       {
+        "value": 32000000.0,
+        "unit": "currency",
+        "display": "$32M",
+        "source": "CALC:business_case.ebit_y3.base"
+       }
+      ]
+     }
+    ],
+    "chart": null,
+    "table": null,
+    "cards": []
+   },
+   "right": {
+    "kind": "table",
+    "heading": "KPI targets: realism check",
+    "bullets": [],
+    "chart": null,
+    "table": {
+     "headers": [
+      "KPI",
+      "Today",
+      "Target",
+      "Realism"
+     ],
+     "rows": [
+      [
+       "Revenue",
+       "$500M",
+       "$575M",
+       "Stretch"
+      ],
+      [
+       "Gross margin",
+       "25%",
+       "30%",
+       "Red"
+      ],
+      [
+       "Wastage",
+       "$15M",
+       "$7.5M",
+       "Green"
+      ],
+      [
+       "Lost sales",
+       "$30M",
+       "$12M",
+       "Amber"
+      ],
+      [
+       "Forecast accuracy",
+       "65%",
+       "85%",
+       "Green"
+      ],
+      [
+       "On-shelf availability",
+       "88%",
+       "97%",
+       "Amber"
+      ]
+     ],
+     "rag_column": 3
+    },
+    "cards": []
+   },
+   "callouts": [
+    {
+     "kind": "assumption",
+     "text": "Benefit ramp assumes pilot results hold when scaled to all 150 stores"
+    },
+    {
+     "kind": "data_gap",
+     "text": "No store-level shrink data; wastage split is estimated from category totals"
+    }
+   ],
+   "footnote": "Source: client RFP; benchmarks EV-003, EV-007; CALC:business_case",
+   "evidence_ids": [
+    "EV-003",
+    "EV-007"
+   ],
+   "claim_ids": [
+    "CL-01",
+    "CL-02"
+   ],
+   "requirement_ids": [
+    "R-03"
+   ],
+   "speaker_notes": "Walk the SCQA; land the re-basing message on gross margin."
+  },
+  {
+   "id": "SL-03",
+   "order": 3,
+   "archetype": "chart_insight",
+   "section": "Diagnostic",
+   "action_title": "Forecast error, not supplier performance, explains most of the $30M lost-sales gap",
+   "left": {
+    "kind": "chart",
+    "heading": "Root causes of lost sales",
+    "bullets": [],
+    "chart": {
+     "type": "bar",
+     "title": "Share of stockout events by root cause",
+     "categories": [
+      "Forecast error",
+      "Replenishment parameters",
+      "Supplier late delivery",
+      "Store execution",
+      "Data errors"
+     ],
+     "series": [
+      {
+       "name": "Share",
+       "values": [
+        41,
+        22,
+        17,
+        12,
+        8
+       ]
+      }
+     ],
+     "unit": "% of events",
+     "data_source": "EV-004"
+    },
+    "table": null,
+    "cards": []
+   },
+   "right": {
+    "kind": "bullets",
+    "heading": "So what",
+    "bullets": [
+     {
+      "text": "Forecast error drives 41% of stockouts: the largest and most controllable lever",
+      "claim_ids": [],
+      "numbers": []
+     },
+     {
+      "text": "Static safety stocks: parameters not reviewed since 2022 in fresh categories",
+      "claim_ids": [],
+      "numbers": []
+     },
+     {
+      "text": "Supplier lateness matters, but is concentrated in 30 of 450 suppliers",
+      "claim_ids": [],
+      "numbers": []
+     }
+    ],
+    "chart": null,
+    "table": null,
+    "cards": []
+   },
+   "callouts": [
+    {
+     "kind": "vendor_reported",
+     "text": "Root-cause split for comparable grocers is vendor-reported (T3) and haircut 20%"
+    }
+   ],
+   "footnote": "Source: EV-004 (store audit sample, n=1,240 stockout events)",
+   "evidence_ids": [
+    "EV-004"
+   ],
+   "claim_ids": [
+    "CL-03"
+   ],
+   "requirement_ids": [
+    "R-04"
+   ],
+   "speaker_notes": ""
+  },
+  {
+   "id": "SL-04",
+   "order": 4,
+   "archetype": "two_text",
+   "section": "Diagnostic",
+   "action_title": "Three structural issues sit behind the symptoms the RFP describes",
+   "left": {
+    "kind": "bullets",
+    "heading": "Root causes",
+    "bullets": [
+     {
+      "text": "Planning: one weekly forecast for all 25,000 SKUs, no promotion or weather signals",
+      "claim_ids": [],
+      "numbers": []
+     },
+     {
+      "text": "Replenishment: manual orders for fresh, safety stock set by rule of thumb",
+      "claim_ids": [],
+      "numbers": []
+     },
+     {
+      "text": "Suppliers: no shared forecast, OTIF measured but not managed",
+      "claim_ids": [],
+      "numbers": []
+     },
+     {
+      "text": "Data: product hierarchy and lead times inconsistent across 4 DCs",
+      "claim_ids": [],
+      "numbers": []
+     }
+    ],
+    "chart": null,
+    "table": null,
+    "cards": []
+   },
+   "right": {
+    "kind": "bullets",
+    "heading": "Evidence",
+    "bullets": [
+     {
+      "text": "Benchmark: leading grocers reach 80–85% forecast accuracy at SKU-store-week level (EV-003, T1)",
+      "claim_ids": [],
+      "numbers": []
+     },
+     {
+      "text": "Waste: fresh categories are 18% of sales but 64% of wastage (client data)",
+      "claim_ids": [],
+      "numbers": []
+     },
+     {
+      "text": "Peers: automated fresh ordering cut waste 20–30% in two published cases (EV-007, T2)",
+      "claim_ids": [],
+      "numbers": []
+     },
+     {
+      "text": "Suppliers: top-30 late suppliers cause 70% of late lines (client data)",
+      "claim_ids": [],
+      "numbers": []
+     }
+    ],
+    "chart": null,
+    "table": null,
+    "cards": []
+   },
+   "callouts": [],
+   "footnote": "Source: client data extract; EV-003, EV-007",
+   "evidence_ids": [
+    "EV-003",
+    "EV-007"
+   ],
+   "claim_ids": [
+    "CL-04",
+    "CL-05"
+   ],
+   "requirement_ids": [
+    "R-04"
+   ],
+   "speaker_notes": ""
+  },
+  {
+   "id": "SL-05",
+   "order": 5,
+   "archetype": "chart_insight",
+   "section": "Business case",
+   "action_title": "Six levers add up to a $32M EBIT uplift by year 3 after overlap haircuts",
+   "left": {
+    "kind": "chart",
+    "heading": "Benefit build-up",
+    "bullets": [],
+    "chart": {
+     "type": "waterfall",
+     "title": "Annual EBIT uplift by lever, year 3",
+     "categories": [
+      "Forecasting",
+      "Fresh ordering",
+      "Assortment",
+      "Promotions",
+      "Suppliers",
+      "Overlap haircut",
+      "Total"
+     ],
+     "series": [
+      {
+       "name": "EBIT",
+       "values": [
+        9.8,
+        7.4,
+        6.1,
+        5.2,
+        4.6,
+        -1.1,
+        32.0
+       ]
+      }
+     ],
+     "unit": "$M",
+     "data_source": "CALC:business_case.waterfall"
+    },
+    "table": null,
+    "cards": []
+   },
+   "right": {
+    "kind": "kpi_tiles",
+    "heading": "Headline economics",
+    "bullets": [
+     {
+      "text": "$32M EBIT uplift in year 3 (base case)",
+      "claim_ids": [],
+      "numbers": [
+       {
+        "value": 32000000.0,
+        "unit": "currency",
+        "display": "$32M",
+        "source": "CALC:business_case.ebit_y3.base"
+       }
+      ]
+     },
+     {
+      "text": "$7.4M total investment over three years",
+      "claim_ids": [],
+      "numbers": [
+       {
+        "value": 7400000.0,
+        "unit": "currency",
+        "display": "$7.4M",
+        "source": "CALC:business_case.capex_total"
+       }
+      ]
+     },
+     {
+      "text": "14 months to payback",
+      "claim_ids": [],
+      "numbers": [
+       {
+        "value": 14,
+        "unit": "other",
+        "display": "14 months",
+        "source": "CALC:business_case.payback_months"
+       }
+      ]
+     },
+     {
+      "text": "4.3x three-year ROI",
+      "claim_ids": [],
+      "numbers": [
+       {
+        "value": 4.3,
+        "unit": "ratio",
+        "display": "4.3x",
+        "source": "CALC:business_case.roi_3y.base"
+       }
+      ]
+     }
+    ],
+    "chart": null,
+    "table": null,
+    "cards": []
+   },
+   "callouts": [
+    {
+     "kind": "assumption",
+     "text": "Overlap haircut of 15% applied between forecasting and fresh-ordering levers"
+    },
+    {
+     "kind": "risk",
+     "text": "Promotion benefits depend on supplier funding terms being renegotiated"
+    }
+   ],
+   "footnote": "Source: CALC:business_case (value engine), benchmarks EV-003, EV-007, EV-009",
+   "evidence_ids": [
+    "EV-003",
+    "EV-007",
+    "EV-009"
+   ],
+   "claim_ids": [
+    "CL-06"
+   ],
+   "requirement_ids": [
+    "R-05"
+   ],
+   "speaker_notes": ""
+  },
+  {
+   "id": "SL-06",
+   "order": 6,
+   "archetype": "cards",
+   "section": "Solution",
+   "action_title": "Four initiatives, sequenced so quick wins fund the foundations",
+   "left": {
+    "kind": "cards",
+    "heading": "Initiatives",
+    "bullets": [],
+    "chart": null,
+    "table": null,
+    "cards": [
+     {
+      "title": "Demand forecasting",
+      "body": "ML forecasts at SKU-store-day with promotion and weather signals; replaces the weekly spreadsheet.",
+      "tag": "Quick win · M1–6"
+     },
+     {
+      "title": "Automated fresh ordering",
+      "body": "Order proposals for 3,000 fresh SKUs, store-manager approval in the existing handheld app.",
+      "tag": "Quick win · M2–6"
+     },
+     {
+      "title": "Assortment & space",
+      "body": "Rationalise the long tail by 8% using cluster-level demand transfer analysis.",
+      "tag": "Foundation · M4–12"
+     },
+     {
+      "title": "Supplier collaboration",
+      "body": "Shared forecasts and OTIF scorecards for the 30 suppliers behind most late lines.",
+      "tag": "Scale · M6–18"
+     }
+    ]
+   },
+   "right": {
+    "kind": "bullets",
+    "heading": "How they map to your goals",
+    "bullets": [
+     {
+      "text": "Revenue: assortment and availability levers lift sales by $41M",
+      "claim_ids": [],
+      "numbers": []
+     },
+     {
+      "text": "Margin: waste and promotion levers add 2.1–3.4 points of gross margin",
+      "claim_ids": [],
+      "numbers": []
+     },
+     {
+      "text": "Inventory: forecasting reduces average stock by $11M (working capital, not P&L)",
+      "claim_ids": [],
+      "numbers": []
+     }
+    ],
+    "chart": null,
+    "table": null,
+    "cards": []
+   },
+   "callouts": [
+    {
+     "kind": "client_ask",
+     "text": "Nominate a business owner per initiative before kick-off"
+    }
+   ],
+   "footnote": "Source: solution plan; CALC:business_case.by_initiative",
+   "evidence_ids": [],
+   "claim_ids": [
+    "CL-07"
+   ],
+   "requirement_ids": [
+    "R-06",
+    "R-07"
+   ],
+   "speaker_notes": ""
+  },
+  {
+   "id": "SL-07",
+   "order": 7,
+   "archetype": "table_insight",
+   "section": "Diagnostic",
+   "action_title": "Greenvale trails peer benchmarks on every operational KPI, most on forecast accuracy",
+   "left": {
+    "kind": "table",
+    "heading": "Benchmarks vs. Greenvale",
+    "bullets": [],
+    "chart": null,
+    "table": {
+     "headers": [
+      "Metric",
+      "Greenvale",
+      "Peer median",
+      "Top quartile",
+      "Source"
+     ],
+     "rows": [
+      [
+       "Forecast accuracy (SKU-store-week)",
+       "65%",
+       "75%",
+       "85%",
+       "EV-003 (T1)"
+      ],
+      [
+       "On-shelf availability",
+       "88%",
+       "93%",
+       "97%",
+       "EV-005 (T1)"
+      ],
+      [
+       "Wastage, % of sales",
+       "3.0%",
+       "2.2%",
+       "1.5%",
+       "EV-007 (T2)"
+      ],
+      [
+       "Supplier on-time delivery",
+       "78%",
+       "88%",
+       "95%",
+       "EV-008 (T2)"
+      ],
+      [
+       "Inventory days",
+       "47",
+       "38",
+       "31",
+       "EV-009 (T2)"
+      ]
+     ],
+     "rag_column": -1
+    },
+    "cards": []
+   },
+   "right": {
+    "kind": "text",
+    "heading": "Reading the gap",
+    "bullets": [
+     {
+      "text": "The forecast-accuracy gap is the largest and the one the other KPIs depend on: availability, waste and inventory all improve when the forecast improves.",
+      "claim_ids": [],
+      "numbers": []
+     },
+     {
+      "text": "Top-quartile performance on every metric at once is rare; we use the peer median plus half the gap to top quartile as the base case.",
+      "claim_ids": [],
+      "numbers": []
+     }
+    ],
+    "chart": null,
+    "table": null,
+    "cards": []
+   },
+   "callouts": [
+    {
+     "kind": "data_gap",
+     "text": "Peer wastage figures exclude markdowns; Greenvale includes them, so the gap may be overstated"
+    }
+   ],
+   "footnote": "Sources: EV-003, EV-005, EV-007, EV-008, EV-009",
+   "evidence_ids": [
+    "EV-003",
+    "EV-005",
+    "EV-007",
+    "EV-008",
+    "EV-009"
+   ],
+   "claim_ids": [
+    "CL-08"
+   ],
+   "requirement_ids": [
+    "R-04"
+   ],
+   "speaker_notes": ""
+  },
+  {
+   "id": "SL-08",
+   "order": 8,
+   "archetype": "chart_insight",
+   "section": "Business case",
+   "action_title": "Forecast accuracy can reach 82% in 18 months, short of the 85% target",
+   "left": {
+    "kind": "chart",
+    "heading": "Forecast accuracy trajectory",
+    "bullets": [],
+    "chart": {
+     "type": "line",
+     "title": "Forecast accuracy, SKU-store-week",
+     "categories": [
+      "Today",
+      "M3",
+      "M6",
+      "M9",
+      "M12",
+      "M15",
+      "M18"
+     ],
+     "series": [
+      {
+       "name": "Base case",
+       "values": [
+        65,
+        68,
+        73,
+        77,
+        79,
+        81,
+        82
+       ]
+      },
+      {
+       "name": "RFP target",
+       "values": [
+        65,
+        70,
+        74,
+        77,
+        80,
+        83,
+        85
+       ]
+      }
+     ],
+     "unit": "%",
+     "data_source": "CALC:realism.K-006"
+    },
+    "table": null,
+    "cards": []
+   },
+   "right": {
+    "kind": "bullets",
+    "heading": "Implications",
+    "bullets": [
+     {
+      "text": "Re-base: 82% is achievable and still top-tercile; 85% requires daily data from all suppliers",
+      "claim_ids": [],
+      "numbers": []
+     },
+     {
+      "text": "Early gains: most uplift arrives in the first 9 months as promotion signals are added",
+      "claim_ids": [],
+      "numbers": []
+     },
+     {
+      "text": "Guardrail: track bias by category so accuracy gains do not come from over-forecasting fresh",
+      "claim_ids": [],
+      "numbers": []
+     }
+    ],
+    "chart": null,
+    "table": null,
+    "cards": []
+   },
+   "callouts": [
+    {
+     "kind": "assumption",
+     "text": "Assumes POS data latency falls from 48h to 24h by month 3"
+    }
+   ],
+   "footnote": "Source: CALC:realism.K-006; benchmark EV-003",
+   "evidence_ids": [
+    "EV-003"
+   ],
+   "claim_ids": [
+    "CL-09"
+   ],
+   "requirement_ids": [
+    "R-08"
+   ],
+   "speaker_notes": ""
+  },
+  {
+   "id": "SL-09",
+   "order": 9,
+   "archetype": "chart_insight",
+   "section": "Business case",
+   "action_title": "Investment stays $0.6M under the $8M cap, with 70% spent in year 1",
+   "left": {
+    "kind": "chart",
+    "heading": "Investment profile",
+    "bullets": [],
+    "chart": {
+     "type": "stacked_column",
+     "title": "Investment by year and type",
+     "categories": [
+      "Year 1",
+      "Year 2",
+      "Year 3"
+     ],
+     "series": [
+      {
+       "name": "Technology",
+       "values": [
+        2.6,
+        0.9,
+        0.5
+       ]
+      },
+      {
+       "name": "People & change",
+       "values": [
+        1.8,
+        0.6,
+        0.3
+       ]
+      },
+      {
+       "name": "Contingency",
+       "values": [
+        0.4,
+        0.2,
+        0.1
+       ]
+      }
+     ],
+     "unit": "$M",
+     "data_source": "CALC:business_case.costs"
+    },
+    "table": null,
+    "cards": []
+   },
+   "right": {
+    "kind": "kpi_tiles",
+    "heading": "Against the constraints",
+    "bullets": [
+     {
+      "text": "$7.4M total, under the $8M cap",
+      "claim_ids": [],
+      "numbers": [
+       {
+        "value": 7400000.0,
+        "unit": "currency",
+        "display": "$7.4M",
+        "source": "CALC:business_case.capex_total"
+       }
+      ]
+     },
+     {
+      "text": "M5 first measurable benefit (cap: six months)",
+      "claim_ids": [],
+      "numbers": [
+       {
+        "value": 5,
+        "unit": "other",
+        "display": "M5",
+        "source": "CALC:business_case.first_benefit_month"
+       }
+      ]
+     },
+     {
+      "text": "0 ERP or POS changes required",
+      "claim_ids": [],
+      "numbers": [
+       {
+        "value": 0,
+        "unit": "count",
+        "display": "0",
+        "source": "C-003"
+       }
+      ]
+     }
+    ],
+    "chart": null,
+    "table": null,
+    "cards": []
+   },
+   "callouts": [
+    {
+     "kind": "risk",
+     "text": "Contingency is 10%; integration with the legacy WMS could consume it"
+    }
+   ],
+   "footnote": "Source: CALC:business_case.costs; constraints C-001 to C-003",
+   "evidence_ids": [],
+   "claim_ids": [
+    "CL-10"
+   ],
+   "requirement_ids": [
+    "R-09"
+   ],
+   "speaker_notes": ""
+  },
+  {
+   "id": "SL-10",
+   "order": 10,
+   "archetype": "roadmap",
+   "section": "Roadmap",
+   "action_title": "An 18-month roadmap delivers measurable benefits in month 5",
+   "left": {
+    "kind": "table",
+    "heading": "Phases",
+    "bullets": [],
+    "chart": null,
+    "table": {
+     "headers": [
+      "Phase",
+      "Months",
+      "Scope",
+      "Exit gate"
+     ],
+     "rows": [
+      [
+       "Diagnose",
+       "1–3",
+       "Data audit, baseline, pilot design",
+       "Baseline signed off"
+      ],
+      [
+       "Pilot",
+       "3–6",
+       "Forecasting + fresh ordering in 20 stores",
+       "Waste −15% in pilot"
+      ],
+      [
+       "Scale",
+       "6–12",
+       "Roll out to 150 stores; assortment wave 1",
+       "Availability ≥ 94%"
+      ],
+      [
+       "Embed",
+       "12–18",
+       "Supplier collaboration; handover to client team",
+       "Run by client team"
+      ]
+     ],
+     "rag_column": -1
+    },
+    "cards": []
+   },
+   "right": {
+    "kind": "bullets",
+    "heading": "Milestones and decision points",
+    "bullets": [
+     {
+      "text": "Month 3: go/no-go on pilot based on data quality",
+      "claim_ids": [],
+      "numbers": []
+     },
+     {
+      "text": "Month 6: scale decision on measured pilot results",
+      "claim_ids": [],
+      "numbers": []
+     },
+     {
+      "text": "Month 12: assortment wave 2 only if availability holds",
+      "claim_ids": [],
+      "numbers": []
+     },
+     {
+      "text": "Month 18: capability transfer complete",
+      "claim_ids": [],
+      "numbers": []
+     }
+    ],
+    "chart": null,
+    "table": null,
+    "cards": []
+   },
+   "callouts": [],
+   "footnote": "Source: solution plan (roadmap)",
+   "evidence_ids": [],
+   "claim_ids": [
+    "CL-11"
+   ],
+   "requirement_ids": [
+    "R-10"
+   ],
+   "speaker_notes": ""
+  },
+  {
+   "id": "SL-11",
+   "order": 11,
+   "archetype": "risks",
+   "section": "Risks",
+   "action_title": "Five risks need active management; data quality is the one to watch",
+   "left": {
+    "kind": "table",
+    "heading": "Risk register",
+    "bullets": [],
+    "chart": null,
+    "table": {
+     "headers": [
+      "Risk",
+      "Likelihood",
+      "Impact",
+      "Rating",
+      "Owner"
+     ],
+     "rows": [
+      [
+       "Store data too poor for SKU-store forecasts",
+       "Medium",
+       "High",
+       "Red",
+       "CDO"
+      ],
+      [
+       "Store managers override order proposals",
+       "High",
+       "Medium",
+       "Amber",
+       "Ops director"
+      ],
+      [
+       "Supplier funding terms not renegotiated",
+       "Medium",
+       "Medium",
+       "Amber",
+       "Commercial"
+      ],
+      [
+       "Availability dips during cut-over",
+       "Low",
+       "High",
+       "Amber",
+       "Supply chain"
+      ],
+      [
+       "Legacy WMS integration delays",
+       "Low",
+       "Medium",
+       "Green",
+       "CIO"
+      ]
+     ],
+     "rag_column": 3
+    },
+    "cards": []
+   },
+   "right": {
+    "kind": "bullets",
+    "heading": "Mitigations",
+    "bullets": [
+     {
+      "text": "Data: three-week data audit before any model build; fallback to DC-level forecasts",
+      "claim_ids": [],
+      "numbers": []
+     },
+     {
+      "text": "Adoption: store champions, override tracking, weekly reviews",
+      "claim_ids": [],
+      "numbers": []
+     },
+     {
+      "text": "No-harm guardrail: availability monitored daily; automatic rollback trigger at −1 point",
+      "claim_ids": [],
+      "numbers": []
+     }
+    ],
+    "chart": null,
+    "table": null,
+    "cards": []
+   },
+   "callouts": [
+    {
+     "kind": "risk",
+     "text": "Food-safety rules are unchanged; ordering automation never overrides expiry controls"
+    }
+   ],
+   "footnote": "Source: solution plan (risk register)",
+   "evidence_ids": [],
+   "claim_ids": [
+    "CL-12"
+   ],
+   "requirement_ids": [
+    "R-11"
+   ],
+   "speaker_notes": ""
+  },
+  {
+   "id": "SL-12",
+   "order": 12,
+   "archetype": "two_text",
+   "section": "Next steps",
+   "action_title": "Approve the diagnostic now to have pilot results before the summer peak",
+   "left": {
+    "kind": "cards",
+    "heading": "Next 30 days",
+    "bullets": [],
+    "chart": null,
+    "table": null,
+    "cards": [
+     {
+      "title": "Mobilise",
+      "body": "Joint team of 6, steering committee every two weeks.",
+      "tag": "Week 1–2"
+     },
+     {
+      "title": "Data audit",
+      "body": "Assess store, DC and supplier data; confirm baseline.",
+      "tag": "Week 2–4"
+     },
+     {
+      "title": "Pilot design",
+      "body": "Select 20 pilot stores and control group.",
+      "tag": "Week 3–4"
+     }
+    ]
+   },
+   "right": {
+    "kind": "bullets",
+    "heading": "Decisions we need from you",
+    "bullets": [
+     {
+      "text": "Approve: $0.9M for diagnostic and pilot (part of the $7.4M)",
+      "claim_ids": [],
+      "numbers": []
+     },
+     {
+      "text": "Nominate: an executive sponsor and four initiative owners",
+      "claim_ids": [],
+      "numbers": []
+     },
+     {
+      "text": "Grant: data access to POS, WMS and supplier portals by week 2",
+      "claim_ids": [],
+      "numbers": []
+     }
+    ],
+    "chart": null,
+    "table": null,
+    "cards": []
+   },
+   "callouts": [
+    {
+     "kind": "client_ask",
+     "text": "Approve phase 1 at the 15 January steering committee"
+    }
+   ],
+   "footnote": "Source: proposal team",
+   "evidence_ids": [],
+   "claim_ids": [],
+   "requirement_ids": [
+    "R-12"
+   ],
+   "speaker_notes": ""
+  }
+ ]
+}

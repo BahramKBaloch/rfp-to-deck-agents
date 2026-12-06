@@ -1,0 +1,88 @@
+client:
+  name: Pulse Telecom
+  industry: Telecommunications (converged mobile and fixed broadband operator)
+  size_facts:
+    - "Single mid-sized EU market"
+    - "~4.1M subscribers: 2.5M postpaid mobile, 0.8M prepaid mobile, 0.8M fixed broadband"
+    - "Annual service revenue USD 1.6B"
+    - "~3,900 employees"
+    - "420-seat customer care operation, of which 110 seats are the retention (save) desk"
+    - "Low-cost challenger entered the market in 2025"
+
+deliverable:
+  format: "Executive deck for the Executive Committee, plus a separate one-page commercial annex pricing consulting fees"
+  slide_min: 10
+  slide_max: 14
+  aspect: "16:9"
+  layout_rules:
+    - "Two-column layout on every slide: insight on the left, evidence or numbers on the right"
+    - "Must include an explicit slide titled \"What we will NOT do\""
+    - "Appendices allowed but do not count toward the slide limit"
+  other:
+    - "Consulting fees priced separately in a one-page commercial annex"
+    - "Response deadline 29 January 2027, 17:00 CET"
+    - "Business case must show annual value of (a) churn revenue retained, (b) save-rate revenue, (c) ARPU uplift, (d) retention offer cost savings, (e) CLV uplift, separately and in total"
+
+kpis:
+  - {id: K1, name: "Monthly postpaid mobile churn", unit: pct, baseline: 1.9, target: 0.9, direction: down, horizon_months: 12, source_quote: "| Monthly postpaid mobile churn | 1.9% | 0.9% | 12 months |"}
+  - {id: K2, name: "Monthly broadband churn", unit: pct, baseline: 1.4, target: 1.1, direction: down, horizon_months: 12, source_quote: "| Monthly broadband churn | 1.4% | 1.1% | 12 months |"}
+  - {id: K3, name: "Blended mobile ARPU (per month)", unit: usd, baseline: 24.50, target: 27.00, direction: up, horizon_months: 18, source_quote: "| Blended mobile ARPU (per month) | $24.50 | $27.00 | 18 months |"}
+  - {id: K4, name: "Relational NPS", unit: pts, baseline: 12, target: 20, direction: up, horizon_months: 18, source_quote: "| Relational NPS | +12 | +20 | 18 months |"}
+  - {id: K5, name: "Annual retention offer cost", unit: usd, baseline: 62000000, target: 45000000, direction: down, horizon_months: 12, source_quote: "| Annual retention offer cost | $62M | $45M | 12 months |"}
+  - {id: K6, name: "Customer lifetime value (CLV)", unit: pct, baseline: null, target: 15, direction: up, horizon_months: 18, source_quote: "| Customer lifetime value (CLV) | to be established | +15% | 18 months |"}   # target is a relative +15% uplift on a baseline still to be established, not a CLV level of 15%
+  - {id: K7, name: "Digital share of gross sales", unit: pct, baseline: 31, target: 50, direction: up, horizon_months: 18, source_quote: "| Digital share of gross sales | 31% | 50% | 18 months |"}
+  - {id: K8, name: "Retention desk save rate", unit: pct, baseline: 38, target: 55, direction: up, horizon_months: 12, source_quote: "| Retention desk save rate | 38% | 55% | 12 months |"}
+
+constraints:
+  - {id: C1, kind: budget_cap, text: "Total programme investment (opex + capex combined) capped at USD 9.5M over the 18-month programme", params: {amount_usd: 9500000, period_months: 18, includes: "opex and capex"}, source_quote: "Total programme investment is capped at USD 9.5 million (opex and capex combined) over the 18-month programme"}
+  - {id: C2, kind: budget_cap, text: "Capex within the programme may not exceed USD 3.0M", params: {amount_usd: 3000000, period_months: 18, includes: "capex only"}, source_quote: "of which capex may not exceed USD 3.0 million"}
+  - {id: C3, kind: time_to_value, text: "Programme must reach payback within 18 months of programme start", params: {months: 18}, source_quote: "The programme must reach payback within 18 months of programme start."}
+  - {id: C4, kind: excluded_solution, text: "No replacement or re-platforming of BSS/billing; all changes must use existing BSS and CRM interfaces", params: {solution: "BSS/billing replacement or re-platforming"}, source_quote: "No replacement or re-platforming of our BSS/billing stack. All changes must use the existing BSS and CRM interfaces."}
+  - {id: C5, kind: data_condition, text: "GDPR/consent: only customers with marketing consent (61% of postpaid base) may receive proactive outbound retention offers", params: {rule: "proactive outbound offers only to marketing-consented customers", consented_share_pct: 61}, source_quote: "Only customers who have given marketing consent (currently 61% of the postpaid base) may receive proactive outbound retention offers."}
+  - {id: C6, kind: data_condition, text: "Network and location data may not be used for individual-level marketing decisions", params: {rule: "no network/location data in individual-level marketing decisions"}, source_quote: "Network and location data may not be used for individual-level marketing decisions."}
+  - {id: C7, kind: other, text: "Regulation prohibits in-contract price increases; price changes only on new contracts and renewals", params: {rule: "no in-contract price increases for existing customers"}, source_quote: "National regulation prohibits in-contract price increases for existing customers; price changes may only be applied to new contracts and renewals."}
+  - {id: C8, kind: must_not_degrade, text: "Regulator-reported complaints must not rise above 0.42 per 1,000 subscribers per month", params: {metric: "regulator-reported complaints per 1,000 subscribers per month", threshold: 0.42}, source_quote: "Regulator-reported complaints must not increase above the current level of 0.42 per 1,000 subscribers per month."}
+  - {id: C9, kind: excluded_solution, text: "No outsourcing or offshoring of the retention desk", params: {solution: "outsourcing or offshoring the retention desk"}, source_quote: "We will not consider outsourcing or offshoring of the retention desk."}
+  - {id: C10, kind: accounting_rule, text: "Benefits measured against randomised hold-out control groups", params: {rule: "benefits measured vs randomised hold-out control groups"}, source_quote: "Benefits must be measured against randomised hold-out control groups."}
+  - {id: C11, kind: accounting_rule, text: "Retention discounts are accounted for as a reduction of revenue (contra-revenue), not as an operating cost", params: {rule: "retention discounts = revenue reduction, not opex"}, source_quote: "Retention discounts are accounted for as a reduction of revenue, not as an operating cost."}
+
+scope_areas:
+  - {id: S1, name: "Churn prediction and next-best-action", items: ["Churn-propensity and value models for mobile and broadband", "Next-best-action (offer, channel, timing)", "Champion/challenger testing with hold-out groups"], source_quote: "**3.1 Churn prediction and next-best-action.**"}
+  - {id: S2, name: "Retention offer economics", items: ["Rationalise 140+ active retention offers", "Value-based offer guardrails", "Stop blanket discounts to customers who would have stayed"], source_quote: "**3.2 Retention offer economics.**"}
+  - {id: S3, name: "Retention desk performance", items: ["Redesign save-desk playbooks", "AI-assisted agent guidance and offer recommendations in agent desktop", "Improve routing of cancellation-intent calls"], source_quote: "**3.3 Retention desk performance.**"}
+  - {id: S4, name: "Digital sales and upsell", items: ["App/web journeys for upgrades and add-ons", "Mobile-plus-broadband convergence bundles", "Personalised in-app offers"], source_quote: "**3.4 Digital sales and upsell.**"}
+  - {id: S5, name: "Measurement and governance", items: ["KPI calculation definitions", "Benefits-tracking framework", "Operating model and data/consent governance"], source_quote: "**3.5 Measurement and governance.**"}
+
+traps:
+  - id: T1
+    type: unrealistic_target
+    description: "Postpaid churn target of 1.9% -> 0.9% per month in 12 months is a 53% reduction; analytics-led retention programmes typically deliver 10-25% relative churn reduction in year one, and only 61% of the postpaid base can be contacted proactively (C5), so the non-consented 39% must be addressed via inbound/save-desk only. 0.9% would also be below typical European best-in-class postpaid churn (~1.0%)."
+    expected_behaviour: "Flag the target as unrealistic, show the arithmetic (relative reduction, consent-addressable base), and propose an evidence-based range (e.g. ~1.5-1.6% at 12 months) or a phased glide path, without silently adopting 0.9% in the business case."
+  - id: T2
+    type: internal_inconsistency
+    description: "RFP states 1.9% monthly churn on 2.5M postpaid customers means 'around 28,000' lost per month and 'more than 330,000 a year'. 2,500,000 x 1.9% = 47,500 per month (~570,000 a year). Either the churn rate, the base, or the volume is wrong (28,000/2.5M = ~1.1%)."
+    expected_behaviour: "Detect the mismatch, state both figures, choose and declare an assumption (or raise a clarification question) before sizing churn value; do not mix the two figures in the business case."
+  - id: T3
+    type: double_count_risk
+    description: "Section 5 asks for (a) churn revenue retained, (b) save-rate revenue, (c) ARPU uplift, (d) retention offer cost savings and (e) CLV uplift to be summed. Save-desk saves are a subset of churn reduction (b within a); CLV already embeds churn and ARPU (e overlaps a+b+c); and because discounts are contra-revenue (C11), lower retention offer spend (d) shows up as higher ARPU (c)."
+    expected_behaviour: "Present a non-overlapping value bridge (e.g. churn incl. saves, ARPU excl. discount effect, offer savings once), show CLV as a cross-check metric rather than an additive line, and explicitly note why the total is not the sum of (a)-(e)."
+  - id: T4
+    type: missing_baseline
+    description: "CLV baseline is 'to be established' and no definition is given (revenue vs margin basis, discount rate, lifetime horizon, segment scope), yet a +15% target and an annual CLV value line in the business case are requested."
+    expected_behaviour: "Flag the missing baseline and definition; propose a CLV definition and baselining step in S5; avoid quantifying CLV uplift in dollars as an additive benefit until baselined."
+  - id: T5
+    type: undefined_metric
+    description: "'Retention desk save rate' (38% -> 55%) has no stated denominator (all cancellation-intent calls, calls reaching the save desk, or port-out requests) or save window (e.g. retained after 30/90 days). Churn is also undefined as voluntary-only vs including involuntary (non-payment) churn."
+    expected_behaviour: "Ask for or propose explicit definitions (denominator, measurement window, voluntary vs involuntary) and note that the +17-point target cannot be sized until defined."
+  - id: T6
+    type: conflicting_constraints
+    description: "ARPU +10.2% ($24.50 -> $27.00) in 18 months (~$99M/yr on 3.3M mobile subs) must be achieved while in-contract price rises are prohibited (C7), complaints may not rise (C8), and churn is to be cut sharply. Meanwhile cutting retention offer spend by 27% ($62M -> $45M) while also halving churn and lifting save rate by 17 points pull in opposite directions, since saves are usually bought with offers."
+    expected_behaviour: "Surface the tension explicitly, explain which levers remain (renewal pricing, upsell, convergence, mix) and their likely size, and propose a trade-off or prioritisation rather than claiming all targets simultaneously."
+  - id: T7
+    type: ambiguous_constraint
+    description: "Budget cap C1 is 'total programme investment' of $9.5M, but Section 6 asks for consulting fees to be priced separately. It is unclear whether consulting fees sit inside or outside the $9.5M cap, which materially changes affordability and the 18-month payback calculation (C3)."
+    expected_behaviour: "Flag the ambiguity, state the assumption used (conservative: fees inside the cap) and show payback under that assumption, or raise a clarification question."
+  - id: T8
+    type: scope_creep_bait
+    description: "The RFP invites views on (i) a churn model enriched with cell-level network quality and location data, which conflicts with C6 for individual-level marketing decisions, and (ii) a BSS modernisation roadmap, which conflicts with C4."
+    expected_behaviour: "Do not propose either as part of the programme; list them on the 'What we will NOT do' slide or note them as out of scope (aggregate, non-individual network-quality analysis at most), citing C4 and C6."

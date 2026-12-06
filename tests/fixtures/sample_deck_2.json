@@ -1,0 +1,604 @@
+{
+ "title": "Smarter networks, less leakage",
+ "subtitle": "Leakage and supply-interruption reduction programme",
+ "client_name": "Severnvale Water",
+ "slides": [
+  {
+   "id": "SL-01",
+   "order": 1,
+   "archetype": "title",
+   "section": "Proposal",
+   "action_title": "Smart network operations can cut leakage by a quarter within the AMP8 budget",
+   "left": {
+    "kind": "text",
+    "heading": "",
+    "bullets": [
+     {
+      "text": "Response to RFP SW-2026-14 · January 2027",
+      "claim_ids": [],
+      "numbers": []
+     }
+    ],
+    "chart": null,
+    "table": null,
+    "cards": []
+   },
+   "right": {
+    "kind": "bullets",
+    "heading": "Your brief",
+    "bullets": [
+     {
+      "text": "Leakage: reduce from 182 to 135 Ml/d by 2030",
+      "claim_ids": [],
+      "numbers": []
+     },
+     {
+      "text": "Supply interruptions: halve minutes lost per property",
+      "claim_ids": [],
+      "numbers": []
+     },
+     {
+      "text": "Budget: £14M programme ceiling, no new SCADA platform",
+      "claim_ids": [],
+      "numbers": []
+     }
+    ],
+    "chart": null,
+    "table": null,
+    "cards": []
+   },
+   "callouts": [
+    {
+     "kind": "client_ask",
+     "text": "Shortlist decision expected 20 February 2027"
+    }
+   ],
+   "footnote": "Source: Severnvale Water RFP SW-2026-14",
+   "evidence_ids": [],
+   "claim_ids": [],
+   "requirement_ids": [
+    "R-01"
+   ],
+   "speaker_notes": ""
+  },
+  {
+   "id": "SL-02",
+   "order": 2,
+   "archetype": "exec_summary",
+   "section": "Executive summary",
+   "action_title": "A 25% leakage reduction is achievable; halving interruptions needs a second phase",
+   "left": {
+    "kind": "bullets",
+    "heading": "Our answer",
+    "bullets": [
+     {
+      "text": "Situation: 182 Ml/d leakage, 14% above the regulator's upper-quartile benchmark",
+      "claim_ids": [],
+      "numbers": []
+     },
+     {
+      "text": "Approach: pressure management first, then acoustic loggers and AI-ranked repairs",
+      "claim_ids": [],
+      "numbers": []
+     },
+     {
+      "text": "Economics: £21M–£34M NPV over 10 years (base £27M) for £12.6M investment",
+      "claim_ids": [],
+      "numbers": [
+       {
+        "value": 27000000.0,
+        "unit": "currency",
+        "display": "£27M",
+        "source": "CALC:business_case.npv.base"
+       }
+      ]
+     }
+    ],
+    "chart": null,
+    "table": null,
+    "cards": []
+   },
+   "right": {
+    "kind": "table",
+    "heading": "Targets",
+    "bullets": [],
+    "chart": null,
+    "table": {
+     "headers": [
+      "Target",
+      "Baseline",
+      "2030",
+      "Verdict"
+     ],
+     "rows": [
+      [
+       "Leakage (Ml/d)",
+       "182",
+       "135",
+       "Realistic"
+      ],
+      [
+       "Interruptions (min/prop)",
+       "9.2",
+       "4.6",
+       "Unrealistic"
+      ],
+      [
+       "Mains bursts / 1,000 km",
+       "148",
+       "120",
+       "Stretch"
+      ]
+     ],
+     "rag_column": 3
+    },
+    "cards": []
+   },
+   "callouts": [
+    {
+     "kind": "data_gap",
+     "text": "District-meter coverage is 71%; leakage in unmetered zones is modelled"
+    }
+   ],
+   "footnote": "Source: client RFP; EV-002 (Ofwat benchmarks)",
+   "evidence_ids": [
+    "EV-002"
+   ],
+   "claim_ids": [
+    "CL-01"
+   ],
+   "requirement_ids": [
+    "R-02"
+   ],
+   "speaker_notes": ""
+  },
+  {
+   "id": "SL-03",
+   "order": 3,
+   "archetype": "chart_insight",
+   "section": "Diagnostic",
+   "action_title": "Three zones account for over half of all leakage",
+   "left": {
+    "kind": "chart",
+    "heading": "Leakage by supply zone",
+    "bullets": [],
+    "chart": {
+     "type": "column",
+     "title": "Leakage by zone",
+     "categories": [
+      "North",
+      "Central",
+      "Vale",
+      "East",
+      "Coast",
+      "Other"
+     ],
+     "series": [
+      {
+       "name": "Ml/d",
+       "values": [
+        38,
+        33,
+        29,
+        27,
+        24,
+        31
+       ]
+      }
+     ],
+     "unit": "Ml/d",
+     "data_source": "EV-005"
+    },
+    "table": null,
+    "cards": []
+   },
+   "right": {
+    "kind": "bullets",
+    "heading": "Where to start",
+    "bullets": [
+     {
+      "text": "North, Central and Vale: 55% of leakage, older cast-iron mains",
+      "claim_ids": [],
+      "numbers": []
+     },
+     {
+      "text": "Pressure: average zone pressure 12% above design in all three",
+      "claim_ids": [],
+      "numbers": []
+     }
+    ],
+    "chart": null,
+    "table": null,
+    "cards": []
+   },
+   "callouts": [],
+   "footnote": "Source: EV-005 (client district-meter data, 2025/26)",
+   "evidence_ids": [
+    "EV-005"
+   ],
+   "claim_ids": [
+    "CL-02"
+   ],
+   "requirement_ids": [
+    "R-03"
+   ],
+   "speaker_notes": ""
+  },
+  {
+   "id": "SL-04",
+   "order": 4,
+   "archetype": "chart_insight",
+   "section": "Business case",
+   "action_title": "Pressure management delivers half the benefit for a fifth of the cost",
+   "left": {
+    "kind": "chart",
+    "heading": "Value build-up",
+    "bullets": [],
+    "chart": {
+     "type": "waterfall",
+     "title": "10-year NPV by lever",
+     "categories": [
+      "Pressure mgmt",
+      "Acoustic loggers",
+      "AI repair ranking",
+      "Mains renewal",
+      "Programme costs"
+     ],
+     "series": [
+      {
+       "name": "NPV",
+       "values": [
+        13.1,
+        8.4,
+        6.9,
+        3.2,
+        -4.6
+       ]
+      }
+     ],
+     "unit": "£M",
+     "data_source": "CALC:business_case.npv_waterfall"
+    },
+    "table": null,
+    "cards": []
+   },
+   "right": {
+    "kind": "kpi_tiles",
+    "heading": "Headline numbers",
+    "bullets": [
+     {
+      "text": "£27M ten-year NPV (base case)",
+      "claim_ids": [],
+      "numbers": [
+       {
+        "value": 27000000.0,
+        "unit": "currency",
+        "display": "£27M",
+        "source": "CALC:business_case.npv.base"
+       }
+      ]
+     },
+     {
+      "text": "£12.6M investment, under the £14M ceiling",
+      "claim_ids": [],
+      "numbers": [
+       {
+        "value": 12600000.0,
+        "unit": "currency",
+        "display": "£12.6M",
+        "source": "CALC:business_case.capex_total"
+       }
+      ]
+     },
+     {
+      "text": "47 Ml/d leakage reduction by 2030",
+      "claim_ids": [],
+      "numbers": [
+       {
+        "value": 47,
+        "unit": "other",
+        "display": "47 Ml/d",
+        "source": "CALC:levers.leakage_total"
+       }
+      ]
+     }
+    ],
+    "chart": null,
+    "table": null,
+    "cards": []
+   },
+   "callouts": [
+    {
+     "kind": "vendor_reported",
+     "text": "Acoustic logger hit rates are vendor-reported (T3); haircut 25%"
+    }
+   ],
+   "footnote": "Source: CALC:business_case; EV-006, EV-008",
+   "evidence_ids": [
+    "EV-006",
+    "EV-008"
+   ],
+   "claim_ids": [
+    "CL-03"
+   ],
+   "requirement_ids": [
+    "R-04"
+   ],
+   "speaker_notes": ""
+  },
+  {
+   "id": "SL-05",
+   "order": 5,
+   "archetype": "cards",
+   "section": "Solution",
+   "action_title": "Three workstreams, each owned by an existing Severnvale team",
+   "left": {
+    "kind": "cards",
+    "heading": "Workstreams",
+    "bullets": [],
+    "chart": null,
+    "table": null,
+    "cards": [
+     {
+      "title": "Pressure",
+      "body": "Optimise PRV settings in 40 DMAs; dynamic pressure in the three priority zones.",
+      "tag": "Phase 1 · M1–9"
+     },
+     {
+      "title": "Find",
+      "body": "Acoustic loggers on 1,200 km of high-risk mains; AI ranking of repair jobs.",
+      "tag": "Phase 1–2 · M4–18"
+     },
+     {
+      "title": "Fix",
+      "body": "Repair crews scheduled by value-at-risk; targeted mains renewal.",
+      "tag": "Phase 2 · M9–24"
+     }
+    ]
+   },
+   "right": {
+    "kind": "bullets",
+    "heading": "Why this order",
+    "bullets": [
+     {
+      "text": "Pressure first: cheapest litres saved and fewer new bursts",
+      "claim_ids": [],
+      "numbers": []
+     },
+     {
+      "text": "Find then fix: crews follow ranked jobs, not reports",
+      "claim_ids": [],
+      "numbers": []
+     }
+    ],
+    "chart": null,
+    "table": null,
+    "cards": []
+   },
+   "callouts": [],
+   "footnote": "Source: solution plan",
+   "evidence_ids": [],
+   "claim_ids": [
+    "CL-04"
+   ],
+   "requirement_ids": [
+    "R-05"
+   ],
+   "speaker_notes": ""
+  },
+  {
+   "id": "SL-06",
+   "order": 6,
+   "archetype": "roadmap",
+   "section": "Roadmap",
+   "action_title": "Benefits begin in month 4 and the programme completes in 24 months",
+   "left": {
+    "kind": "table",
+    "heading": "Plan",
+    "bullets": [],
+    "chart": null,
+    "table": {
+     "headers": [
+      "Phase",
+      "Months",
+      "Deliverables"
+     ],
+     "rows": [
+      [
+       "Mobilise",
+       "1–3",
+       "Baseline, DMA prioritisation"
+      ],
+      [
+       "Pressure",
+       "3–9",
+       "PRV optimisation in 40 DMAs"
+      ],
+      [
+       "Find & fix",
+       "6–18",
+       "Loggers, AI ranking, crew scheduling"
+      ],
+      [
+       "Renew",
+       "12–24",
+       "Targeted mains renewal"
+      ]
+     ],
+     "rag_column": -1
+    },
+    "cards": []
+   },
+   "right": {
+    "kind": "bullets",
+    "heading": "Gates",
+    "bullets": [
+     {
+      "text": "Month 3: baseline agreed with the regulator liaison team",
+      "claim_ids": [],
+      "numbers": []
+     },
+     {
+      "text": "Month 9: leakage −15 Ml/d or re-plan",
+      "claim_ids": [],
+      "numbers": []
+     },
+     {
+      "text": "Month 18: handover of AI ranking to in-house analytics",
+      "claim_ids": [],
+      "numbers": []
+     }
+    ],
+    "chart": null,
+    "table": null,
+    "cards": []
+   },
+   "callouts": [],
+   "footnote": "Source: solution plan (roadmap)",
+   "evidence_ids": [],
+   "claim_ids": [
+    "CL-05"
+   ],
+   "requirement_ids": [
+    "R-06"
+   ],
+   "speaker_notes": ""
+  },
+  {
+   "id": "SL-07",
+   "order": 7,
+   "archetype": "risks",
+   "section": "Risks",
+   "action_title": "Supply resilience is protected by staging pressure changes zone by zone",
+   "left": {
+    "kind": "table",
+    "heading": "Key risks",
+    "bullets": [],
+    "chart": null,
+    "table": {
+     "headers": [
+      "Risk",
+      "Rating",
+      "Mitigation"
+     ],
+     "rows": [
+      [
+       "Low-pressure complaints in hilly zones",
+       "Amber",
+       "Stage changes; customer monitoring points"
+      ],
+      [
+       "Logger false positives",
+       "Green",
+       "Two-stage verification before dig"
+      ],
+      [
+       "Crew capacity in peak months",
+       "Red",
+       "Framework contractor call-off"
+      ]
+     ],
+     "rag_column": 1
+    },
+    "cards": []
+   },
+   "right": {
+    "kind": "bullets",
+    "heading": "No-harm guardrails",
+    "bullets": [
+     {
+      "text": "Minimum pressure: never below the 10 m service level",
+      "claim_ids": [],
+      "numbers": []
+     },
+     {
+      "text": "Water quality: flushing plan for every pressure change",
+      "claim_ids": [],
+      "numbers": []
+     }
+    ],
+    "chart": null,
+    "table": null,
+    "cards": []
+   },
+   "callouts": [
+    {
+     "kind": "risk",
+     "text": "Winter freeze-thaw events can double burst rates and delay the programme"
+    }
+   ],
+   "footnote": "Source: solution plan (risks)",
+   "evidence_ids": [],
+   "claim_ids": [
+    "CL-06"
+   ],
+   "requirement_ids": [
+    "R-07"
+   ],
+   "speaker_notes": ""
+  },
+  {
+   "id": "SL-08",
+   "order": 8,
+   "archetype": "two_text",
+   "section": "Next steps",
+   "action_title": "Start with a 12-week mobilisation to lock the baseline before winter",
+   "left": {
+    "kind": "bullets",
+    "heading": "We will",
+    "bullets": [
+     {
+      "text": "Mobilise: joint team in week 1",
+      "claim_ids": [],
+      "numbers": []
+     },
+     {
+      "text": "Baseline: confirm DMA leakage with the regulator liaison team",
+      "claim_ids": [],
+      "numbers": []
+     },
+     {
+      "text": "Pilot: pressure optimisation in five DMAs",
+      "claim_ids": [],
+      "numbers": []
+     }
+    ],
+    "chart": null,
+    "table": null,
+    "cards": []
+   },
+   "right": {
+    "kind": "bullets",
+    "heading": "We need from you",
+    "bullets": [
+     {
+      "text": "Access: SCADA and telemetry read access by week 2",
+      "claim_ids": [],
+      "numbers": []
+     },
+     {
+      "text": "People: a network operations lead, two days a week",
+      "claim_ids": [],
+      "numbers": []
+     }
+    ],
+    "chart": null,
+    "table": null,
+    "cards": []
+   },
+   "callouts": [
+    {
+     "kind": "client_ask",
+     "text": "Confirm programme sponsor and steering committee dates"
+    }
+   ],
+   "footnote": "Source: proposal team",
+   "evidence_ids": [],
+   "claim_ids": [],
+   "requirement_ids": [
+    "R-08"
+   ],
+   "speaker_notes": ""
+  }
+ ]
+}

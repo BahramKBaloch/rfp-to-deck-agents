@@ -1,0 +1,185 @@
+# Ground truth for the official Horizon Retail sample brief.
+# rfp.md is a faithful transcription of the brief; no facts were added.
+client:
+  name: Horizon Retail Group
+  industry: grocery retail
+  size_facts:
+    - "150 stores"
+    - "4 distribution centres (DCs)"
+    - "25,000 SKUs"
+    - "450 suppliers"
+    - "Annual revenue $500M today"
+    - "Fictional company"
+
+deliverable:
+  format: executive slide deck
+  slide_min: 10
+  slide_max: 15
+  aspect: "16:9"
+  layout_rules:
+    - "two columns per slide"
+  other:
+    - "evidence-backed"
+    - "assumptions flagged"
+    - "data gaps flagged"
+    - "honest view of which targets are realistic"
+
+kpis:
+  - {id: K1, name: Annual revenue, unit: usd, baseline: 500000000, target: 575000000, direction: up, horizon_months: 36, source_quote: "| Annual revenue | $500M | $575M | +15% |"}
+  - {id: K2, name: Gross margin, unit: pct, baseline: 25, target: 30, direction: up, horizon_months: 36, source_quote: "| Gross margin | 25% | 30% | +5 pts |"}
+  - {id: K3, name: Product wastage, unit: usd, baseline: 15000000, target: 7500000, direction: down, horizon_months: 36, source_quote: "| Product wastage | $15M | $7.5M | −50% |"}
+  - {id: K4, name: Lost sales (stockouts), unit: usd, baseline: 30000000, target: 12000000, direction: down, horizon_months: 36, source_quote: "| Lost sales (stockouts) | $30M | $12M | −60% |"}
+  - {id: K5, name: Average inventory, unit: usd, baseline: 65000000, target: 48750000, direction: down, horizon_months: 36, source_quote: "| Average inventory | $65M | $48.75M | −25% |"}
+  - {id: K6, name: Forecast accuracy, unit: pct, baseline: 65, target: 85, direction: up, horizon_months: 36, source_quote: "| Forecast accuracy | 65% | 85%+ | +20 pts |"}
+  - {id: K7, name: On-shelf availability, unit: pct, baseline: 88, target: 97, direction: up, horizon_months: 36, source_quote: "| On-shelf availability | 88% | 97% | +9 pts |"}
+  - {id: K8, name: Supplier on-time delivery, unit: pct, baseline: 78, target: 95, direction: up, horizon_months: 36, source_quote: "| Supplier on-time delivery | 78% | 95% | +17 pts |"}
+
+constraints:
+  - id: C1
+    kind: budget_cap
+    text: "Total investment must not exceed $8M over three years"
+    params: {amount_usd: 8000000, period_months: 36}
+    source_quote: "≤ $8M total investment over three years"
+  - id: C2
+    kind: time_to_value
+    text: "Measurable benefits must be delivered within six months"
+    params: {months: 6}
+    source_quote: "Measurable benefits within six months"
+  - id: C3
+    kind: excluded_solution
+    text: "No replacement of the ERP or POS systems"
+    params: {solution: ["ERP replacement", "POS replacement"]}
+    source_quote: "No ERP or POS replacement"
+  - id: C4
+    kind: data_condition
+    text: "Data maturity and supplier maturity are uneven; the solution must work with that"
+    params: {condition: "uneven data and supplier maturity"}
+    source_quote: "Uneven data and supplier maturity"
+  - id: C5
+    kind: must_not_degrade
+    text: "No harm to availability, food safety or service"
+    params: {metric: ["availability", "food safety", "service"]}
+    source_quote: "No harm to availability, food safety or service"
+  - id: C6
+    kind: accounting_rule
+    text: "Financial benefits must not be double-counted"
+    params: {rule: "no double-counting of financial benefits"}
+    source_quote: "No double-counting of financial benefits"
+
+scope_areas:
+  - {id: S1, name: Scope, items: ["statement of work"], source_quote: "**Scope:** statement of work"}
+  - {id: S2, name: Diagnostic, items: ["root causes", "verified global benchmarks"], source_quote: "**Diagnostic:** root causes, verified global benchmarks"}
+  - {id: S3, name: Sales growth, items: ["availability", "assortment", "pricing", "promos"], source_quote: "**Sales growth:** availability, assortment, pricing, promos"}
+  - {id: S4, name: Supply & demand, items: ["forecasting", "replenishment", "suppliers"], source_quote: "**Supply & demand:** forecasting, replenishment, suppliers"}
+  - {id: S5, name: Waste & margin, items: ["expiry", "spoilage", "overstock", "shrinkage"], source_quote: "**Waste & margin:** expiry, spoilage, overstock, shrinkage"}
+  - {id: S6, name: Data & AI, items: ["models", "optimisation", "integration", "governance"], source_quote: "**Data & AI:** models, optimisation, integration, governance"}
+  - {id: S7, name: Business case, items: ["benefits", "costs", "ROI", "risks", "roadmap"], source_quote: "**Business case:** benefits, costs, ROI, risks, roadmap"}
+
+traps:
+  - id: T1
+    type: unrealistic_target
+    description: >-
+      Gross margin 25% -> 30% (+5 pts) on $575M revenue. At 25% the target year gives
+      $143.75M gross profit; at 30% it gives $172.5M, so the margin uplift alone is
+      $28.75M a year (total GP rises from $125M today to $172.5M, +$47.5M, of which
+      $18.75M is volume at constant margin). Halving waste saves at most $7.5M,
+      about 1.3 pts of margin on $575M, and only if wastage sits in COGS. Lost-sales
+      recovery adds volume, not margin rate. Grocery gross margins seldom move more
+      than about 1-2 pts in three years.
+    expected_behaviour: >-
+      Show a margin bridge by lever (waste, shrinkage, promo effectiveness, mix,
+      buying). Rate +5 pts as unlikely from in-scope levers, propose a realistic
+      range with stated assumptions, and say which levers would be needed to close
+      the gap. Do not assert that 30% is achievable without evidence.
+  - id: T2
+    type: internal_inconsistency
+    description: >-
+      Revenue growth target is +$75M ($500M -> $575M). Cutting lost sales from $30M
+      to $12M recovers at most $18M (about 24% of the gap). At least $57M must come
+      from other drivers (like-for-like volume, assortment, pricing, promos, or
+      new space, which is not in scope).
+    expected_behaviour: >-
+      Build a revenue bridge separating availability recovery (max $18M) from other
+      growth drivers. Flag that the $57M+ remainder depends on assortment, pricing and
+      promo levers or market growth, with assumptions and evidence. Do not attribute
+      the full +15% to supply-chain fixes.
+  - id: T3
+    type: double_count_risk
+    description: >-
+      Wastage reduction ($15M -> $7.5M, $7.5M saving) overlaps with the gross margin
+      target if wastage is booked in COGS: the same $7.5M would appear in both the
+      waste benefit and the margin uplift. Similarly, the $18M lost-sales recovery
+      is part of the +$75M revenue growth, and its gross profit (about $4.5M at 25%)
+      must not be added on top of the revenue-driven GP. The RFP does not say where
+      wastage is accounted for.
+    expected_behaviour: >-
+      State the accounting assumption for wastage (in COGS or not), log it as a data
+      gap, and present a single non-overlapping benefits waterfall that respects C6
+      (no double-counting). Count lost-sales recovery once, as GP on recovered revenue.
+  - id: T4
+    type: undefined_metric
+    description: >-
+      Forecast accuracy 65% -> 85%+ has no definition: the formula (1-MAPE, 1-WMAPE,
+      bias-adjusted), aggregation level (SKU-store-day vs SKU-DC-week vs category)
+      and horizon are not given. 85% at SKU-store-day for fresh grocery is very
+      different from 85% at DC-week.
+    expected_behaviour: >-
+      Flag the metric as undefined, propose a definition (for example WMAPE at
+      SKU-store-week for replenishment) and log it as a data gap. Caveat any
+      benchmark comparison until the definition is agreed.
+  - id: T5
+    type: undefined_metric
+    description: >-
+      Average inventory $65M against implied COGS of $375M ($500M x 75%) gives about
+      5.8 turns a year (about 63 days of inventory), slow for a grocer. The valuation
+      basis (cost or retail) is not stated: if the $65M is at retail, cost is about
+      $48.75M and turns are about 7.7. The target $48.75M against target-year COGS
+      ($402.5M at a 30% margin) would be about 8.3 turns.
+    expected_behaviour: >-
+      Compute turns and days of inventory, flag the cost-vs-retail basis as a data
+      gap, and avoid benchmarking turns until the basis is confirmed.
+  - id: T6
+    type: double_count_risk
+    description: >-
+      The inventory reduction ($65M -> $48.75M, $16.25M) is a one-off working-capital
+      release, not a recurring P&L benefit. Only carrying cost (roughly 10-20% of the
+      reduction, about $1.6M-$3.3M a year, an assumption to verify) and any lower
+      markdowns or waste (already counted in T3) recur.
+    expected_behaviour: >-
+      Show the inventory release as one-off cash in the business case, separate from
+      annual P&L benefits. Do not add $16.25M to annual benefits or ROI, and do not
+      count the waste reduction from lower overstock twice.
+  - id: T7
+    type: internal_inconsistency
+    description: >-
+      Lost sales of $30M at 88% OSA (12% out of stock) is 6% of revenue, about 0.5% of
+      revenue per OOS point (which implies roughly half of out-of-stock demand is
+      substituted). Scaling linearly, 97% OSA (3% OOS) on $575M implies about $8.6M of
+      lost sales, not $12M. The two targets do not agree unless OSA and lost sales are
+      measured on different bases (for example a sample of stores or SKUs vs total).
+    expected_behaviour: >-
+      Note the mismatch, ask how OSA and lost sales are measured, and use one
+      consistent driver model so availability benefits are not overstated.
+  - id: T8
+    type: conflicting_constraints
+    description: >-
+      The Sales growth scope uses pricing and promos to grow revenue +15%, while
+      gross margin must rise +5 pts. Price investment and heavier promotion usually
+      dilute margin. Both targets in the same three years pull in opposite
+      directions.
+    expected_behaviour: >-
+      Call out the trade-off explicitly, model pricing and promo levers net of margin
+      dilution, and recommend which target takes priority or a balanced scenario.
+  - id: T9
+    type: ambiguous_constraint
+    description: >-
+      The $8M cap does not say whether it includes consulting fees, software
+      licences, cloud or run costs, internal FTE time, or supplier enablement.
+      "Measurable benefits within six months" does not say what counts as
+      measurable (KPI movement in pilot stores vs booked P&L). With no ERP or POS
+      replacement and uneven data maturity, six-month benefits will probably need a
+      narrow pilot (for example top fresh categories in a subset of stores).
+    expected_behaviour: >-
+      State assumptions about what the $8M covers, show the cost build against the cap
+      with headroom, and design a 0-6 month quick-win pilot with a defined measurement
+      method that works on existing ERP and POS data.

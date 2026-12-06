@@ -1,0 +1,30 @@
+# --- Secrets (only the template is committed)
+.env
+.env.*
+!.env.example
+
+# --- Run data, evidence snapshots, LLM cache and research notes (never published)
+runs/
+evidence_store/
+cache/
+research/
+examples/private/
+
+# --- Python / tooling
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+*.log
+
+# --- Editors / OS
+.vscode/
+.idea/
+.DS_Store

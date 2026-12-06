@@ -1,0 +1,3 @@
+#!/bin/sh
+# Keep the generated diagrams and stage tables in sync with the code (enable: git config core.hooksPath .githooks)
+uv run rfp diagram --write >/dev/null && git add README.md docs/1_architecture.md rfp_engine/agent_*/README.md

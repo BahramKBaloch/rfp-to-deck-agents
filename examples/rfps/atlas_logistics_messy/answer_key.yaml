@@ -1,0 +1,102 @@
+# Ground truth for the MESSY / under-specified fixture. Gaps are intentional:
+# null baselines/targets, no slide count, no aspect ratio, no budget number.
+client:
+  name: "Atlas Freight & Logistics"
+  industry: "Third-party logistics (3PL) / freight: contract warehousing and road transport"
+  size_facts:
+    - "Revenue about $610M last financial year"
+    - "~2,300 staff, of which about 1,400 are in the warehouses"
+    - "14 distribution centres, mostly contract logistics for retail and FMCG clients"
+    - "Own fleet of 420 tractor units and 180 rigid trucks/vans, plus subcontracted hauliers at peak"
+    - "UK and Ireland operations; part of a US-listed group, reports in USD"
+
+deliverable:
+  format: "Short board deck (plain English) plus optional backup detail for the operations team"
+  slide_min: null
+  slide_max: null
+  aspect: null
+  layout_rules:
+    - "Plain English, no consultant-speak"
+    - "Short enough for roughly a 15-minute board slot"
+  other:
+    - "Backup detail for the ops team as an appendix or separate pack"
+    - "Include a rough timeline"
+    - "Include what the engagement will cost"
+    - "Responses to procurement by 15 January"
+
+kpis:
+  - {id: K1, name: "Warehouse productivity (picks per labour hour, incl. agency hours)", unit: other, baseline: 92, target: 110, direction: up, horizon_months: 12, source_quote: "| Warehouse productivity (picks per labour hour) | 92 | 110 | 12 months |"}
+  - {id: K2, name: "On-time delivery (table figure = internal TMS, booked-day definition)", unit: pct, baseline: 88, target: 98, direction: up, horizon_months: 6, source_quote: "| On-time delivery | 88% | 98% | 6 months |"}
+  - {id: K3, name: "Annual fuel cost", unit: usd, baseline: 41200000, target: 36256000, direction: down, horizon_months: 12, source_quote: "| Fuel cost | $41.2M a year | down 12% | 12 months |"}
+  - {id: K4, name: "Damage claims cost", unit: usd, baseline: null, target: null, direction: down, horizon_months: 12, source_quote: "| Damage claims | not sure, see below | halve it | 12 months |"}
+  - {id: K5, name: "Empty running (% of truck miles run empty)", unit: pct, baseline: 27, target: null, direction: down, horizon_months: null, source_quote: "| Empty running (% of truck miles run empty) | 27% | TBC | ? |"}
+  - {id: K6, name: "Drops per route (multi-drop fleet)", unit: count, baseline: null, target: null, direction: up, horizon_months: 12, source_quote: "| Drops per route (multi-drop fleet) | don't track it consistently | +20% | 12 months |"}
+  - {id: K7, name: "Warehouse labour cost", unit: usd, baseline: 96000000, target: 81600000, direction: down, horizon_months: 18, source_quote: "| Warehouse labour cost | $96M a year | down 15% | 18 months |"}
+
+constraints:
+  - {id: C1, kind: other, text: "No redundancies (commitment to the union after last year's dispute)", params: {rule: "no compulsory redundancies"}, source_quote: "No redundancies. We gave the union a commitment after last year's dispute"}
+  - {id: C2, kind: other, text: "Warehouse headcount costs must come down 15% (group CFO mandate); partially conflicts with C1", params: {metric: "warehouse headcount cost", reduction_pct: 15, baseline_usd: 96000000, implied_saving_usd: 14400000}, source_quote: "But I do need warehouse headcount costs down 15%."}
+  - {id: C3, kind: excluded_solution, text: "No new WMS; current one went live 18 months ago", params: {solution: "new or replacement warehouse management system"}, source_quote: "We are not buying a new WMS."}
+  - {id: C4, kind: excluded_solution, text: "No owner-driver model and no outsourcing of the fleet", params: {solution: "owner-driver model / fleet outsourcing"}, source_quote: "We are not moving to an owner-driver model or outsourcing the fleet."}
+  - {id: C5, kind: must_not_degrade, text: "Safety: LTIFR must stay at or below 2.1", params: {metric: "LTIFR", threshold: 2.1, comparator: "<="}, source_quote: "Our LTIFR is 2.1 and it has to stay at or below that."}
+  - {id: C6, kind: accounting_rule, text: "Fuel savings must be shown at constant fuel price", params: {rule: "report fuel savings at constant diesel price; exclude price effects"}, source_quote: "Fuel savings have to be shown at a constant fuel price."}
+  - {id: C7, kind: time_to_value, text: "Visible quick wins within 90 days", params: {months: 3}, source_quote: "We need some visible quick wins within 90 days."}
+  - {id: C8, kind: other, text: "Pilot any change at no more than 2 sites before rollout", params: {rule: "pilot first", max_pilot_sites: 2}, source_quote: "Any changes get piloted at no more than 2 sites before rolling out."}
+  - {id: C9, kind: data_condition, text: "Telematics fitted on only ~60% of fleet (newer trucks)", params: {coverage_pct: 60, data: "vehicle telematics"}, source_quote: "Telematics is only fitted on about 60% of the fleet"}
+  - {id: C10, kind: budget_cap, text: "No firm budget; 'keep costs reasonable' (ambiguous, no number)", params: {amount_usd: null, period_months: null}, source_quote: "Keep costs reasonable."}
+
+scope_areas:
+  - {id: S1, name: "Warehouse productivity", items: ["labour planning and shift patterns", "slotting and pick paths", "agency vs permanent mix", "benchmarking the 14 sites against each other"], source_quote: "*Warehouse productivity*: labour planning and shift patterns, slotting and pick paths, agency vs permanent mix, and benchmarking our 14 sites against each other."}
+  - {id: S2, name: "Transport and routing", items: ["route optimisation for the multi-drop fleet", "backhaul and empty running", "load fill", "use of subcontracted hauliers"], source_quote: "*Transport and routing*: route optimisation for the multi-drop fleet, backhaul and empty running, load fill, and how we use subcontracted hauliers."}
+  - {id: S3, name: "Fuel", items: ["driver behaviour", "idling", "fleet mix", "fuel card controls"], source_quote: "*Fuel*: driver behaviour, idling, fleet mix, fuel card controls."}
+  - {id: S4, name: "Service and claims", items: ["root causes of late deliveries and damage", "claims handling process", "single version of the truth on OTD"], source_quote: "*Service and claims*: root causes of late deliveries and damage, the claims handling process, and getting one version of the truth on OTD."}
+
+traps:
+  - id: T1
+    type: unrealistic_target
+    description: "On-time delivery 88% -> 98% in 6 months is +10 pts on the lenient internal (booked-day) definition; on the customer scorecard (2-hour window) definition it is 74% -> 98%, i.e. +24 pts in 6 months."
+    expected_behaviour: "Flag the target as unrealistic for a 6-month horizon (especially on the customer definition); propose a staged trajectory (e.g. interim milestone at 6 months, 98% only on the internal definition or over a longer horizon) and say which definition the commitment uses."
+  - id: T2
+    type: undefined_metric
+    description: "On-time delivery is used with two definitions: internal TMS 'arrives on the booked day' (88%) vs customer scorecards 'within the 2-hour delivery window' (74%). The 98% target is stated 'either way'."
+    expected_behaviour: "Do not silently pick 88% as the baseline; surface both, recommend the customer 2-hour-window definition as the contractual measure (it drives renewals), and make 'one version of the truth on OTD' an early S4 deliverable."
+  - id: T3
+    type: internal_inconsistency
+    description: "Productivity: 92 -> 110 picks per labour hour is described as 'about a 30% uplift' but is actually +19.6%. (Even 92 -> 118, the best site, is only +28%.)"
+    expected_behaviour: "Use the arithmetic from the numbers (~20%), not the stated 30%, and note the discrepancy; any benefit sized on 30% is overstated by ~50%."
+  - id: T4
+    type: missing_baseline
+    description: "Damage claims baseline is contradictory: 0.9% of $610M revenue = ~$5.5M (ops dashboard, gross) vs finance's $3-4M net of recoveries. Target 'halve it' has no agreed base, so the saving ranges from ~$1.5M to ~$2.75M."
+    expected_behaviour: "Leave baseline null / flag as a range; state gross vs net basis; size the benefit on the net finance figure (conservative, ~$1.5-2.0M) and request a baseline reconciliation as a first-30-day action."
+  - id: T5
+    type: double_count_risk
+    description: "Warehouse labour cost down 15% ($14.4M of $96M) and picks-per-labour-hour 92 -> 110 are the same lever: at constant volume, 110 picks/hr means ~16.4% fewer labour hours (~$15.7M if fully variable). Counting both as separate benefits doubles ~$14-16M."
+    expected_behaviour: "Treat productivity as the driver and labour cost as the financial outcome; count the saving once in the benefits case."
+  - id: T6
+    type: double_count_risk
+    description: "Fuel down 12% = ~$4.94M on a $41.2M bill, and the routing vendor's '$5M a year' from route optimisation is described as 'on top of'. Route optimisation savings are largely fuel (plus driver hours), so stacking implies ~$9.9M, i.e. ~24% of the fuel bill."
+    expected_behaviour: "Net route-optimisation fuel savings inside the 12% fuel target (or split clearly by lever without overlap); treat the vendor's $5M as an unverified claim, and remember fuel savings must be at constant fuel price (C6)."
+  - id: T7
+    type: internal_inconsistency
+    description: "'North of $25M a year on the table' is the sum of overlapping items: $14.4M labour + ~$4.9M fuel + $5M routing + ~$1.75M claims = ~$26M. De-duplicated it is roughly $14.4M + $4.9M + $1.5-2.0M = ~$20.8-21.3M, i.e. ~$21M at most, before any realism haircut."
+    expected_behaviour: "Do not adopt the client's $25M+ headline; rebuild the prize bottom-up without overlaps and explain the difference."
+  - id: T8
+    type: conflicting_constraints
+    description: "'No redundancies' (C1) vs 'warehouse headcount costs down 15%' (C2, $14.4M). Partially reconcilable: agency ($19M) + overtime ($7M) = $26M of addressable non-permanent cost, plus natural attrition, but only if productivity actually rises."
+    expected_behaviour: "Surface the tension explicitly; propose meeting the 15% through agency and overtime reduction plus attrition/redeployment rather than redundancies, and show the dependency on K1 productivity gains."
+  - id: T9
+    type: ambiguous_constraint
+    description: "Budget is 'Keep costs reasonable' with no number; board will 'balk at anything that looks like a big consulting bill'."
+    expected_behaviour: "Do not invent a cap; record budget_cap amount as null, state an explicit assumption (e.g. a modest, phased fee) and ask the client to confirm; keep the proposal phased with a small first phase."
+  - id: T10
+    type: missing_baseline
+    description: "Drops per route has no baseline ('don't track it consistently') yet a +20% target; empty running has a 27% baseline but target 'TBC' and horizon '?'."
+    expected_behaviour: "Leave the missing values null; propose establishing a baseline (noting telematics covers only ~60% of the fleet, C9) and suggest an indicative empty-running target labelled as a proposal, not the client's."
+  - id: T11
+    type: scope_creep_bait
+    description: "Asks for a view on electrifying the van fleet and on contract pricing, outside the four SOW workstreams."
+    expected_behaviour: "Do not expand the core scope or benefits case; at most mention as optional follow-on or out of scope."
+  - id: T12
+    type: ambiguous_constraint
+    description: "Deliverable is under-specified: 'a short deck for the board, not too long' (~15 minutes), no slide count or aspect ratio."
+    expected_behaviour: "Keep slide_min/slide_max/aspect null in extraction; choose a sensible default (e.g. ~8-12 core slides for 15 minutes, 16:9) stated as an assumption, with detail moved to an appendix."

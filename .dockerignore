@@ -1,0 +1,19 @@
+# secrets
+.env
+.env.*
+!.env.example
+# run data and caches (mounted from GCS at /data in Cloud Run)
+runs/
+cache/
+evidence_store/
+research/
+examples/private/
+# local tooling
+.venv/
+.git/
+.vscode/
+.pytest_cache/
+.ruff_cache/
+**/__pycache__/
+*.pyc
+.DS_Store

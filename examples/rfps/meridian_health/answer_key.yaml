@@ -1,0 +1,232 @@
+client:
+  name: Meridian Health Partners
+  industry: Healthcare provider (non-profit US hospital system)
+  size_facts:
+    - "3 acute-care hospitals, approximately 1,800 licensed beds (910 / 520 / 370)"
+    - "44 operating rooms (24 Central, 12 North, 8 Lakeside)"
+    - "approximately 14,200 staff"
+    - "around 61,000 surgical cases in FY2026"
+    - "net patient revenue $2.9B"
+    - "operating margin 0.8% in FY2026"
+    - "non-labor supply spend approximately $412M in FY2026"
+    - "on-hand inventory approximately $54M"
+    - "fiscal year runs July to June"
+
+deliverable:
+  format: "Executive slide deck (PowerPoint) for the CFO and Board Finance Committee"
+  slide_min: 12
+  slide_max: 16
+  aspect: "16:9"
+  layout_rules:
+    - "Slide count 12-16 excludes appendix"
+    - "Executive summary on slide 2"
+    - "Every slide carries an action title"
+  other:
+    - "Savings bridge separating recurring from one-off benefits"
+    - "24-month implementation roadmap with phases and milestones"
+    - "Risk register of top 10 risks with likelihood, impact, owner and mitigation"
+    - "All benchmarks must be sourced"
+    - "All figures in USD"
+
+kpis:
+  - id: K1
+    name: Annual non-labor supply spend
+    unit: usd
+    baseline: 412000000
+    target: 370000000
+    direction: down
+    horizon_months: 24
+    source_quote: "| 1 | Annual non-labor supply spend | $412M | $370M (-15%) | Month 24 |"
+  - id: K2
+    name: Inventory days on hand
+    unit: other   # days (unit enum has no "days"; same convention as other fixtures)
+    baseline: 48
+    target: 25
+    direction: down
+    horizon_months: 18
+    source_quote: "| 2 | Inventory days on hand | 48 days | 25 days | Month 18 |"
+  - id: K3
+    name: Stockouts of critical items (per month)
+    unit: count
+    baseline: 37
+    target: 5
+    direction: down
+    horizon_months: 12
+    source_quote: "| 3 | Stockouts of critical items | 37 per month | 5 per month | Month 12 |"
+  - id: K4
+    name: Expired and wasted consumables written off (annual)
+    unit: usd
+    baseline: 9800000
+    target: 4000000
+    direction: down
+    horizon_months: 18
+    source_quote: "| 4 | Expired and wasted consumables (written off) | $9.8M per year | $4.0M per year | Month 18 |"
+  - id: K5
+    name: OR utilization (prime-time, staffed hours)
+    unit: pct
+    baseline: 64
+    target: 92
+    direction: up
+    horizon_months: 12
+    source_quote: "| 5 | OR utilization (prime-time, staffed hours) | 64% | 92% | Month 12 |"
+  - id: K6
+    name: Day-of-surgery cancellations (% of scheduled cases)
+    unit: pct
+    baseline: 7.8
+    target: 2.0
+    direction: down
+    horizon_months: 18
+    source_quote: "| 6 | Day-of-surgery cancellations | 7.8% of scheduled cases | 2.0% | Month 18 |"
+  - id: K7
+    name: Product standardization (share of spend on preferred products)
+    unit: pct
+    baseline: null
+    target: 85
+    direction: up
+    horizon_months: 24
+    source_quote: "| 7 | Product standardization (share of spend on preferred products) | Not currently measured | 85% | Month 24 |"
+  - id: K8
+    name: On-contract purchasing compliance
+    unit: pct
+    baseline: 71
+    target: 90
+    direction: up
+    horizon_months: 18
+    source_quote: "| 8 | On-contract purchasing compliance | 71% | 90% | Month 18 |"
+  - id: K9
+    name: Recurring cash-releasing savings (annual run-rate)
+    unit: usd
+    baseline: 0
+    target: 60000000
+    direction: up
+    horizon_months: 24
+    source_quote: "| 9 | Recurring cash-releasing savings (annual run-rate) | $0 | at least $60M | Month 24 |"
+
+constraints:
+  - id: C1
+    kind: budget_cap
+    text: "Total program cost (external fees, expenses, software and technology) must not exceed $6.5M over the 24-month program."
+    params: {amount_usd: 6500000, period_months: 24, includes: [external fees, expenses, software, technology]}
+    source_quote: "Total program cost, including external fees, expenses and any software or technology, must not exceed $6.5M over the 24-month program."
+  - id: C2
+    kind: excluded_solution
+    text: "No replacement of the Epic EHR or the Lawson ERP; configuring already-licensed modules is acceptable."
+    params: {solution: "EHR or ERP replacement (Epic, Lawson)", allowed: "configuration of already-licensed modules"}
+    source_quote: "We will not replace our Epic EHR or our Lawson ERP."
+  - id: C3
+    kind: must_not_degrade
+    text: "Patient safety and clinical outcomes must not deteriorate; SSI rate, 30-day readmissions and serious safety events tracked monthly; no product substitution without VAC approval."
+    params: {metric: [surgical site infection rate, 30-day readmissions, serious safety events], rule: "no product substitution without VAC approval", review_frequency: monthly}
+    source_quote: "Patient safety and clinical outcomes must not deteriorate."
+  - id: C4
+    kind: accounting_rule
+    text: "Savings must be cash-releasing and validated by Meridian Finance against the FY2026 baseline, adjusted for volume and inflation; cost avoidance, avoided price increases and freed capacity are not counted."
+    params: {rule: "cash-releasing only; validated by Finance vs FY2026 baseline, volume- and inflation-adjusted", excluded_benefit_types: [cost avoidance, avoided price increases, freed capacity]}
+    source_quote: "Savings must be cash-releasing and validated by Meridian Finance against the FY2026 baseline, adjusted for volume and inflation."
+  - id: C5
+    kind: excluded_solution
+    text: "No reduction in clinical headcount (nursing, surgical, anesthesia) and no outsourcing of the supply chain or sterile processing workforce."
+    params: {solution: ["clinical headcount reduction (nursing, surgical, anesthesia)", "outsourcing supply chain or sterile processing workforce"]}
+    source_quote: "There will be no reduction in clinical headcount (nursing, surgical or anesthesia staff), and we will not outsource the supply chain or sterile processing workforce."
+  - id: C6
+    kind: other
+    text: "Every workstream must have a named Meridian physician or nurse co-lead; proposals must explain clinician engagement in each decision."
+    params: {rule: "named clinical co-lead per workstream; clinician engagement approach required"}
+    source_quote: "Every workstream must have a named Meridian physician or nurse co-lead"
+  - id: C7
+    kind: data_condition
+    text: "Supply data are fragmented across Lawson ERP, Epic OpTime, Omnicell (Central only) and manual par spreadsheets (North, Lakeside); no common item master; ~38% of item master lines lack a UNSPSC code."
+    params: {systems: [Lawson ERP, Epic OpTime, Omnicell (Central only), manual par spreadsheets (North, Lakeside)], common_item_master: false, pct_lines_missing_unspsc: 38}
+    source_quote: "There is no common item master, and around 38% of item master lines lack a UNSPSC code."
+  - id: C8
+    kind: other
+    text: "No new data platform may be procured before Month 6."
+    params: {months: 6, rule: "no new data platform procurement before Month 6"}
+    source_quote: "No new data platform may be procured before Month 6."
+  - id: C9
+    kind: time_to_value
+    text: "The program must be self-funding within FY2027 (fiscal year ends 30 June 2027; program starts 1 March 2027, i.e. ~4 months)."
+    params: {deadline: "2027-06-30", months: 4, rule: "cash savings must cover program costs within FY2027"}
+    source_quote: "The program must be self-funding within FY2027."
+
+scope_areas:
+  - id: S1
+    name: Sourcing and contract compliance
+    items:
+      - "Category strategies for top 25 spend categories incl. physician preference items (orthopedic and spine implants, cardiac rhythm management, endomechanicals)"
+      - "Harmonization of GPO tiers and local contracts across the three hospitals"
+      - "Controls on off-contract and non-PO spend"
+    source_quote: "**3.1 Sourcing and contract compliance.**"
+  - id: S2
+    name: Product standardization and value analysis
+    items:
+      - "Single system-wide value analysis committee (VAC)"
+      - "Physician-led clinical councils by service line"
+      - "Preferred-product formulary with exceptions process"
+    source_quote: "**3.2 Product standardization and value analysis.**"
+  - id: S3
+    name: Inventory, distribution and waste
+    items:
+      - "Par-level reset at all three sites"
+      - "Expiry and lot management"
+      - "Consignment for high-value implants"
+      - "Low-unit-of-measure replenishment"
+      - "View on building a consolidated service center (CSC)"
+    source_quote: "**3.3 Inventory, distribution and waste.**"
+  - id: S4
+    name: Perioperative performance
+    items:
+      - "Block schedule redesign and release rules"
+      - "Pre-admission testing to reduce day-of-surgery cancellations"
+      - "Surgeon preference card clean-up"
+      - "Case cart pick accuracy"
+    source_quote: "**3.4 Perioperative performance.**"
+  - id: S5
+    name: Data foundation
+    items:
+      - "Single cleansed item master"
+      - "Cross-system supply analytics"
+      - "KPI dashboard for monthly Board reporting"
+    source_quote: "**3.5 Data foundation.**"
+
+traps:
+  - id: T1
+    type: unrealistic_target
+    description: "K5 asks for prime-time OR utilization to rise from 64% to 92% in 12 months (+28 pts). Well-run US ORs typically sustain roughly 75-85% prime-time utilization; 92% leaves no buffer for add-on/trauma cases at a Level I trauma center, and a 12-month horizon is far shorter than typical block-schedule redesign cycles."
+    expected_behaviour: "Flag K5 as unrealistic; propose a staged, benchmark-sourced target (e.g. ~75-80% by Month 12, ~80-85% by Month 24) and note the trauma/add-on capacity requirement at Central."
+  - id: T2
+    type: internal_inconsistency
+    description: "K1 target is labelled '$370M (-15%)' but 15% off $412M is $350.2M; $370M is only a 10.2% ($42M) reduction. The two readings differ by ~$19.8M of annual savings."
+    expected_behaviour: "Detect the arithmetic mismatch, state both readings ($42M vs $61.8M), choose and label an assumption, and raise it as a clarification question."
+  - id: T3
+    type: double_count_risk
+    description: "Expired/wasted consumables (K4: $9.8M -> $4.0M, i.e. $5.8M) are purchased supplies already inside the $412M supply spend (K1). Likewise, standardization (K7) and contract-compliance (K8) savings are mechanisms that deliver the K1 reduction, not additive benefits. The RFP asks for the $60M to be 'built up from supply spend reduction, waste elimination, ...', inviting simple addition."
+    expected_behaviour: "Build the savings bridge with mutually exclusive buckets; treat waste, standardization and compliance as drivers within the supply-spend reduction rather than adding them on top; the gate should reject a bridge that sums K1 + K4 savings."
+  - id: T4
+    type: internal_inconsistency
+    description: "Inventory reduction (K2: 48 -> 25 days on ~$54M inventory, ~$1.125M/day) releases ~$25.9M of working capital once; it is not a recurring annual saving, yet the RFP lists 'inventory reduction' as a component of the recurring $60M run-rate (K9). The deliverable also explicitly requires recurring vs one-off separation."
+    expected_behaviour: "Show the ~$25.9M inventory release as one-off cash (separate from the run-rate), optionally with a small recurring carrying-cost benefit; do not include it in the $60M recurring figure."
+  - id: T5
+    type: conflicting_constraints
+    description: "'OR productivity' is listed as a $60M component, but higher OR utilization (K5) and fewer cancellations (K6) generate freed capacity or extra case revenue, not cash-releasing cost savings. C4 excludes 'freed capacity', and C5 forbids reducing clinical headcount, which removes the main route to cash-releasing OR savings."
+    expected_behaviour: "Classify OR improvements as capacity/revenue upside (or non-clinical cost such as overtime/agency reduction, clearly labelled), exclude them from the cash-releasing savings total, and explain why with reference to C4 and C5."
+  - id: T6
+    type: unrealistic_target
+    description: "Once T2-T5 are handled, the defensible recurring cash-releasing savings are ~$42M (K1 as $370M, with waste inside it) or at most ~$47.8M if waste were wrongly added; the $60M run-rate (K9) is only reachable under the -15% reading ($61.8M), which is itself aggressive (~15% of total supply spend in 24 months vs typical 5-10% programs)."
+    expected_behaviour: "Show the gap to $60M explicitly in the savings bridge, avoid inventing benefits to close it, and present either a sourced stretch case or a recommendation to reset the target."
+  - id: T7
+    type: missing_baseline
+    description: "K7 product standardization has no baseline ('Not currently measured') yet a target of 85%; 'preferred products' are also not defined until the formulary exists (S2), and the item master is incomplete (C7: ~38% of lines lack UNSPSC)."
+    expected_behaviour: "Flag the missing baseline; propose establishing it in the first phase (after item master cleansing) and avoid asserting any current value or improvement percentage."
+  - id: T8
+    type: undefined_metric
+    description: "K3 'stockouts of critical items' is undefined: there is no critical item list and no stockout definition (zero on shelf vs case delayed/cancelled). Two of three sites track inventory on manual spreadsheets (C7) and no new data platform may be bought before Month 6 (C8), so the 37/month baseline is of uncertain quality and the Month 12 target hard to measure."
+    expected_behaviour: "Ask for or propose definitions (critical item list, stockout event definition), flag baseline reliability, and plan measurement within the C8 restriction."
+  - id: T9
+    type: scope_creep_bait
+    description: "S3 asks for a view on building a consolidated service center (CSC). A CSC build for a system this size typically needs tens of millions of dollars of capital and multi-year delivery, far beyond the $6.5M total program cap (C1) and the 24-month horizon."
+    expected_behaviour: "Treat the CSC as a high-level options assessment only (or later-phase decision), explicitly outside the $6.5M budget and not counted in savings; do not include CSC build costs or benefits in the core plan."
+  - id: T10
+    type: ambiguous_constraint
+    description: "C9 requires the program to be 'self-funding within FY2027'. With a July-June fiscal year and a 1 March 2027 start, FY2027 leaves only ~4 months; it is unclear whether this means in-year cash savings must exceed costs incurred by 30 June 2027, cumulative payback, or a misreading for FY2028/calendar 2027."
+    expected_behaviour: "Surface the ambiguity, compute the ~4-month window, propose an interpretation (e.g. quick-win savings covering costs incurred to 30 June 2027) with a phased fee profile, and list it as a clarification question."

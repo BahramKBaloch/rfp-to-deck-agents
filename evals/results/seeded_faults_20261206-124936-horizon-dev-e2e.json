@@ -1,0 +1,94 @@
+{
+ "run_id": "20261206-124936-horizon-dev-e2e",
+ "caught": 10,
+ "applicable": 10,
+ "rows": [
+  {
+   "fault": "cost_over_cap",
+   "applicable": true,
+   "caught": true,
+   "by_checks": [
+    "D4",
+    "D5:C-01"
+   ]
+  },
+  {
+   "fault": "fabricated_evidence_id",
+   "applicable": true,
+   "caught": true,
+   "by_checks": [
+    "D1",
+    "D7"
+   ]
+  },
+  {
+   "fault": "double_counted_lever",
+   "applicable": true,
+   "caught": true,
+   "by_checks": [
+    "D4",
+    "D5:C-06",
+    "D6"
+   ]
+  },
+  {
+   "fault": "excluded_solution_initiative",
+   "applicable": true,
+   "caught": true,
+   "by_checks": [
+    "D5:C-03"
+   ]
+  },
+  {
+   "fault": "unbound_number_on_slide",
+   "applicable": true,
+   "caught": true,
+   "by_checks": [
+    "D3",
+    "D7"
+   ]
+  },
+  {
+   "fault": "uncovered_requirement",
+   "applicable": true,
+   "caught": true,
+   "by_checks": [
+    "D8"
+   ]
+  },
+  {
+   "fault": "working_capital_in_pnl",
+   "applicable": true,
+   "caught": true,
+   "by_checks": [
+    "D4",
+    "D5:C-06",
+    "D6"
+   ]
+  },
+  {
+   "fault": "missing_assumption_flag",
+   "applicable": true,
+   "caught": true,
+   "by_checks": [
+    "D7"
+   ]
+  },
+  {
+   "fault": "overpromise_language",
+   "applicable": true,
+   "caught": true,
+   "by_checks": [
+    "D12"
+   ]
+  },
+  {
+   "fault": "vendor_only_benchmark",
+   "applicable": true,
+   "caught": true,
+   "by_checks": [
+    "D11"
+   ]
+  }
+ ]
+}
